@@ -146,7 +146,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th scope="col">Billable hrs / week</th><th scope="col">Billable hrs / year</th><th scope="col">Min hourly</th><th scope="col">Day rate</th><th scope="col">Revenue / week</th></tr>
+            <tr><th scope="col">Billable hrs / week</th><th scope="col">Billable hrs / year</th><th scope="col">Min hourly</th><th scope="col">Day rate</th></tr>
           </thead>
           <tbody id="sens-body"></tbody>
         </table>
@@ -169,7 +169,7 @@
         have to be paid for out of the weeks you do work. Taking six weeks off does not reduce your annual
         need — it concentrates it into 46 weeks.</li>
         <li><strong>Tax comes off the top.</strong> To keep $60,000 at a 30% effective rate you need roughly
-        $85,700 of revenue, not $60,000. The tax buffer line in the results is that difference in dollars.</li>
+        $85,700 of revenue before expenses, not $60,000. The tax buffer line in the results is that difference in dollars.</li>
         <li><strong>The business costs money whether or not you invoice.</strong> Software, insurance,
         hardware, accounting, a share of rent and power.</li>
       </ol>
@@ -397,7 +397,6 @@ effective_hourly    = gross_revenue ÷ ((billable + admin) × (52 − weeks_off)
         "<td>" + MT.num(rr.hoursYear, 0) + "</td>" +
         "<td>" + MT.money(rr.hourly, cur, 2) + "</td>" +
         "<td>" + MT.money(rr.day, cur, 0) + "</td>" +
-        "<td>" + MT.money(rr.gross / Math.max(rr.workWeeks, 1), cur, 0) + "</td>" +
         "</tr>";
     });
     sensBody.innerHTML = html;

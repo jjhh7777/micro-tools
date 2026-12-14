@@ -367,7 +367,7 @@ cost_per_year  = cost_per_month × 12</div>
     var ky = km * 12;
 
     resultSub.textContent = MT.num(s.watts, 0) + " W" + (s.qty > 1 ? " × " + MT.num(s.qty, 0) : "") +
-      " for " + MT.num(s.hours, 2) + " h/day at " + MT.money(s.rate, "USD", 3) + "/kWh";
+      " for " + MT.num(s.hours, s.hours % 1 === 0 ? 0 : 2) + " h/day at " + MT.money(s.rate, "USD", 4) + "/kWh";
 
     out.month.textContent = MT.money(km * s.rate, "USD", 2);
     out.yearSub.textContent = MT.money(ky * s.rate, "USD", 2) + " per year";
@@ -375,7 +375,7 @@ cost_per_year  = cost_per_month × 12</div>
     out.year.textContent = MT.money(ky * s.rate, "USD", 2);
     out.kwhday.textContent = MT.num(kd, 2) + " kWh";
     out.kwhmonth.textContent = MT.num(km, 2) + " kWh";
-    out.kwhyear.textContent = MT.num(ky, 1) + " kWh";
+    out.kwhyear.textContent = MT.num(ky, ky % 1 === 0 ? 0 : 1) + " kWh";
     out.hour.textContent = MT.money(s.watts * s.qty / 1000 * s.rate, "USD", 3);
     out.session.textContent = MT.money(s.watts * s.qty / 1000 * 8 * s.rate, "USD", 2);
 
@@ -386,7 +386,7 @@ cost_per_year  = cost_per_month × 12</div>
       var d = kwh(s, h);
       var isCur = Math.abs(h - s.hours) < 0.001;
       html += "<tr" + (isCur ? ' style="font-weight:700"' : "") + ">" +
-        "<td>" + MT.num(h, 2) + (isCur ? " (yours)" : "") + "</td>" +
+        "<td>" + MT.num(h, h % 1 === 0 ? 0 : 2) + (isCur ? " (yours)" : "") + "</td>" +
         "<td>" + MT.num(d, 2) + "</td>" +
         "<td>" + MT.money(d * s.rate, "USD", 2) + "</td>" +
         "<td>" + MT.money(d * s.days * s.rate, "USD", 2) + "</td>" +
