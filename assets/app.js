@@ -30,7 +30,7 @@
         maximumFractionDigits: d
       }).format(n);
     } catch (e) {
-      return String(n);
+      return d > 0 ? n.toFixed(d) : String(Math.round(n));
     }
   };
 
