@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator (with tax &amp; expense buffer)</title>
+<meta name="description" content="Work out the minimum hourly and day rate you need from a take-home income target, billable hours, weeks off, taxes and business expenses. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://jjhh7777.github.io/micro-tools/freelance-rate.html">
+<meta property="og:title" content="Freelance Hourly Rate &amp; Tax Buffer Calculator">
+<meta property="og:description" content="Turn a take-home income target into a minimum hourly and day rate — with taxes, expenses, vacation and unpaid admin time included.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjhh7777.github.io/micro-tools/freelance-rate.html">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b54e0'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Hourly Rate & Tax Buffer Calculator","url":"https://jjhh7777.github.io/micro-tools/freelance-rate.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Converts an annual take-home income target into a minimum hourly and day rate, accounting for billable hours, weeks off, taxes and business expenses."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is the calculated rate so much higher than a salaried hourly wage?","acceptedAnswer":{"@type":"Answer","text":"A salaried wage is only part of what an employer spends. They also pay employer social contributions, give you paid holiday and sick leave, and provide equipment and software. On top of that, a freelancer's billable hours are usually 50–70% of hours worked. Both effects push the required rate well above an equivalent salary divided by 2,080 hours."}},
+{"@type":"Question","name":"What counts as a billable hour?","acceptedAnswer":{"@type":"Answer","text":"Only time you can invoice to a client: producing the work, client calls, revisions you include in the price. Admin, invoicing, marketing, learning, quoting and bookkeeping are not billable and should be entered separately as admin hours."}},
+{"@type":"Question","name":"Does the tax rate include health insurance and pension?","acceptedAnswer":{"@type":"Answer","text":"It should. For self-employed people the effective rate usually combines income tax, self-employment or social security contributions and any local levies. A single blended percentage is a rough but practical estimate; check your own jurisdiction for the real figure."}},
+{"@type":"Question","name":"How many weeks off should I enter?","acceptedAnswer":{"@type":"Answer","text":"Count every week you will not invoice: holiday, public holidays, sick days, and slow periods. Most independent workers land between 4 and 8 weeks once public holidays and illness are included."}},
+{"@type":"Question","name":"What if I quote per project instead of per hour?","acceptedAnswer":{"@type":"Answer","text":"Use the day rate as the base unit: estimated days × day rate, then add a buffer of 15–25% for scope you cannot see yet. The hourly rate still matters because it is what stops a fixed price from quietly becoming a discount."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">μ</span> Micro Tools</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="freelance-rate.html" aria-current="page">Freelance rate</a>
+      <a href="fee-calculator.html">Payout fees</a>
+      <a href="mrr-simulator.html">MRR simulator</a>
+      <a href="kwh-cost.html">Electricity cost</a>
+      <a href="text-cleaner.html">Text cleaner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Micro Tools</a> / Freelance rate</p>
+
+    <div class="tool-head">
+      <h1>Freelance Hourly Rate &amp; Tax Buffer Calculator</h1>
+      <p class="lede">
+        Enter the income you want to <em>keep</em> for a year. This works backwards through taxes, expenses,
+        holiday and unpaid admin time to the smallest hourly rate that actually delivers it.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="inputs-h">
+        <h2 id="inputs-h">Your numbers</h2>
+        <p class="panel-sub">Everything updates as you type. Defaults are a mid-career solo consultant.</p>
+
+        <form id="rate-form" onsubmit="return false;">
+          <div class="field">
+            <label for="target">Annual take-home income target</label>
+            <div class="input-affix">
+              <input type="number" id="target" value="60000" min="0" step="1000" inputmode="decimal">
+              <span class="affix">$/yr</span>
+            </div>
+            <span class="hint">What you want in your pocket after tax — not gross revenue.</span>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="billable">Billable hours per week</label>
+              <input type="number" id="billable" value="25" min="1" max="80" step="1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="weeksoff">Weeks off per year</label>
+              <input type="number" id="weeksoff" value="6" min="0" max="30" step="1" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="tax">Tax &amp; contributions</label>
+              <div class="input-affix">
+                <input type="number" id="tax" value="30" min="0" max="95" step="0.5" inputmode="decimal">
+                <span class="affix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="expenses">Annual business expenses</label>
+              <div class="input-affix">
+                <input type="number" id="expenses" value="6000" min="0" step="500" inputmode="decimal">
+                <span class="affix">$/yr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="admin">Unpaid admin hours per week</label>
+            <input type="number" id="admin" value="8" min="0" max="60" step="1" inputmode="decimal">
+            <span class="hint">Email, invoicing, quoting, marketing, bookkeeping, learning.</span>
+          </div>
+
+          <label class="check" for="deduct">
+            <input type="checkbox" id="deduct">
+            <span>My expenses are tax-deductible (subtracts expenses after tax instead of before)</span>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="copy-btn">Copy summary</button>
+            <button type="button" class="btn-ghost" id="reset-btn">Reset</button>
+            <span class="copy-status" id="copy-status" hidden></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="result-h" aria-live="polite">
+        <h2 id="result-h">Result</h2>
+        <p class="panel-sub">Minimum rate that covers your target, before rounding up.</p>
+
+        <div class="result-hero">
+          <div class="label">Minimum hourly rate</div>
+          <div class="value" id="out-hourly">—</div>
+          <p class="sub" id="out-day-sub">Day rate —</p>
+        </div>
+
+        <ul class="result-list">
+          <li><span class="k">Day rate (8 billable hours)</span><span class="v" id="out-day">—</span></li>
+          <li class="is-key"><span class="k">Gross revenue needed / year</span><span class="v" id="out-gross">—</span></li>
+          <li><span class="k">Tax &amp; contributions buffer</span><span class="v" id="out-tax">—</span></li>
+          <li><span class="k">Billable hours / year</span><span class="v" id="out-hours">—</span></li>
+          <li><span class="k">Revenue needed / month</span><span class="v" id="out-month">—</span></li>
+          <li><span class="k">Revenue needed / week</span><span class="v" id="out-week">—</span></li>
+          <li><span class="k">Effective rate on all hours worked</span><span class="v" id="out-effective">—</span></li>
+          <li><span class="k">Share of working time that is billable</span><span class="v" id="out-share">—</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="sens-h">
+      <h2 id="sens-h">How sensitive is this to billable hours?</h2>
+      <p class="panel-sub">Same income target and costs, different weekly billable load.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Billable hrs / week</th><th scope="col">Billable hrs / year</th><th scope="col">Min hourly</th><th scope="col">Day rate</th><th scope="col">Revenue / week</th></tr>
+          </thead>
+          <tbody id="sens-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="prose">
+      <h2>How the calculation works</h2>
+      <p>
+        The number most freelancers start from is wrong in a specific, predictable way. They take the salary
+        they want, divide it by 2,080 hours (40 × 52), and arrive at something like $40 an hour. That figure
+        fails on four separate counts, and each one is large enough to matter on its own.
+      </p>
+      <ol>
+        <li><strong>Nobody bills 40 hours a week.</strong> A working week includes email, quotes, invoices,
+        bookkeeping, marketing, calls that go nowhere, and learning the thing you are about to sell. Real
+        billable time for a solo operator is usually 50–70% of hours worked. This calculator asks for both
+        numbers separately so you can see the gap.</li>
+        <li><strong>You do not work 52 weeks.</strong> Holiday, public holidays, sick days and quiet periods
+        have to be paid for out of the weeks you do work. Taking six weeks off does not reduce your annual
+        need — it concentrates it into 46 weeks.</li>
+        <li><strong>Tax comes off the top.</strong> To keep $60,000 at a 30% effective rate you need roughly
+        $85,700 of revenue, not $60,000. The tax buffer line in the results is that difference in dollars.</li>
+        <li><strong>The business costs money whether or not you invoice.</strong> Software, insurance,
+        hardware, accounting, a share of rent and power.</li>
+      </ol>
+
+      <h3>The formula</h3>
+      <div class="formula">billable_hours_year = billable_hours_week × (52 − weeks_off)
+
+gross_revenue       = (target_net_income + annual_expenses) ÷ (1 − tax_rate)
+
+minimum_hourly_rate = gross_revenue ÷ billable_hours_year
+
+day_rate            = minimum_hourly_rate × 8
+
+effective_hourly    = gross_revenue ÷ ((billable + admin) × (52 − weeks_off))</div>
+
+      <p>
+        With the default inputs — $60,000 take-home, 25 billable hours a week, 6 weeks off, 30% tax and
+        $6,000 of expenses — you need $94,286 of revenue across 1,150 billable hours, or about $82 an hour.
+        Add your eight admin hours and the effective rate on every hour actually worked is closer to $62.
+        Both numbers are true; they answer different questions. The hourly rate is what you quote. The
+        effective rate is what your time is really earning, and it is the number that tells you whether
+        admin work has grown into a second job.
+      </p>
+
+      <h3>The deductible-expenses switch</h3>
+      <p>
+        By default, expenses are treated as paid out of pre-tax revenue, so they are grossed up along with
+        your income. If your tax authority lets you deduct them, the business only needs to cover the
+        income tax on your take-home target plus the expenses at face value:
+        <code>gross = target ÷ (1 − tax) + expenses</code>. That version produces a slightly lower rate —
+        usually two to four percent — because the expense money is no longer taxed on the way through.
+        Pick whichever matches how you actually file.
+      </p>
+
+      <div class="note">
+        <strong>Estimates, not tax advice.</strong> A single blended percentage cannot capture progressive
+        brackets, thresholds, allowances or local levies. Use it to sanity-check your pricing, then confirm
+        the real figure with an accountant in your jurisdiction.
+      </div>
+
+      <h3>Turning the number into a quote</h3>
+      <p>
+        The result is a floor, not a target. Round it up: $82 becomes $85 or $90, because round numbers are
+        easier to quote and because the estimate already assumes everything goes well. For fixed-price work,
+        multiply the day rate by the number of days you honestly expect, then add 15–25% for the scope you
+        cannot see yet — the client’s “small change”, the approval loop, the file that arrives in the wrong
+        format. If a client pushes back on the rate, the useful move is to reduce scope, not the rate:
+        the rate is what your year costs.
+      </p>
+      <p>
+        Two more habits worth building. First, re-run this every time your expenses or available hours
+        change — a new software stack or a client who eats a day a week both move the floor. Second, keep a
+        record of the hours you actually billed per week for a month. Most people discover the real number
+        is lower than what they entered here, which is exactly why the sensitivity table above exists.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>Why is the calculated rate so much higher than a salaried hourly wage?</summary>
+          <div class="answer">
+            <p>A salary is only part of what an employer spends on you. They also pay employer social
+            contributions, fund your paid holiday and sick leave, and supply equipment, software and a desk.
+            Meanwhile a freelancer bills perhaps 60% of the hours they work. Add the tax buffer on top and a
+            required rate of two to three times a nominal salary hourly is normal, not greedy.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What exactly counts as a billable hour?</summary>
+          <div class="answer">
+            <p>Only time you can put on an invoice: producing the work, client calls, and revisions already
+            included in the price. Anything a client would not pay a line item for — admin, invoicing,
+            quoting, marketing, bookkeeping, learning — belongs in the admin field. Be strict here. Being
+            generous with billable hours is the single fastest way to underprice yourself.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Should the tax rate include health insurance and pension?</summary>
+          <div class="answer">
+            <p>Yes. For self-employed people the effective burden is usually income tax plus self-employment
+            or social-security contributions, sometimes with local surcharges. Combining them into one
+            percentage is crude but practical. If you are unsure, use a slightly higher figure — underpricing
+            the tax buffer is the error that hurts later.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How many weeks off should I enter?</summary>
+          <div class="answer">
+            <p>Every week you will not invoice. That means holiday, public holidays, sick days and the dead
+            weeks between projects. Four to eight is the usual range; if you are new to freelancing, start
+            lower out of caution, then raise it once you have a year of real data. Note that the calculator
+            uses 52 weeks as the base, so this is the only place holidays are accounted for.</p>
+          </div>
+        </details>
+        <details>
+          <summary>I quote per project, not per hour. Is this still useful?</summary>
+          <div class="answer">
+            <p>More useful, if anything. Use the day rate as your base unit — estimated days × day rate —
+            then add a scope buffer. The hourly rate is what keeps a fixed price honest: once you know a
+            project took four extra days, you can see exactly how much discount you just gave away.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is the “effective rate” line for?</summary>
+          <div class="answer">
+            <p>It divides the revenue you need by every hour you work, including unpaid admin. If your
+            quoted rate is $82 but your effective rate is $62, the gap is the cost of running the business
+            side of your work. When that gap gets wide, the fix is usually to raise prices, cut admin, or pay
+            someone else to do the admin — in that order of effort.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="fee-calculator.html">Payout fee calculator</a></li>
+          <li><a href="mrr-simulator.html">MRR &amp; churn simulator</a></li>
+          <li><a href="kwh-cost.html">Electricity cost calculator</a></li>
+          <li><a href="text-cleaner.html">URL slug &amp; text cleaner</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Micro Tools</strong> — free calculators for freelancers, creators and small operators.<br>
+      Static site, no accounts, no analytics, no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="font-size:.8rem;max-width:none">© <span data-year>2026</span> Micro Tools. Estimates only — not financial, tax or legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ids = ["target", "billable", "weeksoff", "tax", "expenses", "admin"];
+  var el = {};
+  ids.forEach(function (k) { el[k] = document.getElementById(k); });
+  var deduct = document.getElementById("deduct");
+  var out = {
+    hourly: document.getElementById("out-hourly"),
+    day: document.getElementById("out-day"),
+    daySub: document.getElementById("out-day-sub"),
+    gross: document.getElementById("out-gross"),
+    tax: document.getElementById("out-tax"),
+    hours: document.getElementById("out-hours"),
+    month: document.getElementById("out-month"),
+    week: document.getElementById("out-week"),
+    effective: document.getElementById("out-effective"),
+    share: document.getElementById("out-share")
+  };
+  var sensBody = document.getElementById("sens-body");
+  var statusEl = document.getElementById("copy-status");
+
+  function state() {
+    var target = MT.numFrom(el.target, 0);
+    var billable = MT.numFrom(el.billable, 0);
+    var weeksOff = Math.min(Math.max(MT.numFrom(el.weeksoff, 0), 0), 52);
+    var tax = Math.min(Math.max(MT.numFrom(el.tax, 0), 0), 95) / 100;
+    var expenses = MT.numFrom(el.expenses, 0);
+    var admin = MT.numFrom(el.admin, 0);
+    return { target: target, billable: billable, weeksOff: weeksOff, tax: tax, expenses: expenses, admin: admin, deduct: deduct.checked };
+  }
+
+  function compute(s, billableOverride) {
+    var billable = (typeof billableOverride === "number") ? billableOverride : s.billable;
+    var workWeeks = Math.max(52 - s.weeksOff, 0);
+    var hoursYear = billable * workWeeks;
+    var gross = s.deduct ? (s.target / (1 - s.tax) + s.expenses) : ((s.target + s.expenses) / (1 - s.tax));
+    var hourly = hoursYear > 0 ? gross / hoursYear : NaN;
+    var allHours = (billable + s.admin) * workWeeks;
+    return {
+      hoursYear: hoursYear,
+      gross: gross,
+      hourly: hourly,
+      day: hourly * 8,
+      effective: allHours > 0 ? gross / allHours : NaN,
+      share: (billable + s.admin) > 0 ? billable / (billable + s.admin) * 100 : NaN,
+      workWeeks: workWeeks
+    };
+  }
+
+  var last = null;
+
+  function render() {
+    var s = state();
+    var r = compute(s);
+    last = { s: s, r: r };
+    var cur = "USD";
+
+    out.hourly.textContent = MT.money(r.hourly, cur, 2);
+    out.day.textContent = MT.money(r.day, cur, 0);
+    out.daySub.textContent = "Day rate " + MT.money(r.day, cur, 0) + " · " + MT.num(r.hoursYear, 0) + " billable hours a year";
+    out.gross.textContent = MT.money(r.gross, cur, 0);
+    out.tax.textContent = MT.money(r.gross - s.target - s.expenses, cur, 0);
+    out.hours.textContent = MT.num(r.hoursYear, 0) + " h";
+    out.month.textContent = MT.money(r.gross / 12, cur, 0);
+    out.week.textContent = MT.money(r.gross / Math.max(r.workWeeks, 1), cur, 0);
+    out.effective.textContent = MT.money(r.effective, cur, 2);
+    out.share.textContent = isFinite(r.share) ? MT.pct(r.share, Math.round(r.share) === r.share ? 0 : 1) : "—";
+
+    // sensitivity table
+    var rows = [15, 20, 25, 30, 35, 40];
+    if (rows.indexOf(s.billable) === -1) rows.push(s.billable);
+    rows.sort(function (a, b) { return a - b; });
+    var html = "";
+    rows.forEach(function (h) {
+      var rr = compute(s, h);
+      var isCur = h === s.billable;
+      html += "<tr" + (isCur ? ' style="font-weight:700"' : "") + ">" +
+        "<td>" + MT.num(h, 0) + (isCur ? " (yours)" : "") + "</td>" +
+        "<td>" + MT.num(rr.hoursYear, 0) + "</td>" +
+        "<td>" + MT.money(rr.hourly, cur, 2) + "</td>" +
+        "<td>" + MT.money(rr.day, cur, 0) + "</td>" +
+        "<td>" + MT.money(rr.gross / Math.max(rr.workWeeks, 1), cur, 0) + "</td>" +
+        "</tr>";
+    });
+    sensBody.innerHTML = html;
+  }
+
+  function summary() {
+    if (!last) return "";
+    var s = last.s, r = last.r;
+    return "Freelance rate summary\n" +
+      "Target take-home: " + MT.money(s.target, "USD", 0) + " / year\n" +
+      "Billable hours: " + MT.num(s.billable, 0) + " / week × " + MT.num(r.workWeeks, 0) + " weeks = " + MT.num(r.hoursYear, 0) + " h / year\n" +
+      "Tax & contributions: " + MT.num(s.tax * 100, 1) + "%\n" +
+      "Expenses: " + MT.money(s.expenses, "USD", 0) + " / year\n" +
+      "Gross revenue needed: " + MT.money(r.gross, "USD", 0) + " / year (" + MT.money(r.gross / 12, "USD", 0) + " / month)\n" +
+      "Minimum hourly rate: " + MT.money(r.hourly, "USD", 2) + "\n" +
+      "Day rate (8 h): " + MT.money(r.day, "USD", 0) + "\n" +
+      "Calculated at jjhh7777.github.io/micro-tools/freelance-rate.html";
+  }
+
+  ids.forEach(function (k) { el[k].addEventListener("input", render); });
+  deduct.addEventListener("change", render);
+  document.getElementById("copy-btn").addEventListener("click", function () { MT.copy(summary(), statusEl, "Summary copied"); });
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    el.target.value = 60000; el.billable.value = 25; el.weeksoff.value = 6;
+    el.tax.value = 30; el.expenses.value = 6000; el.admin.value = 8;
+    deduct.checked = false;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

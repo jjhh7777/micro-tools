@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator &amp; Seller Net Payout Calculator (Stripe, PayPal, Gumroad)</title>
+<meta name="description" content="See exactly what a sale pays you after platform fees — or reverse it to find the price you should charge. Presets for Stripe, PayPal, Gumroad, Lemon Squeezy, Ko-fi, Patreon and Payhip. Free, no sign-up.">
+<link rel="canonical" href="https://jjhh7777.github.io/micro-tools/fee-calculator.html">
+<meta property="og:title" content="Creator &amp; Seller Net Payout Calculator">
+<meta property="og:description" content="Forward and reverse fee calculation for Stripe, PayPal, Gumroad, Lemon Squeezy, Ko-fi and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjhh7777.github.io/micro-tools/fee-calculator.html">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b54e0'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Creator & Seller Net Payout Calculator","url":"https://jjhh7777.github.io/micro-tools/fee-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates the net payout from a sale after percentage and fixed transaction fees, and the price required to receive a chosen net amount."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why do percentage and fixed fees both matter?","acceptedAnswer":{"@type":"Answer","text":"A percentage fee scales with price, but a fixed fee does not. At a $5 price a $0.30 fixed fee is 6% of the sale, so small prices lose a much bigger share to fees than large ones. That is why the same processor can take 3% of a $500 sale and nearly 9% of a $5 sale."}},
+{"@type":"Question","name":"How is the reverse calculation done?","acceptedAnswer":{"@type":"Answer","text":"If the fee is price × p + f and the payout is price − fee, then payout = price × (1 − p) − f. Solving for price gives price = (payout + f) ÷ (1 − p). Round the result up, since charging slightly more is harmless while charging slightly less misses your target."}},
+{"@type":"Question","name":"Do these fee percentages match what I will actually be charged?","acceptedAnswer":{"@type":"Answer","text":"They are typical published rates at the time of writing, not a quote. Processors charge more for international cards, currency conversion, subscriptions, invoicing, chargebacks and some payout methods, and they change their rates. Always confirm on the provider's own pricing page."}},
+{"@type":"Question","name":"Should sales tax or VAT be included in the price I enter?","acceptedAnswer":{"@type":"Answer","text":"Enter only the money that is yours to keep before fees. If the price includes tax you must remit, subtract that tax first, then run the remainder through this calculator — otherwise the payout will look better than it really is."}},
+{"@type":"Question","name":"Is it fair to pass the fee on to the buyer?","acceptedAnswer":{"@type":"Answer","text":"Many sellers quietly raise the price by the fee and keep the listed price for themselves. It is common and legal in most places, but some marketplaces forbid surcharging card fees, so check the platform's terms before you add a line item for it."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">μ</span> Micro Tools</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="freelance-rate.html">Freelance rate</a>
+      <a href="fee-calculator.html" aria-current="page">Payout fees</a>
+      <a href="mrr-simulator.html">MRR simulator</a>
+      <a href="kwh-cost.html">Electricity cost</a>
+      <a href="text-cleaner.html">Text cleaner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Micro Tools</a> / Payout fees</p>
+
+    <div class="tool-head">
+      <h1>Creator &amp; Seller Net Payout Calculator</h1>
+      <p class="lede">
+        A price is not a payout. Work out what actually reaches your account after a percentage plus fixed
+        fee — or flip it around and find the price that nets you the amount you wanted.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="inputs-h">
+        <h2 id="inputs-h">Fees and price</h2>
+        <p class="panel-sub">Pick a preset, then edit the two fee fields if your plan differs.</p>
+
+        <div class="field">
+          <label for="preset">Platform preset</label>
+          <select id="preset">
+            <option value="stripe">Stripe — 2.9% + $0.30</option>
+            <option value="paypal">PayPal — 3.49% + $0.49</option>
+            <option value="gumroad">Gumroad — 10% + $0.00</option>
+            <option value="lemonsqueezy">Lemon Squeezy — 5% + $0.50</option>
+            <option value="payhip">Payhip — 5% + $0.00</option>
+            <option value="kofi">Ko-fi — 5% + $0.00</option>
+            <option value="patreon">Patreon — 8% + $0.00</option>
+            <option value="custom" selected>Custom</option>
+          </select>
+          <span class="hint">Typical published rates at the time of writing. Always confirm on the provider’s pricing page.</span>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="fee-pct">Percentage fee</label>
+            <div class="input-affix">
+              <input type="number" id="fee-pct" value="2.9" min="0" max="100" step="0.1" inputmode="decimal">
+              <span class="affix">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fee-fixed">Fixed fee per sale</label>
+            <div class="input-affix">
+              <input type="number" id="fee-fixed" value="0.30" min="0" step="0.01" inputmode="decimal">
+              <span class="affix">$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Calculation direction">
+          <button type="button" role="tab" id="tab-fwd" aria-selected="true" aria-controls="pane-fwd">Price → payout</button>
+          <button type="button" role="tab" id="tab-rev" aria-selected="false" aria-controls="pane-rev">Payout → price</button>
+        </div>
+
+        <div id="pane-fwd" role="tabpanel" aria-labelledby="tab-fwd">
+          <div class="field">
+            <label for="price">Sale price (before fees)</label>
+            <div class="input-affix">
+              <input type="number" id="price" value="49" min="0" step="1" inputmode="decimal">
+              <span class="affix">$</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-rev" role="tabpanel" aria-labelledby="tab-rev" hidden>
+          <div class="field">
+            <label for="net-target">Amount you want to receive</label>
+            <div class="input-affix">
+              <input type="number" id="net-target" value="40" min="0" step="1" inputmode="decimal">
+              <span class="affix">$</span>
+            </div>
+            <span class="hint">Net after fees, before any tax you owe on the income.</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="copy-btn">Copy summary</button>
+          <button type="button" class="btn-ghost" id="reset-btn">Reset</button>
+          <span class="copy-status" id="copy-status" hidden></span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="result-h" aria-live="polite">
+        <h2 id="result-h">Result</h2>
+        <p class="panel-sub" id="result-sub">What lands in your account.</p>
+
+        <div class="result-hero">
+          <div class="label" id="hero-label">Net payout</div>
+          <div class="value" id="out-main">—</div>
+          <p class="sub" id="out-main-sub">—</p>
+        </div>
+
+        <ul class="result-list">
+          <li><span class="k">Fee charged</span><span class="v" id="out-fee">—</span></li>
+          <li><span class="k">Effective fee rate</span><span class="v" id="out-eff">—</span></li>
+          <li><span class="k">You keep</span><span class="v" id="out-keep">—</span></li>
+          <li><span class="k">Gross at 10 sales</span><span class="v" id="out-x10">—</span></li>
+          <li><span class="k">Net at 10 sales</span><span class="v" id="out-x10net">—</span></li>
+          <li><span class="k">Net at 100 sales</span><span class="v" id="out-x100net">—</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="compare-h">
+      <h2 id="compare-h">Same sale, different platforms</h2>
+      <p class="panel-sub" id="compare-sub">Net payout on one sale at the price above.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">Fee schedule</th><th scope="col">Fee</th><th scope="col">Net</th><th scope="col">Effective rate</th></tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="prose">
+      <h2>Why two fee numbers change everything</h2>
+      <p>
+        Nearly every payment platform charges a percentage plus a flat amount: 2.9% + $0.30, 5% + $0.50,
+        10% with no fixed part. The percentage is easy to reason about. The fixed fee is the one that quietly
+        eats small sales, because it does not shrink with the price. At $49, a $0.30 fixed fee is 0.6% of the
+        sale. At $3 it is 10% on its own, before the percentage is added — which is why a marketplace that
+        looks like “we only take 3%” can take 13% of a cheap digital product.
+      </p>
+      <p>
+        The same effect explains why a creator’s cheapest item is often the least profitable thing they sell,
+        and why bundles work: one fee, several products. If you sell a $5 guide and a $45 bundle, the bundle
+        pays roughly nine times as much while costing the buyer only nine times as much — but you only pay
+        the fixed fee once.
+      </p>
+
+      <h3>Forward: from price to payout</h3>
+      <div class="formula">fee  = price × (percent_fee ÷ 100) + fixed_fee
+net  = price − fee
+effective_rate = fee ÷ price × 100</div>
+      <p>
+        Enter the price you list, the percentage and the fixed fee, and the calculator returns the net
+        payout, the fee in dollars, and the effective rate. That last figure is the honest one: “2.9% + $0.30”
+        on a $49 sale is really 3.51% of the money. It also tells you when a fee structure has stopped making
+        sense — if the effective rate climbs past 8–10% on your typical price, a different checkout or a
+        higher-priced product will usually fix it faster than anything else.
+      </p>
+
+      <h3>Reverse: from payout to price</h3>
+      <div class="formula">price = (desired_net + fixed_fee) ÷ (1 − percent_fee ÷ 100)</div>
+      <p>
+        This is the calculation people get wrong most often. If you want $40 in your account and the fee is
+        2.9% + $0.30, the answer is not $40 ÷ 0.971 — that gives $41.19 and still leaves you short. The fixed
+        fee has to be added back <em>before</em> dividing:
+        <code>(40 + 0.30) ÷ 0.971 = $41.50</code>. At $41.50 the fee is $1.50 and the payout is exactly $40.
+        Round up to the nearest dollar or a psychologically comfortable price — the calculator shows both the
+        exact figure and a rounded suggestion.
+      </p>
+
+      <div class="note">
+        <strong>These presets are illustrative.</strong> Processors add surcharges for international cards,
+        currency conversion, subscriptions, invoicing, disputes and instant payouts, and they revise their
+        pricing regularly. Treat the numbers here as planning figures and confirm the real rate on the
+        provider’s own pricing page before you set a price.
+      </div>
+
+      <h3>Three things the fees do not include</h3>
+      <p>
+        <strong>Tax.</strong> Sales tax, VAT and GST are usually collected on top of the price and remitted,
+        so they are not income and should not be entered here. If your listed price includes tax, subtract
+        that tax before calculating your payout, or the result will flatter reality.
+      </p>
+      <p>
+        <strong>Refunds and disputes.</strong> A chargeback typically costs the fee, a dispute fee, and the
+        returned amount. Budget two to three percent of revenue for refunds and disputes if you sell digital
+        goods; the fee model here assumes every sale sticks.
+      </p>
+      <p>
+        <strong>Payout and platform costs.</strong> Some platforms charge to withdraw, convert currency or
+        maintain an account, and marketplaces may charge listing or subscription fees on top of the
+        transaction rate. Add those as a fixed amount per sale, or divide the monthly total by your expected
+        sales and add it to the fixed fee — an approximate but useful adjustment.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>Why does the same fee percentage take a bigger share of cheap products?</summary>
+          <div class="answer">
+            <p>Because of the fixed part. A percentage scales with price; a flat fee does not. On a $5 sale a
+            $0.30 fixed fee alone is 6% of the price, so “3%” becomes 9% in practice. That is why per-unit
+            economics improve sharply as price rises, and why sellers of cheap items often move to a platform
+            with no fixed fee, raise the minimum price, or bundle.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is the reverse calculation just the payout divided by (1 − fee)?</summary>
+          <div class="answer">
+            <p>Not quite — that only works for a pure percentage fee. With a fixed fee you must add it back
+            first: <code>price = (net + fixed) ÷ (1 − percent)</code>. Dividing the payout by (1 − percent)
+            understates the price by roughly the fixed fee divided by (1 − percent), which is small per sale
+            but adds up over hundreds of sales.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Should I pass the fee on to the buyer?</summary>
+          <div class="answer">
+            <p>Many independent sellers simply raise the listed price so that the net equals what they wanted
+            to charge. That is normal pricing. Adding a visible “card fee” line is different: some
+            marketplaces prohibit surcharging, and some buyers react badly to it. Check the platform’s terms
+            before making it explicit.</p>
+          </div>
+        </details>
+        <details>
+          <summary>My platform charges a monthly fee as well. How do I include it?</summary>
+          <div class="answer">
+            <p>Convert it to a per-sale amount: divide the monthly fee by the number of sales you expect that
+            month, and add it to the fixed fee. It is an approximation, but it answers the question you are
+            actually asking — whether this product is worth listing at this price.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Do subscription payments cost more?</summary>
+          <div class="answer">
+            <p>Often yes. Several processors charge a higher percentage for recurring billing, and some add a
+            separate fee for the billing portal or for invoicing. If you sell subscriptions, look up the
+            recurring rate specifically rather than reusing the one-time card rate.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Why is the payout different from what my dashboard shows?</summary>
+          <div class="answer">
+            <p>Dashboards usually include tax collected, refunds, currency conversion and platform-specific
+            adjustments in the same figure. This calculator models one clean sale at one price. Compare a
+            single sale of a known amount against your statement before drawing conclusions from a monthly
+            total.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="freelance-rate.html">Freelance rate calculator</a></li>
+          <li><a href="mrr-simulator.html">MRR &amp; churn simulator</a></li>
+          <li><a href="kwh-cost.html">Electricity cost calculator</a></li>
+          <li><a href="text-cleaner.html">URL slug &amp; text cleaner</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Micro Tools</strong> — free calculators for freelancers, creators and small operators.<br>
+      Static site, no accounts, no analytics, no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="font-size:.8rem;max-width:none">© <span data-year>2026</span> Micro Tools. Estimates only — not financial, tax or legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var presets = {
+    stripe: { p: 2.9, f: 0.30, label: "Stripe" },
+    paypal: { p: 3.49, f: 0.49, label: "PayPal" },
+    gumroad: { p: 10, f: 0, label: "Gumroad" },
+    lemonsqueezy: { p: 5, f: 0.50, label: "Lemon Squeezy" },
+    payhip: { p: 5, f: 0, label: "Payhip" },
+    kofi: { p: 5, f: 0, label: "Ko-fi" },
+    patreon: { p: 8, f: 0, label: "Patreon" }
+  };
+
+  var presetEl = document.getElementById("preset");
+  var pctEl = document.getElementById("fee-pct");
+  var fixedEl = document.getElementById("fee-fixed");
+  var priceEl = document.getElementById("price");
+  var targetEl = document.getElementById("net-target");
+  var tabFwd = document.getElementById("tab-fwd");
+  var tabRev = document.getElementById("tab-rev");
+  var paneFwd = document.getElementById("pane-fwd");
+  var paneRev = document.getElementById("pane-rev");
+  var statusEl = document.getElementById("copy-status");
+  var compareBody = document.getElementById("compare-body");
+  var compareSub = document.getElementById("compare-sub");
+  var mode = "fwd";
+
+  var out = {
+    label: document.getElementById("hero-label"),
+    main: document.getElementById("out-main"),
+    sub: document.getElementById("out-main-sub"),
+    fee: document.getElementById("out-fee"),
+    eff: document.getElementById("out-eff"),
+    keep: document.getElementById("out-keep"),
+    x10: document.getElementById("out-x10"),
+    x10net: document.getElementById("out-x10net"),
+    x100net: document.getElementById("out-x100net")
+  };
+
+  function pct() { return Math.min(Math.max(MT.numFrom(pctEl, 0), 0), 100) / 100; }
+  function fixed() { return Math.max(MT.numFrom(fixedEl, 0), 0); }
+
+  function netOf(price) { return price - (price * pct() + fixed()); }
+  function priceFor(net) { return (net + fixed()) / (1 - pct()); }
+
+  function setMode(m) {
+    mode = m;
+    var fwd = m === "fwd";
+    tabFwd.setAttribute("aria-selected", fwd ? "true" : "false");
+    tabRev.setAttribute("aria-selected", fwd ? "false" : "true");
+    paneFwd.hidden = !fwd;
+    paneRev.hidden = fwd;
+    render();
+  }
+
+  var lastPrice = 0;
+
+  function render() {
+    var price, net, fee;
+    if (mode === "fwd") {
+      price = Math.max(MT.numFrom(priceEl, 0), 0);
+      fee = price * pct() + fixed();
+      net = price - fee;
+      lastPrice = price;
+      out.label.textContent = "Net payout";
+      out.main.textContent = MT.money(net, "USD", 2);
+      out.sub.textContent = "from a " + MT.money(price, "USD", 2) + " sale";
+    } else {
+      var target = Math.max(MT.numFrom(targetEl, 0), 0);
+      price = priceFor(target);
+      fee = price * pct() + fixed();
+      net = target;
+      lastPrice = price;
+      out.label.textContent = "Price to charge";
+      out.main.textContent = MT.money(price, "USD", 2);
+      var rounded = Math.ceil(price * 100) / 100;
+      out.sub.textContent = "to receive " + MT.money(target, "USD", 2) + " · round up to " + MT.money(rounded, "USD", 2);
+    }
+
+    out.fee.textContent = MT.money(fee, "USD", 2);
+    out.eff.textContent = price > 0 ? MT.pct(fee / price * 100, 2) : "—";
+    out.keep.textContent = price > 0 ? MT.pct((net / price) * 100, 1) : "—";
+    out.x10.textContent = MT.money(price * 10, "USD", 2);
+    out.x10net.textContent = MT.money(netOf(price) * 10, "USD", 2);
+    out.x100net.textContent = MT.money(netOf(price) * 100, "USD", 0);
+
+    // comparison table at the active price
+    compareSub.textContent = "Net payout on one sale at " + MT.money(price, "USD", 2) + ".";
+    var rows = "";
+    Object.keys(presets).forEach(function (k) {
+      var pr = presets[k];
+      var f = price * (pr.p / 100) + pr.f;
+      var n = price - f;
+      var eff = price > 0 ? (f / price * 100) : 0;
+      var isCur = Math.abs(pr.p - pct() * 100) < 0.001 && Math.abs(pr.f - fixed()) < 0.001;
+      rows += "<tr" + (isCur ? ' style="font-weight:700"' : "") + ">" +
+        "<td>" + pr.label + "</td>" +
+        "<td>" + pr.p + "% + " + MT.money(pr.f, "USD", 2) + "</td>" +
+        "<td>" + MT.money(f, "USD", 2) + "</td>" +
+        "<td>" + MT.money(n, "USD", 2) + "</td>" +
+        "<td>" + MT.pct(eff, 2) + "</td>" +
+        "</tr>";
+    });
+    compareBody.innerHTML = rows;
+  }
+
+  function summary() {
+    var p = lastPrice;
+    var f = p * pct() + fixed();
+    var n = p - f;
+    return "Payout summary\n" +
+      "Price: " + MT.money(p, "USD", 2) + "\n" +
+      "Fee schedule: " + MT.num(pct() * 100, 2) + "% + " + MT.money(fixed(), "USD", 2) + "\n" +
+      "Fee: " + MT.money(f, "USD", 2) + " (" + MT.pct(p > 0 ? f / p * 100 : 0, 2) + ")\n" +
+      "Net payout: " + MT.money(n, "USD", 2) + "\n" +
+      "Calculated at jjhh7777.github.io/micro-tools/fee-calculator.html";
+  }
+
+  presetEl.addEventListener("change", function () {
+    var p = presets[presetEl.value];
+    if (p) {
+      pctEl.value = p.p;
+      fixedEl.value = p.f;
+    }
+    render();
+  });
+  [pctEl, fixedEl].forEach(function (el) {
+    el.addEventListener("input", function () {
+      var p = presets[presetEl.value];
+      if (p && (Math.abs(p.p - MT.numFrom(pctEl, 0)) > 0.0001 || Math.abs(p.f - MT.numFrom(fixedEl, 0)) > 0.0001)) {
+        presetEl.value = "custom";
+      }
+      render();
+    });
+  });
+  priceEl.addEventListener("input", render);
+  targetEl.addEventListener("input", render);
+  tabFwd.addEventListener("click", function () { setMode("fwd"); });
+  tabRev.addEventListener("click", function () { setMode("rev"); });
+
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    MT.copy(summary(), statusEl, "Summary copied");
+  });
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    presetEl.value = "custom";
+    pctEl.value = 2.9; fixedEl.value = 0.30;
+    priceEl.value = 49; targetEl.value = 40;
+    setMode("fwd");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

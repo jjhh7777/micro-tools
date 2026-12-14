@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS MRR &amp; Churn Impact Simulator (12-month projection)</title>
+<meta name="description" content="Project monthly recurring revenue from starting MRR, new MRR per month and churn rate. See the 12-month table, the plateau your growth is heading toward, and how long it takes to get there.">
+<link rel="canonical" href="https://jjhh7777.github.io/micro-tools/mrr-simulator.html">
+<meta property="og:title" content="SaaS MRR &amp; Churn Impact Simulator">
+<meta property="og:description" content="Starting MRR, new MRR and churn rate → 12-month projection, steady-state MRR and a chart.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjhh7777.github.io/micro-tools/mrr-simulator.html">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b54e0'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SaaS MRR & Churn Impact Simulator","url":"https://jjhh7777.github.io/micro-tools/mrr-simulator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Projects monthly recurring revenue month by month from starting MRR, new MRR added each month and a monthly churn rate, and shows the steady-state revenue ceiling."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is steady-state MRR?","acceptedAnswer":{"@type":"Answer","text":"If you add the same amount of new MRR every month and lose a fixed percentage to churn, revenue climbs toward a ceiling of new MRR divided by the churn rate. At $2,000 of new MRR a month and 4% churn, the ceiling is $50,000 MRR, no matter how many months you keep going. Only a change in new MRR or churn moves that ceiling."}},
+{"@type":"Question","name":"Is churn applied before or after new revenue?","acceptedAnswer":{"@type":"Answer","text":"This simulator churns the starting MRR of the month, then adds the new MRR. The order changes the result only slightly; the compounding logic is the same. New customers are assumed not to churn in their first month."}},
+{"@type":"Question","name":"Should I use revenue churn or customer churn?","acceptedAnswer":{"@type":"Answer","text":"Revenue churn (also called gross MRR churn) is the right input here because MRR is measured in money. Customer or logo churn counts accounts and can be much higher or lower, especially when customers pay different prices. If you only track logo churn, convert it using your average revenue per account."}},
+{"@type":"Question","name":"Why does my projected MRR look too optimistic?","acceptedAnswer":{"@type":"Answer","text":"The model assumes new MRR arrives at a constant rate and that churn never rises. In reality acquisition gets harder as you scale, and churn often rises as the customer base grows. Treat the projection as a ceiling under current conditions, not a forecast."}},
+{"@type":"Question","name":"How do I model expansion revenue?","acceptedAnswer":{"@type":"Answer","text":"Add your expected monthly expansion MRR to the new MRR figure, or reduce the churn rate to reflect net revenue retention above 100%. Keeping the two separate is clearer, but for a quick projection a single net figure answers the same question."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">μ</span> Micro Tools</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="freelance-rate.html">Freelance rate</a>
+      <a href="fee-calculator.html">Payout fees</a>
+      <a href="mrr-simulator.html" aria-current="page">MRR simulator</a>
+      <a href="kwh-cost.html">Electricity cost</a>
+      <a href="text-cleaner.html">Text cleaner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Micro Tools</a> / MRR simulator</p>
+
+    <div class="tool-head">
+      <h1>SaaS MRR &amp; Churn Impact Simulator</h1>
+      <p class="lede">
+        Add the same amount of new revenue every month and lose a fixed share to churn, and your MRR stops
+        growing at a predictable ceiling. This shows the month-by-month path and where it levels off.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="inputs-h">
+        <h2 id="inputs-h">Your assumptions</h2>
+        <p class="panel-sub">Monthly figures. All maths runs in your browser.</p>
+
+        <form id="mrr-form" onsubmit="return false;">
+          <div class="field">
+            <label for="start">Starting MRR</label>
+            <div class="input-affix">
+              <input type="number" id="start" value="5000" min="0" step="100" inputmode="decimal">
+              <span class="affix">$</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newmrr">New MRR added per month</label>
+            <div class="input-affix">
+              <input type="number" id="newmrr" value="2000" min="0" step="100" inputmode="decimal">
+              <span class="affix">$</span>
+            </div>
+            <span class="hint">Gross new recurring revenue, before churn. Include expansion if you like.</span>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="churn">Monthly churn</label>
+              <div class="input-affix">
+                <input type="number" id="churn" value="4" min="0" max="100" step="0.1" inputmode="decimal">
+                <span class="affix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="arpa">Average revenue per account</label>
+              <div class="input-affix">
+                <input type="number" id="arpa" value="29" min="0" step="1" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="months">Projection length</label>
+            <select id="months">
+              <option value="12" selected>12 months</option>
+              <option value="24">24 months</option>
+              <option value="36">36 months</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="copy-btn">Copy summary</button>
+            <button type="button" class="btn-ghost" id="reset-btn">Reset</button>
+            <span class="copy-status" id="copy-status" hidden></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="result-h" aria-live="polite">
+        <h2 id="result-h">At the end of the horizon</h2>
+        <p class="panel-sub" id="result-sub">MRR after 12 months.</p>
+
+        <div class="result-hero">
+          <div class="label">Projected MRR</div>
+          <div class="value" id="out-mrr">—</div>
+          <p class="sub" id="out-arr">ARR —</p>
+        </div>
+
+        <ul class="result-list">
+          <li class="is-key"><span class="k">Steady-state MRR ceiling</span><span class="v" id="out-ss">—</span></li>
+          <li><span class="k">Months to reach 90% of that ceiling</span><span class="v" id="out-reach">—</span></li>
+          <li><span class="k">Net new MRR in the final month</span><span class="v" id="out-netnew">—</span></li>
+          <li><span class="k">Total added to MRR over the period</span><span class="v" id="out-added">—</span></li>
+          <li><span class="k">Total lost to churn over the period</span><span class="v" id="out-lost">—</span></li>
+          <li><span class="k">Estimated accounts</span><span class="v" id="out-accts">—</span></li>
+          <li><span class="k">Growth multiple vs today</span><span class="v" id="out-mult">—</span></li>
+        </ul>
+
+        <div class="chart">
+          <svg id="chart" viewBox="0 0 600 190" role="img" aria-label="Monthly recurring revenue by month, shown as bars"></svg>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="table-h">
+      <h2 id="table-h">Month-by-month projection</h2>
+      <p class="panel-sub">Churn is applied to the starting MRR of each month, then new MRR is added.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Month</th><th scope="col">Start MRR</th><th scope="col">New MRR</th><th scope="col">Churned</th><th scope="col">End MRR</th><th scope="col">Change</th><th scope="col">Accounts</th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="prose">
+      <h2>Why churn sets a ceiling</h2>
+      <p>
+        Recurring revenue feels like it compounds in your favour, and for a while it does. But it compounds in
+        both directions. Every month you add new MRR, and every month a percentage of the existing base
+        disappears. While the base is small the new revenue dominates and growth looks linear. As the base
+        grows, the churned amount grows with it — 4% of $10,000 is $400, but 4% of $50,000 is $2,000. At some
+        point the churn equals everything you add, and MRR stops.
+      </p>
+      <p>
+        That point is easy to calculate. If you add a constant amount <code>N</code> each month against a
+        churn rate <code>c</code>, revenue converges on <code>N ÷ c</code>. Add $2,000 a month with 4% churn
+        and the ceiling is $50,000 MRR, whether it takes five years or fifty. Nothing about effort or
+        persistence changes that number — only more new revenue, less churn, or expansion revenue moves the
+        ceiling itself.
+      </p>
+
+      <h3>The formulas</h3>
+      <div class="formula">mrr[m] = mrr[m−1] × (1 − churn) + new_mrr
+
+steady_state_mrr = new_mrr ÷ churn
+
+months_to_fraction(f) = ln( (ceil × (1 − f)) ÷ (ceil − mrr[0]) ) ÷ ln(1 − churn)</div>
+      <p>
+        The third formula is the one that surprises people: it says how long it takes to get to a given share
+        of the ceiling. With the defaults above you reach 90% of the $50,000 ceiling somewhere around month
+        57 — nearly five years of adding the same amount every single month. That is not a reason to give up;
+        it is a reason to look hard at the churn number, because halving churn doubles the ceiling immediately
+        and shortens the path to it.
+      </p>
+
+      <h3>What the columns mean</h3>
+      <ul>
+        <li><strong>Start MRR</strong> — recurring revenue at the beginning of the month, i.e. last month’s
+        ending balance.</li>
+        <li><strong>Churned</strong> — your churn percentage applied to that starting balance. This is revenue
+        churn, not customer churn: it counts dollars lost, including downgrades if you net them out.</li>
+        <li><strong>New MRR</strong> — the constant monthly addition you entered. Real businesses are lumpy;
+        this model deliberately smooths that out.</li>
+        <li><strong>End MRR</strong> — start, minus churn, plus new. The change column shows the net movement.</li>
+        <li><strong>Accounts</strong> — end MRR divided by your average revenue per account. Useful for sanity
+        checks: if the model implies 3,000 accounts in two years, you should be able to name where they come
+        from.</li>
+      </ul>
+
+      <div class="note">
+        <strong>A ceiling, not a forecast.</strong> This model assumes new MRR arrives at a constant rate and
+        that churn never changes. In practice acquisition gets harder as you scale and churn often rises with
+        a broader customer base. Use the projection to understand the shape of the problem, not to promise a
+        number to anyone.
+      </div>
+
+      <h3>Reading the plateau as a decision</h3>
+      <p>
+        Suppose the ceiling you are heading for is far below where you want to be. There are only three levers,
+        and they are not equally cheap. Raising new MRR per month is the most direct and usually the most
+        expensive, because it means more sales. Reducing churn is often cheaper — fixing onboarding,
+        clarifying pricing, cancelling the plan nobody uses — and it moves the ceiling in direct proportion:
+        4% to 2% doubles it. Expansion revenue, where existing customers pay more over time, effectively
+        subtracts from churn and is the lever most subscription businesses under-use.
+      </p>
+      <p>
+        A useful habit: run the simulation twice, once with your current churn and once with churn reduced by
+        a third. The difference in the ceiling is the value of the retention work, expressed in monthly
+        recurring revenue. If that number is larger than the cost of the fix, the fix is the priority.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>What is steady-state MRR?</summary>
+          <div class="answer">
+            <p>The revenue level where churn exactly cancels new MRR, so the balance stops moving. It equals
+            new MRR divided by the churn rate. At $2,000 of new MRR a month and 4% churn the ceiling is
+            $50,000 MRR. Every month after you pass that point, adding $2,000 gains you less than $2,000 of
+            net growth.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Why does the growth look so slow after year one?</summary>
+          <div class="answer">
+            <p>Because the churned amount keeps rising with the base while the new amount stays fixed. In the
+            first months, churn is a small percentage of a small number. Once MRR is $40,000, 4% churn removes
+            $1,600 — most of the $2,000 you added. The table makes the shrinking net gain visible month by
+            month, which is the whole point of projecting rather than extrapolating.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Should I enter revenue churn or customer churn?</summary>
+          <div class="answer">
+            <p>Revenue churn, because MRR is denominated in money. Customer (logo) churn counts accounts and
+            will give a different answer whenever customers pay different prices. If you only know logo churn,
+            multiply it by average revenue per account to approximate lost MRR, or set ARPA to 1 and treat the
+            “accounts” column as a customer count.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I include expansion or contraction revenue?</summary>
+          <div class="answer">
+            <p>Add expected expansion to the new MRR figure, and subtract expected contraction from it. For a
+            cleaner view, subtract contraction from new MRR and treat the result as “net new MRR”. The model
+            stays simple; the interpretation just becomes net rather than gross.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What churn rate is normal?</summary>
+          <div class="answer">
+            <p>It varies enormously. Consumer subscriptions commonly lose 5–10% of customers a month; business
+            software sold to teams often sits between 1% and 3%; annual contracts measured monthly look lower
+            still. Rather than benchmarking against a generic number, compare your churn with your own previous
+            months and with the ceiling it implies.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is 12 months enough to see the pattern?</summary>
+          <div class="answer">
+            <p>Twelve months shows the shape. The plateau usually becomes obvious over 24–36 months, which is
+            why the selector goes that far. The ceiling figure on the results panel is calculated directly, so
+            you can see where it ends up even if you only project a year.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="fee-calculator.html">Payout fee calculator</a></li>
+          <li><a href="freelance-rate.html">Freelance rate calculator</a></li>
+          <li><a href="kwh-cost.html">Electricity cost calculator</a></li>
+          <li><a href="text-cleaner.html">URL slug &amp; text cleaner</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Micro Tools</strong> — free calculators for freelancers, creators and small operators.<br>
+      Static site, no accounts, no analytics, no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="font-size:.8rem;max-width:none">© <span data-year>2026</span> Micro Tools. Estimates only — not financial, tax or legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var startEl = document.getElementById("start");
+  var newEl = document.getElementById("newmrr");
+  var churnEl = document.getElementById("churn");
+  var arpaEl = document.getElementById("arpa");
+  var monthsEl = document.getElementById("months");
+  var statusEl = document.getElementById("copy-status");
+  var tableBody = document.getElementById("table-body");
+  var chart = document.getElementById("chart");
+  var resultSub = document.getElementById("result-sub");
+
+  var out = {
+    mrr: document.getElementById("out-mrr"),
+    arr: document.getElementById("out-arr"),
+    ss: document.getElementById("out-ss"),
+    reach: document.getElementById("out-reach"),
+    netnew: document.getElementById("out-netnew"),
+    added: document.getElementById("out-added"),
+    lost: document.getElementById("out-lost"),
+    accts: document.getElementById("out-accts"),
+    mult: document.getElementById("out-mult")
+  };
+
+  var rows = [];
+
+  function sim() {
+    var start = Math.max(MT.numFrom(startEl, 0), 0);
+    var add = Math.max(MT.numFrom(newEl, 0), 0);
+    var c = Math.min(Math.max(MT.numFrom(churnEl, 0), 0), 100) / 100;
+    var arpa = Math.max(MT.numFrom(arpaEl, 0), 0);
+    var n = parseInt(monthsEl.value, 10) || 12;
+
+    var mrr = start;
+    var totalAdded = 0, totalLost = 0;
+    rows = [];
+    for (var m = 1; m <= n; m++) {
+      var begin = mrr;
+      var churned = begin * c;
+      var end = begin - churned + add;
+      totalAdded += add;
+      totalLost += churned;
+      rows.push({ m: m, begin: begin, newmrr: add, churned: churned, end: end, accounts: arpa > 0 ? end / arpa : NaN });
+      mrr = end;
+    }
+
+    var ceiling = c > 0 ? add / c : Infinity;
+    var reach = "—";
+    if (c > 0 && ceiling > 0 && ceiling > start) {
+      var monthsTo90 = Math.log((ceiling * 0.1) / (ceiling - start)) / Math.log(1 - c);
+      reach = isFinite(monthsTo90) && monthsTo90 > 0 ? MT.num(Math.ceil(monthsTo90), 0) + " months" : "now";
+    } else if (isFinite(ceiling) && ceiling <= start) {
+      reach = "already above it";
+    } else if (!isFinite(ceiling)) {
+      reach = "no churn → no ceiling";
+    }
+
+    return {
+      start: start, add: add, c: c, arpa: arpa, n: n,
+      end: mrr, totalAdded: totalAdded, totalLost: totalLost,
+      ceiling: ceiling, reach: reach
+    };
+  }
+
+  function renderChart(list) {
+    var W = 600, H = 190, padL = 44, padR = 8, padT = 10, padB = 22;
+    var max = 0;
+    list.forEach(function (r) { if (r.end > max) max = r.end; });
+    max = max > 0 ? max * 1.08 : 1;
+    var innerW = W - padL - padR, innerH = H - padT - padB;
+    var bw = Math.max(innerW / list.length - 2, 2);
+    var step = innerW / list.length;
+    var svg = "";
+    // gridlines
+    [0, 0.5, 1].forEach(function (f) {
+      var y = padT + innerH * (1 - f);
+      svg += '<line class="axis" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke-dasharray="' + (f === 0 ? "0" : "3 3") + '" opacity="' + (f === 0 ? 1 : 0.5) + '"/>';
+      svg += '<text class="lbl" x="' + (padL - 6) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + shortNum(max * f) + '</text>';
+    });
+    list.forEach(function (r, i) {
+      var h = innerH * (r.end / max);
+      var x = padL + i * step + (step - bw) / 2;
+      var y = padT + innerH - h;
+      svg += '<rect class="bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 0.5).toFixed(1) + '" rx="2"/>';
+      if (list.length <= 12 || (r.m - 1) % 3 === 0 || r.m === list.length) {
+        svg += '<text class="lbl" x="' + (padL + i * step + step / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + r.m + '</text>';
+      }
+    });
+    var last = list[list.length - 1];
+    if (last) {
+      var lastX = padL + (list.length - 1) * step + step / 2;
+      svg += '<text class="lbl" x="' + Math.min(lastX, W - padR).toFixed(1) + '" y="' + (padT + 8) + '" text-anchor="end" style="font-weight:700">' + shortNum(last.end) + '</text>';
+    }
+    chart.innerHTML = svg;
+  }
+
+  function shortNum(v) {
+    if (!isFinite(v)) return "∞";
+    if (v >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+    if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k";
+    return MT.num(v, 0);
+  }
+
+  var last = null;
+
+  function render() {
+    var s = sim();
+    last = s;
+
+    resultSub.textContent = "MRR after " + s.n + " months.";
+    out.mrr.textContent = MT.money(s.end, "USD", 0);
+    out.arr.textContent = "ARR " + MT.money(s.end * 12, "USD", 0);
+    out.ss.textContent = isFinite(s.ceiling) ? MT.money(s.ceiling, "USD", 0) : "No ceiling (0% churn)";
+    out.reach.textContent = s.reach;
+    var finalRow = rows[rows.length - 1];
+    var netNew = finalRow ? finalRow.end - finalRow.begin : 0;
+    out.netnew.textContent = (netNew >= 0 ? "+" : "") + MT.money(netNew, "USD", 0);
+    out.added.textContent = "+" + MT.money(s.totalAdded, "USD", 0);
+    out.lost.textContent = "−" + MT.money(s.totalLost, "USD", 0);
+    out.accts.textContent = rows.length && isFinite(rows[rows.length - 1].accounts) ? MT.num(rows[rows.length - 1].accounts, 0) + " accounts" : "—";
+    out.mult.textContent = s.start > 0 ? MT.num(s.end / s.start, 2) + "×" : "—";
+
+    var html = "";
+    rows.forEach(function (r) {
+      var chg = r.end - r.begin;
+      html += "<tr>" +
+        "<td>M" + r.m + "</td>" +
+        "<td>" + MT.money(r.begin, "USD", 0) + "</td>" +
+        "<td>" + MT.money(r.newmrr, "USD", 0) + "</td>" +
+        "<td class=\"neg\">−" + MT.money(r.churned, "USD", 0) + "</td>" +
+        "<td><strong>" + MT.money(r.end, "USD", 0) + "</strong></td>" +
+        "<td class=\"" + (chg >= 0 ? "pos" : "neg") + "\">" + (chg >= 0 ? "+" : "−") + MT.money(Math.abs(chg), "USD", 0) + "</td>" +
+        "<td>" + (isFinite(r.accounts) ? MT.num(r.accounts, 0) : "—") + "</td>" +
+        "</tr>";
+    });
+    tableBody.innerHTML = html;
+    renderChart(rows);
+  }
+
+  function summary() {
+    var s = last;
+    return "MRR projection\n" +
+      "Start MRR: " + MT.money(s.start, "USD", 0) + " / month\n" +
+      "New MRR: " + MT.money(s.add, "USD", 0) + " / month\n" +
+      "Churn: " + MT.num(s.c * 100, 1) + "% per month\n" +
+      "After " + s.n + " months: " + MT.money(s.end, "USD", 0) + " MRR (" + MT.money(s.end * 12, "USD", 0) + " ARR)\n" +
+      "Steady-state ceiling: " + (isFinite(s.ceiling) ? MT.money(s.ceiling, "USD", 0) : "none") + "\n" +
+      "Calculated at jjhh7777.github.io/micro-tools/mrr-simulator.html";
+  }
+
+  [startEl, newEl, churnEl, arpaEl].forEach(function (el) { el.addEventListener("input", render); });
+  monthsEl.addEventListener("change", render);
+  document.getElementById("copy-btn").addEventListener("click", function () { MT.copy(summary(), statusEl, "Summary copied"); });
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    startEl.value = 5000; newEl.value = 2000; churnEl.value = 4; arpaEl.value = 29; monthsEl.value = "12";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

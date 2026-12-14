@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Micro Tools</title>
+<meta name="description" content="What Micro Tools is, who it is for, how the calculators are built, and the assumptions behind each formula.">
+<link rel="canonical" href="https://jjhh7777.github.io/micro-tools/about.html">
+<meta property="og:title" content="About Micro Tools">
+<meta property="og:description" content="A small, static collection of calculators for freelancers, creators and small operators.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjhh7777.github.io/micro-tools/about.html">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b54e0'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">μ</span> Micro Tools</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="freelance-rate.html">Freelance rate</a>
+      <a href="fee-calculator.html">Payout fees</a>
+      <a href="mrr-simulator.html">MRR simulator</a>
+      <a href="kwh-cost.html">Electricity cost</a>
+      <a href="text-cleaner.html">Text cleaner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Micro Tools</a> / About</p>
+
+    <div class="tool-head">
+      <h1>About Micro Tools</h1>
+      <p class="lede">
+        A small collection of calculators for people who sell their own time, products or subscriptions —
+        built as plain static pages so they load fast, work on a phone, and ask for nothing.
+      </p>
+    </div>
+
+    <div class="prose" style="margin-top:8px">
+      <h2>What is here</h2>
+      <p>
+        Five tools, each answering one question:
+      </p>
+      <ul>
+        <li><a href="freelance-rate.html">Freelance Hourly Rate &amp; Tax Buffer</a> — what you must charge to
+        keep a given income after tax, expenses and holiday.</li>
+        <li><a href="fee-calculator.html">Creator &amp; Seller Net Payout</a> — what a sale pays you after
+        platform fees, or what to charge to net a target amount.</li>
+        <li><a href="mrr-simulator.html">SaaS MRR &amp; Churn Simulator</a> — where recurring revenue lands
+        over 12, 24 or 36 months, and the ceiling churn imposes.</li>
+        <li><a href="kwh-cost.html">Appliance Electricity Cost</a> — watts and hours converted into money per
+        day, month and year.</li>
+        <li><a href="text-cleaner.html">URL Slug, Case &amp; Line Cleaner</a> — paste text, get clean lines,
+        sorted lists, any letter case and a publishable slug.</li>
+      </ul>
+
+      <h2>How it is built</h2>
+      <p>
+        The whole site is a handful of HTML files, one stylesheet and a little JavaScript. There is no
+        database, no server-side code, no framework, no build step and no third-party script. Every
+        calculation runs in your browser from the numbers you type. The files are served by GitHub Pages,
+        which is why the pages are plain and the site has no login.
+      </p>
+      <p>
+        That design is deliberate. It means the site works when a single page is cached, it costs nothing to
+        run, there is no account to create, and there is nothing on the server to leak — because nothing you
+        type is ever sent to a server. It also means the tools only do what is written on the page: no
+        personalisation, no saved history, no “recently used” list.
+      </p>
+
+      <h2>How the formulas were chosen</h2>
+      <p>
+        Each tool shows its formula on the page, in the same notation you would find in a spreadsheet. The
+        aim is that you can check the maths by hand — and that when a number surprises you, you can see
+        exactly which assumption produced it. Where a model has to guess, it says so:
+      </p>
+      <ul>
+        <li>The rate calculator treats business expenses as paid from pre-tax revenue unless you tick the
+        deductible box, and uses one blended tax percentage rather than progressive brackets.</li>
+        <li>The payout calculator uses typical published fee schedules, which change; it cannot know your
+        plan, your country or your card mix.</li>
+        <li>The MRR simulator assumes a constant amount of new revenue and a constant churn rate, and
+        therefore produces a ceiling rather than a forecast.</li>
+        <li>The electricity calculator assumes the appliance draws its rated power for exactly the hours
+        entered, which is an upper bound for anything that cycles on and off.</li>
+        <li>The text cleaner keeps letters and digits from any script and cannot transliterate them, so
+        non-Latin slugs arrive percent-encoded when shared.</li>
+      </ul>
+
+      <h2>What this site is not</h2>
+      <p>
+        None of this is financial, tax, legal or engineering advice. The results are estimates built from the
+        numbers you enter and from published rates that may already be out of date. Before you set a price,
+        sign a contract or make a purchase based on a figure here, confirm it against your own bills, your
+        accountant, or the provider’s current pricing page. If a result looks wrong, it probably is — tell us
+        and we will fix the page.
+      </p>
+
+      <h2>Corrections and requests</h2>
+      <p>
+        If a formula is wrong, a preset is out of date, or a tool you need is missing, the
+        <a href="contact.html">contact page</a> explains where to send it. Corrections to a calculation are
+        treated as bugs and get fixed in the page source, which is public.
+      </p>
+
+      <p style="color:var(--muted);font-size:.86rem;margin-top:28px">Last updated: 14 December 2026.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Micro Tools</strong> — free calculators for freelancers, creators and small operators.<br>
+      Static site, no accounts, no analytics, no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="font-size:.8rem;max-width:none">© <span data-year>2026</span> Micro Tools. Estimates only — not financial, tax or legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

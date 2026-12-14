@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Slug, Case &amp; Line Cleaner (instant, no sign-up)</title>
+<meta name="description" content="Paste text and get clean lines, de-duplicated lists, alphabetical sorting, any letter case, and a ready-to-use SEO URL slug — with live word, character and line counts.">
+<link rel="canonical" href="https://jjhh7777.github.io/micro-tools/text-cleaner.html">
+<meta property="og:title" content="URL Slug, Case &amp; Line Cleaner">
+<meta property="og:description" content="Clean whitespace, remove duplicate lines, sort, change case and generate SEO slugs — instantly in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjhh7777.github.io/micro-tools/text-cleaner.html">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b54e0'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"URL Slug, Case & Line Cleaner","url":"https://jjhh7777.github.io/micro-tools/text-cleaner.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Cleans pasted text: trims whitespace, removes duplicate and empty lines, sorts lines, converts letter case, generates SEO-friendly URL slugs and counts words and characters."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What makes a good URL slug?","acceptedAnswer":{"@type":"Answer","text":"Short, lowercase, hyphen-separated, and made of the words a person would actually search for. Drop filler words such as the, a, and of, remove punctuation and accents, keep it under about 60 characters, and avoid changing it later because old links break."}},
+{"@type":"Question","name":"Is my text sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The page is a static file and every transformation runs as JavaScript inside your browser. Nothing is uploaded, stored or logged, and closing the tab discards everything."}},
+{"@type":"Question","name":"Should I use hyphens, underscores or camelCase in a URL?","acceptedAnswer":{"@type":"Answer","text":"Hyphens for URLs. Search engines treat hyphens as word separators, while underscores tend to join words together. Underscores and camelCase are for code identifiers, where they are appropriate; in a public URL, stay with hyphens."}},
+{"@type":"Question","name":"Why remove duplicate lines?","acceptedAnswer":{"@type":"Answer","text":"Merged lists — keywords, email addresses, product codes, category names — almost always contain repeats, and duplicates distort counts, inflate file sizes and cause double sends. Removing them before sorting is usually the first step in cleaning a list."}},
+{"@type":"Question","name":"How are characters counted?","acceptedAnswer":{"@type":"Answer","text":"Characters with spaces counts every character including line breaks; characters without spaces excludes spaces and tabs. Words are counted as runs of non-space characters, which is the convention most publishing tools use. Reading time assumes about 200 words per minute."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">μ</span> Micro Tools</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="freelance-rate.html">Freelance rate</a>
+      <a href="fee-calculator.html">Payout fees</a>
+      <a href="mrr-simulator.html">MRR simulator</a>
+      <a href="kwh-cost.html">Electricity cost</a>
+      <a href="text-cleaner.html" aria-current="page">Text cleaner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Micro Tools</a> / Text cleaner</p>
+
+    <div class="tool-head">
+      <h1>URL Slug, Case &amp; Line Cleaner</h1>
+      <p class="lede">
+        Paste anything — a heading, a keyword list, a column of product names, a paragraph you want to turn
+        into a permalink — and get clean text, a tidy list, or a publish-ready slug. Nothing leaves the page.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="input-h">
+        <h2 id="input-h">Your text</h2>
+        <p class="panel-sub">Type or paste. Output updates as you go.</p>
+
+        <div class="field">
+          <label for="input" class="visually-hidden">Text to clean</label>
+          <textarea id="input" spellcheck="false" placeholder="Paste your text here…
+
+One item per line works best for lists."></textarea>
+        </div>
+
+        <fieldset>
+          <legend>Line cleaning</legend>
+          <label class="check"><input type="checkbox" id="opt-trim" checked> <span>Trim spaces at the start and end of each line</span></label>
+          <label class="check"><input type="checkbox" id="opt-collapse" checked> <span>Collapse repeated spaces inside lines</span></label>
+          <label class="check"><input type="checkbox" id="opt-empty" checked> <span>Remove empty lines</span></label>
+          <label class="check"><input type="checkbox" id="opt-dedupe"> <span>Remove duplicate lines (ignoring case)</span></label>
+          <label class="check"><input type="checkbox" id="opt-sort"> <span>Sort lines A→Z</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="case">Letter case</label>
+          <select id="case">
+            <option value="none" selected>Leave as is</option>
+            <option value="lower">lowercase</option>
+            <option value="upper">UPPERCASE</option>
+            <option value="title">Title Case</option>
+            <option value="sentence">Sentence case</option>
+            <option value="camel">camelCase</option>
+            <option value="pascal">PascalCase</option>
+            <option value="snake">snake_case</option>
+            <option value="kebab">kebab-case</option>
+            <option value="const">CONSTANT_CASE</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-ghost btn-sm" id="sample-btn">Load sample</button>
+          <button type="button" class="btn-ghost btn-sm" id="use-output-btn">Use output as input</button>
+          <button type="button" class="btn-ghost btn-sm" id="clear-btn">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="output-h" aria-live="polite">
+        <h2 id="output-h">Result</h2>
+
+        <div class="count-grid">
+          <div class="count-box"><div class="n" id="c-words">0</div><div class="t">Words</div></div>
+          <div class="count-box"><div class="n" id="c-chars">0</div><div class="t">Characters</div></div>
+          <div class="count-box"><div class="n" id="c-chars-ns">0</div><div class="t">No spaces</div></div>
+          <div class="count-box"><div class="n" id="c-lines">0</div><div class="t">Lines</div></div>
+          <div class="count-box"><div class="n" id="c-read">0m</div><div class="t">Read time</div></div>
+        </div>
+
+        <div class="field">
+          <label for="slug">URL slug</label>
+          <div class="input-affix">
+            <input type="text" id="slug" readonly value="">
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:14px">
+          <div class="field" style="margin-bottom:0">
+            <label for="sep">Separator</label>
+            <select id="sep">
+              <option value="-" selected>hyphen ( - )</option>
+              <option value="_">underscore ( _ )</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="maxlen">Max length</label>
+            <input type="number" id="maxlen" value="60" min="10" max="200" step="5" inputmode="numeric">
+          </div>
+        </div>
+
+        <label class="check"><input type="checkbox" id="opt-stops" checked> <span>Drop common filler words (a, the, of, and…)</span></label>
+        <label class="check"><input type="checkbox" id="opt-firstline"> <span>Build the slug from the first line only</span></label>
+
+        <div class="btn-row" style="margin-bottom:14px">
+          <button type="button" class="btn-primary btn-sm" id="copy-slug">Copy slug</button>
+          <span class="copy-status" id="slug-status" hidden></span>
+        </div>
+
+        <div class="output-box" id="output" tabindex="0" aria-label="Cleaned output"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="copy-out">Copy output</button>
+          <button type="button" class="btn-ghost" id="download">Download .txt</button>
+          <span class="copy-status" id="copy-status" hidden></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="prose">
+      <h2>What this tool actually does</h2>
+      <p>
+        Four small jobs that come up constantly when you publish something: turning a headline into a URL,
+        tidying a pasted list, changing letter case, and counting what you have written. Each is trivial on its
+        own and annoying to do by hand twenty times. Everything here runs locally in your browser — there is no
+        server to send text to, no account, and no history kept.
+      </p>
+
+      <h3>Slugs: the part of a URL people actually read</h3>
+      <p>
+        A slug is the readable end of a URL: <code>/text-cleaner</code> rather than <code>/?p=4821</code>. It
+        exists for humans first — someone glancing at a link should know what it points to — and search engines
+        use it as a weak relevance signal. The rules are simple and the tool applies them in order:
+      </p>
+      <ul>
+        <li><strong>Lowercase everything.</strong> Mixed case in URLs creates duplicate-page risks, because
+        servers may treat <code>/Guide</code> and <code>/guide</code> as different pages.</li>
+        <li><strong>Strip accents and replace them with the plain letter</strong> — <em>Café</em> becomes
+        <em>cafe</em>, not a string of percent-encoded bytes.</li>
+        <li><strong>Replace anything that is not a letter or digit</strong> with the separator. Apostrophes go
+        rather than become hyphens: <em>don’t</em> → <em>dont</em>.</li>
+        <li><strong>Collapse and trim separators</strong> so you never get <code>a--b-</code> or a trailing
+        hyphen.</li>
+        <li><strong>Drop filler words</strong> if you like — <em>how to clean a list of lines</em> becomes
+        <em>clean-list-lines</em>. Keep them when the phrase is a known search term.</li>
+        <li><strong>Stay under about 60 characters.</strong> Shorter slugs are easier to share, read aloud and
+        remember, and they survive being pasted into chat apps that wrap long links.</li>
+      </ul>
+      <p>
+        One habit worth adopting: once a slug is published, leave it alone. Changing it breaks every link,
+        bookmark and search result pointing at that page. If you must change it, set up a redirect at the old
+        address.
+      </p>
+
+      <h3>Cleaning and de-duplicating lists</h3>
+      <p>
+        Pasted lists carry invisible baggage: trailing spaces, double spaces after punctuation, blank lines
+        from copy-paste, and duplicates that differ only in capitalisation. Turning on trimming, space
+        collapsing and de-duplication usually removes a quarter of a messy list without losing any information.
+        Sorting afterwards makes it possible to spot near-duplicates — <em>Nike Air</em> and <em>Nike Air
+        Shoes</em> end up next to each other instead of a hundred lines apart.
+      </p>
+      <p>
+        The <em>Use output as input</em> button is there for chained work: de-duplicate and sort first, then
+        switch the case to snake_case, then copy the result as a set of variable names. Each step is visible, so
+        you can check it before the next one runs.
+      </p>
+
+      <h3>Case conversion, and when each one is right</h3>
+      <ul>
+        <li><strong>Title Case</strong> — headings, article titles, table column names. Small words stay lower
+        case unless they begin or end the phrase.</li>
+        <li><strong>Sentence case</strong> — body copy, captions, most UI labels. Takes the shouting out of
+        text that was pasted in capitals.</li>
+        <li><strong>lowercase / UPPERCASE</strong> — data normalisation, codes, SKUs, tags.</li>
+        <li><strong>camelCase, PascalCase, snake_case, CONSTANT_CASE</strong> — code identifiers. Word cases
+        apply line by line, so a column of product names becomes a column of variable names.</li>
+      </ul>
+
+      <div class="note">
+        <strong>Counts are approximations.</strong> Words are counted as runs of non-space characters, which
+        is how most publishing platforms do it. If a form has a hard character limit, paste the final text into
+        that form rather than trusting any counter, this one included.
+      </div>
+
+      <h3>Character counts that actually matter</h3>
+      <p>
+        Meta titles get truncated around 60 characters and meta descriptions around 155–160. Social posts have
+        their own limits, and email subject lines shorten on phones. All of those are characters, not words, so
+        the counter here is on characters with spaces — the same measure the platforms use. Reading time is
+        words divided by 200 per minute, a standard rough figure for adult silent reading of ordinary prose;
+        technical text runs slower.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>Is my text uploaded anywhere?</summary>
+          <div class="answer">
+            <p>No. This is a static HTML page with no backend. Every transformation happens in your browser
+            with JavaScript, nothing is stored in a database, and nothing is sent over the network after the
+            page loads. Closing the tab discards everything you typed.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Why do underscores look worse than hyphens in a URL?</summary>
+          <div class="answer">
+            <p>Because search engines treat a hyphen as a word separator and an underscore as part of a word.
+            To a crawler, <code>text_cleaner</code> can read as one token while <code>text-cleaner</code> reads
+            as two words. Hyphens are also easier to read in print and when a link wraps across lines.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Should I remove filler words from a slug?</summary>
+          <div class="answer">
+            <p>Usually yes — they add length without adding meaning. The exception is a phrase people actually
+            type, such as “how to” or “near me”. Compare both versions and pick the one a reader would
+            recognise at a glance; that is the same judgement a search engine makes.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What does “ignoring case” mean for duplicates?</summary>
+          <div class="answer">
+            <p>With that option the tool keeps the first occurrence and drops later lines that match it once
+            both are lowercased. So <em>Apple</em>, <em>apple</em> and <em>APPLE</em> count as one line, and the
+            first spelling is preserved. Turn the option off when case is meaningful, as with product codes.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can it handle non-Latin text?</summary>
+          <div class="answer">
+            <p>It keeps letters and digits from any script, so Korean, Japanese or Cyrillic text survives
+            cleaning and case conversion (where the script has case). Slugs with non-Latin characters are valid
+            modern URLs but get percent-encoded into long strings when shared, so a transliterated slug is often
+            friendlier.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How is reading time calculated?</summary>
+          <div class="answer">
+            <p>Word count divided by 200 words per minute, rounded to the nearest minute, with a minimum of one
+            minute for any non-empty text. It is a rough guide for blog posts and documentation, not a
+            measurement of your specific reading speed.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="freelance-rate.html">Freelance rate calculator</a></li>
+          <li><a href="fee-calculator.html">Payout fee calculator</a></li>
+          <li><a href="mrr-simulator.html">MRR &amp; churn simulator</a></li>
+          <li><a href="kwh-cost.html">Electricity cost calculator</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Micro Tools</strong> — free calculators for freelancers, creators and small operators.<br>
+      Static site, no accounts, no analytics, no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="font-size:.8rem;max-width:none">© <span data-year>2026</span> Micro Tools. Estimates only — not financial, tax or legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("input");
+  var output = document.getElementById("output");
+  var slugEl = document.getElementById("slug");
+  var caseEl = document.getElementById("case");
+  var sepEl = document.getElementById("sep");
+  var maxEl = document.getElementById("maxlen");
+  var optTrim = document.getElementById("opt-trim");
+  var optCollapse = document.getElementById("opt-collapse");
+  var optEmpty = document.getElementById("opt-empty");
+  var optDedupe = document.getElementById("opt-dedupe");
+  var optSort = document.getElementById("opt-sort");
+  var optStops = document.getElementById("opt-stops");
+  var optFirst = document.getElementById("opt-firstline");
+  var copyStatus = document.getElementById("copy-status");
+  var slugStatus = document.getElementById("slug-status");
+
+  var counts = {
+    words: document.getElementById("c-words"),
+    chars: document.getElementById("c-chars"),
+    charsNs: document.getElementById("c-chars-ns"),
+    lines: document.getElementById("c-lines"),
+    read: document.getElementById("c-read")
+  };
+
+  var SMALL = ["a", "an", "the", "and", "or", "but", "nor", "for", "of", "on", "in", "at", "to", "by", "with", "as", "is", "are", "was", "were", "be", "from"];
+  var STOP = ["a", "an", "the", "and", "or", "of", "in", "on", "at", "to", "for", "with", "by", "from", "is", "are", "be", "this", "that", "it", "your", "you"];
+
+  function words(str) {
+    return str.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  }
+
+  function titleCase(str) {
+    var index = 0;
+    return str.replace(/[\p{L}\p{N}][\p{L}\p{N}'\u2019]*/gu, function (w) {
+      var low = w.toLowerCase();
+      var out;
+      if (index > 0 && SMALL.indexOf(low) !== -1) out = low;
+      else out = low.charAt(0).toUpperCase() + low.slice(1);
+      index++;
+      return out;
+    });
+  }
+
+  function sentenceCase(str) {
+    var lower = str.toLowerCase();
+    return lower.replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu, function (m, pre, ch) {
+      return pre + ch.toUpperCase();
+    });
+  }
+
+  function wordCase(str, style) {
+    var sep = { camel: "", pascal: "", snake: "_", kebab: "-", "const": "_" }[style];
+    return str.split(/\r?\n/).map(function (line) {
+      var w = words(line).map(function (x) { return x.toLowerCase(); });
+      if (style === "const") return w.join("_").toUpperCase();
+      if (style === "snake" || style === "kebab") return w.join(sep);
+      return w.map(function (x, i) {
+        if (style === "pascal" || i > 0) return x.charAt(0).toUpperCase() + x.slice(1);
+        return x;
+      }).join("");
+    }).join("\n");
+  }
+
+  function applyCase(str, mode) {
+    switch (mode) {
+      case "lower": return str.toLowerCase();
+      case "upper": return str.toUpperCase();
+      case "title": return titleCase(str);
+      case "sentence": return sentenceCase(str);
+      case "camel": return wordCase(str, "camel");
+      case "pascal": return wordCase(str, "pascal");
+      case "snake": return wordCase(str, "snake");
+      case "kebab": return wordCase(str, "kebab");
+      case "const": return wordCase(str, "const");
+      default: return str;
+    }
+  }
+
+  function transform(text) {
+    var lines = text.replace(/\r\n?/g, "\n").split("\n");
+    if (optTrim.checked) lines = lines.map(function (l) { return l.trim(); });
+    if (optCollapse.checked) lines = lines.map(function (l) { return l.replace(/[ \t]+/g, " "); });
+    if (optEmpty.checked) lines = lines.filter(function (l) { return l.length > 0; });
+    if (optDedupe.checked) {
+      var seen = Object.create(null);
+      lines = lines.filter(function (l) {
+        var k = l.toLowerCase();
+        if (seen[k]) return false;
+        seen[k] = true;
+        return true;
+      });
+    }
+    if (optSort.checked) {
+      lines.sort(function (a, b) { return a.localeCompare(b, undefined, { sensitivity: "base", numeric: true }); });
+    }
+    return applyCase(lines.join("\n"), caseEl.value);
+  }
+
+  function makeSlug(text) {
+    var src = optFirst.checked ? (text.split(/\r?\n/).find(function (l) { return l.trim(); }) || "") : text;
+    var base = src
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/['’ʼ`]/g, "")
+      .replace(/&/g, " and ");
+    var tokens = base.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    if (optStops.checked && tokens.length > 1) {
+      var filtered = tokens.filter(function (t, i) {
+        return STOP.indexOf(t) === -1 || i === 0 || i === tokens.length - 1;
+      });
+      if (filtered.length) tokens = filtered;
+    }
+    var sep = sepEl.value;
+    var max = Math.max(parseInt(maxEl.value, 10) || 60, 10);
+    var out = "";
+    for (var i = 0; i < tokens.length; i++) {
+      var next = out ? out + sep + tokens[i] : tokens[i];
+      if (next.length > max) break;
+      out = next;
+    }
+    if (!out) out = tokens.slice(0, 1).join("").slice(0, max);
+    return out.replace(new RegExp("\\" + sep + "+", "g"), sep).replace(new RegExp("^\\" + sep + "|\\" + sep + "$", "g"), "");
+  }
+
+  function render() {
+    var raw = input.value;
+    var out = transform(raw);
+    output.textContent = out;
+
+    var ws = words(out);
+    var wordCount = ws.length;
+    var chars = out.length;
+    var charsNs = out.replace(/[ \t\r\n]/g, "").length;
+    var lineCount = out ? out.split("\n").filter(function (l) { return l.trim().length; }).length : 0;
+
+    counts.words.textContent = MT.num(wordCount, 0);
+    counts.chars.textContent = MT.num(chars, 0);
+    counts.charsNs.textContent = MT.num(charsNs, 0);
+    counts.lines.textContent = MT.num(lineCount, 0);
+    counts.read.textContent = (wordCount === 0 ? 0 : Math.max(1, Math.round(wordCount / 200))) + "m";
+
+    slugEl.value = raw.trim() ? makeSlug(raw) : "";
+  }
+
+  var renderSoon = MT.debounce(render, 90);
+  input.addEventListener("input", renderSoon);
+  ["opt-trim", "opt-collapse", "opt-empty", "opt-dedupe", "opt-sort", "opt-stops", "opt-firstline"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", render);
+  });
+  [caseEl, sepEl].forEach(function (el) { el.addEventListener("change", render); });
+  maxEl.addEventListener("input", renderSoon);
+
+  document.getElementById("copy-out").addEventListener("click", function () {
+    MT.copy(output.textContent, copyStatus, "Output copied");
+  });
+  document.getElementById("copy-slug").addEventListener("click", function () {
+    MT.copy(slugEl.value, slugStatus, "Slug copied");
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", function () {
+    input.value = "";
+    input.focus();
+    render();
+  });
+
+  document.getElementById("use-output-btn").addEventListener("click", function () {
+    input.value = output.textContent;
+    render();
+  });
+
+  document.getElementById("download").addEventListener("click", function () {
+    var blob = new Blob([output.textContent], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = (slugEl.value || "cleaned-text") + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  document.getElementById("sample-btn").addEventListener("click", function () {
+    input.value = [
+      "  How to Clean a Messy List of Lines  ",
+      "",
+      "  bookkeeping  ",
+      "Invoicing",
+      "bookkeeping",
+      "  email   templates ",
+      "Project   management",
+      "Invoicing",
+      "",
+      "invoice tracking"
+    ].join("\n");
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
