@@ -634,7 +634,7 @@ profit         = orders × contribution − ad_spend</div>
       svg += '<text class="lbl" x="' + (plotL - 8) + '" y="' + (y0 + 12) + '" text-anchor="end">' +
         MT.num(p.roas, p.roas % 1 === 0 ? 0 : 2) + "x</text>";
       svg += '<rect class="bar" x="' + barX.toFixed(1) + '" y="' + y0 + '" width="' + barW.toFixed(1) +
-        '" height="14" rx="3" fill="' + (p.profit >= 0 ? "#2b54e0" : "#e0574a") + '" opacity="0.85"></rect>';
+        '" height="14" rx="3" style="fill:' + (p.profit >= 0 ? "#2b54e0" : "#d9534a") + '" opacity="0.85"></rect>';
       svg += '<text class="lbl" x="' + valX + '" y="' + (y0 + 12) + '" text-anchor="start">' +
         money(p.profit, 0) + "</text>";
     }
