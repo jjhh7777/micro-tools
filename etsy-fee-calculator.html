@@ -717,7 +717,7 @@ profit_margin  = profit ÷ order_total</div>
       " shipping · " + money(r.costs) + " of your own costs · " +
       (s.oaPct > 0 ? s.oaPct + "% Offsite Ads" : "no Offsite Ads");
 
-    out.profit.textContent = money(r.profit);
+    out.profit.textContent = money(Math.abs(r.profit) < 0.005 ? 0 : r.profit);
     out.profit.className = "value" + (r.profit >= 0 ? "" : " neg");
     out.profitSub.textContent = MT.pct(r.margin * 100, 1) + " margin on a " + money(r.orderTotal) +
       " order · " + money(r.payout) + " payout before your costs";
@@ -773,15 +773,17 @@ profit_margin  = profit ÷ order_total</div>
     var html = "", points = [];
     rows.forEach(function (p) {
       var rr = computeEtsy(withPrice(s, p));
+      var profit = Math.abs(rr.profit) < 0.005 ? 0 : rr.profit;
+      var margin = Math.abs(rr.margin) < 0.00005 ? 0 : rr.margin;
       var isCurrent = Math.abs(p - r.price) < 0.005;
       html += "<tr" + (isCurrent ? ' style="font-weight:700"' : "") + ">" +
         "<td>" + priceLabel(p) + (isCurrent ? " (yours)" : "") + "</td>" +
         "<td>" + money(rr.totalFees) + "</td>" +
         "<td>" + money(rr.payout) + "</td>" +
-        "<td class=\"" + (rr.profit >= 0 ? "pos" : "neg") + "\">" + money(rr.profit) + "</td>" +
-        "<td>" + MT.pct(rr.margin * 100, 1) + "</td>" +
+        "<td class=\"" + (profit >= 0 ? "pos" : "neg") + "\">" + money(profit) + "</td>" +
+        "<td>" + MT.pct(margin * 100, 1) + "</td>" +
         "</tr>";
-      points.push({ price: p, profit: rr.profit, current: isCurrent });
+      points.push({ price: p, profit: profit, current: isCurrent });
     });
     ladderBody.innerHTML = html;
     ladderSub.textContent = "Same order, same costs (" + money(r.costs) + "), fees " +
