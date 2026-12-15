@@ -1,6 +1,6 @@
 # Micro Tools
 
-Five small, free, privacy-first calculators for freelancers, creators and small operators.
+Six small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -13,6 +13,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `fee-calculator.html` | Sale price → net payout after platform fees, and reverse (net → price), with presets for Stripe, PayPal, Gumroad, Lemon Squeezy, Payhip, Ko-fi and Patreon |
 | `mrr-simulator.html` | Starting MRR + new MRR/month + churn → month-by-month projection, steady-state ceiling and SVG chart |
 | `kwh-cost.html` | Watts × hours × $/kWh → kWh and cost per day, month and year |
+| `roas-calculator.html` | Price, product cost, shipping and payment fees → break-even ROAS and break-even CPA, plus profit or loss on real ad spend, target ROAS and a profit-by-ROAS table |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
 Supporting pages: `index.html`, `about.html`, `privacy.html`, `contact.html`, `404.html`,

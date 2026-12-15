@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-Even ROAS Calculator — Ad Profit, CPA &amp; Target ROAS</title>
+<meta name="description" content="Enter your price, product cost, shipping and payment fees to get the break-even ROAS and CPA your ads need, then see the profit or loss on real ad spend.">
+<link rel="canonical" href="https://jjhh7777.github.io/micro-tools/roas-calculator.html">
+<meta property="og:title" content="Break-Even ROAS &amp; Ad Profit Calculator">
+<meta property="og:description" content="The ROAS you need before ads make money — plus break-even CPA, target ROAS and profit at any spend. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjhh7777.github.io/micro-tools/roas-calculator.html">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b54e0'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Break-Even ROAS & Ad Profit Calculator","url":"https://jjhh7777.github.io/micro-tools/roas-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates the break-even ROAS and break-even CPA for an e-commerce or digital product offer from selling price, product cost, shipping and payment fees, then converts ad spend and orders into profit or loss."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good ROAS?","acceptedAnswer":{"@type":"Answer","text":"There is no universal number. A good ROAS is any ROAS above the one your own margins need. A digital product with a 90% contribution margin can be profitable at 1.2x, while a dropshipped item with a 30% margin loses money at 3x. Work out the break-even ROAS from your price and variable costs first, then treat that figure as the floor."}},
+{"@type":"Question","name":"Is ROAS the same as ROI?","acceptedAnswer":{"@type":"Answer","text":"No. ROAS compares revenue to ad spend (revenue divided by ad spend) and ignores your product, shipping and payment costs. ROI compares profit to cost. A 4x ROAS sounds excellent, but if three quarters of that revenue goes to costs, the campaign is close to flat. Break-even ROAS bridges the two: it is the ROAS at which the campaign's profit is exactly zero."}},
+{"@type":"Question","name":"Should I use break-even ROAS or break-even CPA?","acceptedAnswer":{"@type":"Answer","text":"They are the same constraint expressed two ways. Break-even CPA is the highest amount you can pay for one order before losing money; break-even ROAS is that amount expressed as a ratio of revenue. Use CPA when your ad platform optimises for purchases and you think in orders, and ROAS when you think in revenue — for example with mixed order values."}},
+{"@type":"Question","name":"How do discounts and returns change break-even ROAS?","acceptedAnswer":{"@type":"Answer","text":"Both raise it. A 20% discount cuts revenue per order but barely touches the product cost, so the contribution margin falls much faster than the price. Returns do the same and also add handling cost: enter an effective average order value that already nets out returns, and add a returns allowance to the other per-order cost field."}},
+{"@type":"Question","name":"What is blended ROAS or MER?","acceptedAnswer":{"@type":"Answer","text":"Blended ROAS (often called marketing efficiency ratio, MER) is total revenue divided by total marketing spend across all channels, including organic sales. It is the number that matches your bank account, while platform-reported ROAS usually counts only the sales that platform claims. Compare your break-even ROAS against blended figures when you are deciding how much to spend overall, and against platform ROAS when you are deciding which channel to fund."}},
+{"@type":"Question","name":"Why does my ad platform report a much higher ROAS than my books?","acceptedAnswer":{"@type":"Answer","text":"Attribution windows, view-through and click-through conversions, repeat purchases inside the window, and modelled conversions all inflate platform figures. Tax, shipping subsidies, refunds and payment fees never appear there either. The reliable test is to compare revenue and spend over a fixed period in your own store and bank data, using the same break-even ROAS from this page as the benchmark."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">μ</span> Micro Tools</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="freelance-rate.html">Freelance rate</a>
+      <a href="fee-calculator.html">Payout fees</a>
+      <a href="mrr-simulator.html">MRR simulator</a>
+      <a href="kwh-cost.html">Electricity cost</a>
+      <a href="roas-calculator.html" aria-current="page">Break-even ROAS</a>
+      <a href="text-cleaner.html">Text cleaner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Micro Tools</a> / Break-even ROAS</p>
+
+    <div class="tool-head">
+      <h1>Break-Even ROAS &amp; Ad Profit Calculator</h1>
+      <p class="lede">
+        A 2x ROAS feels like a win until you subtract the product, the postage and the card fee. Put your
+        price and your per-order costs in and see the ROAS your ads actually need — then check what the
+        spend you really ran made or lost.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="inputs-h">
+        <h2 id="inputs-h">Your offer and the campaign</h2>
+        <p class="panel-sub">Start from a preset, then replace the numbers with yours.</p>
+
+        <form id="roas-form" onsubmit="return false;">
+          <div class="field">
+            <label for="preset">Starting point</label>
+            <select id="preset">
+              <option value="">— choose a business type —</option>
+              <option value="49,15,6,2.9,0.3,1">Physical product, healthy margin</option>
+              <option value="49,28,6,2.9,0.3,1">Physical product, thin margin</option>
+              <option value="89,22,18,2.9,0.3,3">Print on demand / made to order</option>
+              <option value="199,5,0,2.9,0.3,2">Digital download or course</option>
+              <option value="39,8,4,2.9,0.3,1">Dropshipping, low ticket</option>
+              <option value="29,0,0,2.9,0.3,1">Subscription, first month</option>
+              <option value="120,45,12,2.9,0.3,4">Handmade, high touch</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="aov">Average order value</label>
+              <div class="input-affix">
+                <input type="number" id="aov" value="49" min="0" step="0.01" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+              <span class="hint">What the customer pays, including shipping you charge.</span>
+            </div>
+            <div class="field">
+              <label for="cogs">Product cost per order</label>
+              <div class="input-affix">
+                <input type="number" id="cogs" value="15" min="0" step="0.01" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+              <span class="hint">Landed cost of goods: unit cost plus inbound freight.</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="ship">Shipping &amp; fulfilment</label>
+              <div class="input-affix">
+                <input type="number" id="ship" value="6" min="0" step="0.01" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="other">Other cost per order</label>
+              <div class="input-affix">
+                <input type="number" id="other" value="1" min="0" step="0.01" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="feePct">Payment fee</label>
+              <div class="input-affix">
+                <input type="number" id="feePct" value="2.9" min="0" max="100" step="0.1" inputmode="decimal">
+                <span class="affix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="feeFixed">Fixed fee per order</label>
+              <div class="input-affix">
+                <input type="number" id="feeFixed" value="0.3" min="0" step="0.01" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="spend">Ad spend</label>
+              <div class="input-affix">
+                <input type="number" id="spend" value="1000" min="0" step="1" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="orders">Orders from that spend</label>
+              <input type="number" id="orders" value="30" min="0" step="1" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="target">Target profit margin on revenue</label>
+            <div class="input-affix">
+              <input type="number" id="target" value="10" min="0" max="99" step="1" inputmode="decimal">
+              <span class="affix">%</span>
+            </div>
+            <span class="hint">Optional: the ROAS needed to keep this much of revenue after ads, not just to break even.</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="copy-btn">Copy summary</button>
+            <button type="button" class="btn-ghost" id="reset-btn">Reset</button>
+            <span class="copy-status" id="copy-status" hidden></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="result-h" aria-live="polite">
+        <h2 id="result-h">What your ads need</h2>
+        <p class="panel-sub" id="result-sub">—</p>
+
+        <div class="result-hero">
+          <div class="label">Break-even ROAS</div>
+          <div class="value" id="out-ber">—</div>
+          <p class="sub" id="out-ber-sub">—</p>
+        </div>
+
+        <ul class="result-list">
+          <li class="is-key"><span class="k">Contribution margin per order</span><span class="v" id="out-cm">—</span></li>
+          <li><span class="k">Contribution margin, % of price</span><span class="v" id="out-cmr">—</span></li>
+          <li class="is-key"><span class="k">Break-even CPA (max cost per order)</span><span class="v" id="out-becpa">—</span></li>
+          <li><span class="k">Your ROAS from this campaign</span><span class="v" id="out-roas">—</span></li>
+          <li><span class="k">Your cost per order</span><span class="v" id="out-cpa">—</span></li>
+          <li><span class="k">Profit after ad spend</span><span class="v" id="out-profit">—</span></li>
+          <li><span class="k">Profit per order after ads</span><span class="v" id="out-ppo">—</span></li>
+          <li><span class="k">Spend that breaks even on these orders</span><span class="v" id="out-maxspend">—</span></li>
+          <li><span class="k">ROAS needed for <span id="target-echo">10%</span> profit margin</span><span class="v" id="out-targetroas">—</span></li>
+        </ul>
+
+        <div class="note" id="verdict" style="margin:16px 0 0" hidden></div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="sens-h">
+      <h2 id="sens-h">Profit at other ROAS levels</h2>
+      <p class="panel-sub" id="sens-sub">Same revenue, same margins — a different cost per dollar of sales.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ROAS</th>
+              <th scope="col">Ad spend</th>
+              <th scope="col">Profit / loss</th>
+              <th scope="col">Profit % of revenue</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody id="sens-body"></tbody>
+        </table>
+      </div>
+      <div class="chart" id="chart" aria-hidden="true"></div>
+    </section>
+
+    <div class="prose">
+      <h2>What break-even ROAS really measures</h2>
+      <p>
+        ROAS — return on ad spend — is revenue divided by advertising spend. It is the number every ad
+        dashboard shows, and it is the number that most easily misleads. If you spend $1,000 and sell $1,470
+        of product, your ROAS is 1.47x, which sounds like you made $470. You did not. You made revenue. The
+        product had to be bought, packed, posted and the card company took its cut, so the real question is
+        how much of each sale was ever yours to spend on advertising.
+      </p>
+      <p>
+        Break-even ROAS answers that question in one figure: the ROAS at which advertising has paid for
+        itself and not one cent more. Below it, growth makes you poorer. Above it, every extra order adds
+        money. It is derived entirely from your per-order economics, and it changes when your price, your
+        costs or your mix changes — which is why a single “target ROAS” copied from a forum is worth very
+        little.
+      </p>
+      <div class="formula">variable_cost  = product + shipping + other + (price × fee%) + fixed_fee
+contribution   = price − variable_cost
+break-even ROAS = price ÷ contribution      (= 1 ÷ contribution_rate)
+break-even CPA  = contribution              (most you can pay per order)
+
+actual_ROAS    = (orders × price) ÷ ad_spend
+profit         = orders × contribution − ad_spend</div>
+      <p>
+        The first line is the only hard part, and it is bookkeeping rather than modelling: list every cost
+        that exists only because an order exists. Product cost is the big one. Shipping is easy to forget
+        when you charge the customer for it — in that case include the shipping you charge in the price and
+        the shipping you pay in the cost. Payment fees are usually a percentage plus a small fixed amount,
+        which matters disproportionately on cheap orders.
+      </p>
+
+      <h3>Worked example: the $49 order that needs 1.94x</h3>
+      <p>
+        Take the defaults on this page. The customer pays $49. The product costs $15 landed, shipping and
+        packing cost $6, a returns and packaging allowance adds $1, the card processor takes 2.9% ($1.42)
+        plus $0.30. Variable cost is $23.72, so each order contributes $25.28 — 51.6% of the price.
+      </p>
+      <p>
+        Break-even ROAS is therefore 49 ÷ 25.28 = <strong>1.94x</strong>, and the break-even CPA is
+        <strong>$25.28 per order</strong>. Now look at a real campaign: $1,000 of spend producing 30 orders
+        is $1,470 of revenue, a 1.47x ROAS, or $33.33 per order. The campaign looks respectable in the ad
+        dashboard and is in fact losing $241.63, because 30 orders earn $758 in contribution against
+        $1,000 of spend. To break even at 30 orders the spend would have to fall to $758, and to make a
+        10% profit margin on revenue the ROAS would have to reach 2.40x.
+      </p>
+      <p>
+        That is the entire argument for calculating this before scaling a campaign rather than after. The
+        same arithmetic on a digital product — $199 price, $5 delivery cost, no shipping — gives a
+        contribution near $186 and a break-even ROAS of about 1.07x, which is why courses and software can
+        be bought profitably with traffic that would bankrupt a physical store.
+      </p>
+
+      <h3>Why your break-even ROAS keeps moving</h3>
+      <p>
+        Four things move it, and three of them move against you as you grow.
+      </p>
+      <ul>
+        <li><strong>Discounts.</strong> A 20% code cuts the price to $39.20 while costs barely move, so
+        contribution falls from $25.28 to $15.76 and break-even ROAS jumps from 1.94x to 2.49x — a 28%
+        rise in the ROAS you need. Discounting is a margin decision disguised as a marketing one.</li>
+        <li><strong>Returns and refunds.</strong> Enter an average order value that already nets out your
+        return rate, and add the cost of handling returns to the other-cost field. A 10% return rate is not
+        a 10% revenue cut — it removes the contribution on those orders twice, once as lost sale and once
+        as processing cost.</li>
+        <li><strong>Channel mix.</strong> Payment fees, marketplace commissions and fulfilment fees differ
+        by channel. The same product sold through your own store and through a marketplace can have
+        break-even ROAS figures two points apart.</li>
+        <li><strong>Scale.</strong> The cheapest audiences convert first. As spend grows, CPA tends to rise,
+        so the ROAS that worked at $50 a day is often unreachable at $500 a day — but break-even ROAS does
+        not move, which is exactly why it is the right benchmark to hold constant.</li>
+      </ul>
+
+      <h3>Break-even ROAS, target ROAS and blended ROAS</h3>
+      <p>
+        Break-even ROAS is a floor. Target ROAS is the floor plus the profit you actually want, which is why
+        this page also asks for a target profit margin. If your contribution margin is 51.6% and you want to
+        keep 10% of revenue after advertising, your ad spend may take at most 41.6% of revenue, so the ROAS
+        you need is 1 ÷ 0.416 = 2.40x. Push the target margin to 20% and the required ROAS rises to 3.17x.
+        Setting a target margin of zero simply returns the break-even figure.
+      </p>
+      <p>
+        Blended ROAS, or marketing efficiency ratio, divides all revenue — including organic, email and
+        repeat purchases — by all marketing spend. Since organic sales arrive without ad cost, blended ROAS
+        is usually higher than platform ROAS, and it is the number that reconciles with your bank account.
+        Use platform ROAS to decide which campaign to fund and blended ROAS to decide how much to spend in
+        total. Both should be judged against your break-even figure, not against an industry average.
+      </p>
+
+      <div class="note">
+        <strong>What this page assumes.</strong> Every cost is per order and variable; fixed costs such as
+        software subscriptions, salaries and studio rent are excluded, because they do not change with an
+        extra sale. Revenue is treated as recognised and collected, with returns already netted out of the
+        order value. Taxes are excluded: enter prices and costs net of sales tax or VAT, or add the tax you
+        absorb to the costs. Attribution is ignored entirely — this is arithmetic on your numbers, not a
+        measurement of which ad produced which sale.
+      </div>
+
+      <h3>Where the calculation goes wrong in practice</h3>
+      <p>
+        The usual errors are not mathematical. The first is using gross margin instead of contribution: gross
+        margin stops at product cost and forgets shipping, packaging, payment fees and returns, which can be
+        a third of the remaining money. The second is using the average order value from a period when
+        discounts were absent — the right figure is the average of what you actually shipped, discounts
+        included. The third is treating platform-reported ROAS as revenue; attribution windows and
+        modelled conversions flatter it, and the gap is often large enough to invert a decision.
+      </p>
+      <p>
+        The fourth is subtler: using a single break-even ROAS across a catalogue with wildly different
+        margins. A blender and a set of blades may share a price bracket and have completely different
+        cost structures. Run the calculation per product group, and if you advertise at the category level,
+        weight the contribution by the sales mix rather than averaging the prices.
+      </p>
+      <p>
+        Finally, remember what a break-even figure is for. It is not a target to hit; it is the line below
+        which you are buying revenue at a loss. A campaign sitting at break-even is a campaign paying for
+        customer acquisition with no profit left over — sometimes the right choice for a first purchase if
+        repeat orders carry the margin, but only when you know that the repeats are real.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>What is a good ROAS?</summary>
+          <div class="answer">
+            <p>There is no universal number, and any article quoting one is describing someone else's cost
+            structure. A good ROAS is any ROAS above the one your own margins need. A digital product with a
+            90% contribution margin can be profitable at 1.2x; a dropshipped item with a 30% margin loses
+            money at 3x. Work out your break-even ROAS here first, then treat it as the floor and your
+            target-margin ROAS as the goal.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is ROAS the same as ROI?</summary>
+          <div class="answer">
+            <p>No. ROAS is revenue divided by ad spend and ignores everything else, so it can be above 1
+            while you are losing money. ROI is profit divided by the money you put in. A 4x ROAS where three
+            quarters of the revenue goes to costs is not a 4x return — it is barely above flat. Break-even
+            ROAS is the bridge between the two: the ROAS at which campaign profit is exactly zero.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Should I use break-even ROAS or break-even CPA?</summary>
+          <div class="answer">
+            <p>They express the same constraint. Break-even CPA is the highest amount you can pay for one
+            order; break-even ROAS is that amount as a ratio of revenue. Use CPA when your platform optimises
+            for purchases and you think in orders, and ROAS when order values vary and you think in revenue.
+            If both numbers say the same thing, trust whichever your ad platform reports without adjustment.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do discounts and returns change break-even ROAS?</summary>
+          <div class="answer">
+            <p>Both push it up, and discounts push it up faster than the discount itself. Twenty percent off
+            a $49 item removes $9.80 of price but almost no cost, so contribution falls by about 38% and
+            break-even ROAS rises by roughly 28%. Returns work the same way and add handling cost on top:
+            enter an order value that already nets out your return rate, and put the processing cost of a
+            return into the other per-order cost.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is blended ROAS or MER?</summary>
+          <div class="answer">
+            <p>Total revenue from all sources divided by total marketing spend. It includes organic, email
+            and repeat sales, so it is usually higher than platform-reported ROAS and it is the figure that
+            matches your accounts. Use platform ROAS to choose between campaigns and blended ROAS to set the
+            overall budget; compare both against the break-even ROAS from this page rather than against an
+            industry benchmark.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Why is my ad platform's ROAS so much better than my books?</summary>
+          <div class="answer">
+            <p>Attribution windows, view-through conversions, repeat purchases inside the window and modelled
+            conversions all count sales the platform did not fully earn. Meanwhile refunds, tax, subsidised
+            shipping and payment fees never appear in the dashboard. Compare a fixed period in your own store
+            data with the same period's spend, and use the break-even ROAS here as the benchmark that neither
+            source can flatter.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="fee-calculator.html">Creator &amp; seller net payout</a></li>
+          <li><a href="freelance-rate.html">Freelance rate calculator</a></li>
+          <li><a href="mrr-simulator.html">MRR &amp; churn simulator</a></li>
+          <li><a href="kwh-cost.html">Appliance electricity cost</a></li>
+          <li><a href="text-cleaner.html">URL slug &amp; text cleaner</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Micro Tools</strong> — free calculators for freelancers, creators and small operators.<br>
+      Static site, no accounts, no analytics, no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="font-size:.8rem;max-width:none">© <span data-year>2026</span> Micro Tools. Estimates only — not financial, tax or legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---- pure calculation core (unit-testable, no DOM) ---- */
+  function computeAds(p) {
+    var aov = Math.max(p.aov, 0);
+    var feeVar = aov * Math.max(p.feePct, 0) / 100;
+    var variable = Math.max(p.cogs, 0) + Math.max(p.ship, 0) + Math.max(p.other, 0) + feeVar + Math.max(p.feeFixed, 0);
+    var contribution = aov - variable;
+    var cmRate = aov > 0 ? contribution / aov : 0;
+    var orders = Math.max(p.orders, 0);
+    var spend = Math.max(p.spend, 0);
+    var revenue = aov * orders;
+    var ber = contribution > 0 ? aov / contribution : Infinity;
+    var profit = orders * contribution - spend;
+    var target = Math.min(Math.max(p.target, 0), 99) / 100;
+    var targetDenom = cmRate - target;
+    return {
+      aov: aov,
+      feeVar: feeVar,
+      variable: variable,
+      contribution: contribution,
+      cmRate: cmRate,
+      orders: orders,
+      spend: spend,
+      revenue: revenue,
+      breakEvenRoas: ber,
+      breakEvenCpa: contribution,
+      actualRoas: spend > 0 ? revenue / spend : 0,
+      cpa: orders > 0 ? spend / orders : 0,
+      profit: profit,
+      profitPerOrder: orders > 0 ? profit / orders : 0,
+      maxSpend: orders * contribution,
+      headroom: (contribution > 0 && spend > 0) ? (revenue / spend) / ber - 1 : 0,
+      targetRate: target,
+      targetRoas: targetDenom > 0 ? 1 / targetDenom : Infinity,
+      profitMargin: revenue > 0 ? profit / revenue : 0
+    };
+  }
+
+  function profitAtRoas(revenue, cmRate, roas) {
+    if (!(roas > 0)) return NaN;
+    return revenue * cmRate - revenue / roas;
+  }
+
+  window.MTAds = { compute: computeAds, profitAtRoas: profitAtRoas };
+
+  /* ---- DOM wiring ---- */
+  var ids = ["aov", "cogs", "ship", "other", "feePct", "feeFixed", "spend", "orders", "target"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+  var presetEl = document.getElementById("preset");
+  var statusEl = document.getElementById("copy-status");
+  var resultSub = document.getElementById("result-sub");
+  var sensBody = document.getElementById("sens-body");
+  var sensSub = document.getElementById("sens-sub");
+  var chartEl = document.getElementById("chart");
+  var verdictEl = document.getElementById("verdict");
+  var targetEcho = document.getElementById("target-echo");
+
+  var out = {
+    ber: document.getElementById("out-ber"),
+    berSub: document.getElementById("out-ber-sub"),
+    cm: document.getElementById("out-cm"),
+    cmr: document.getElementById("out-cmr"),
+    becpa: document.getElementById("out-becpa"),
+    roas: document.getElementById("out-roas"),
+    cpa: document.getElementById("out-cpa"),
+    profit: document.getElementById("out-profit"),
+    ppo: document.getElementById("out-ppo"),
+    maxspend: document.getElementById("out-maxspend"),
+    targetroas: document.getElementById("out-targetroas")
+  };
+
+  var DEFAULTS = { aov: 49, cogs: 15, ship: 6, other: 1, feePct: 2.9, feeFixed: 0.3, spend: 1000, orders: 30, target: 10 };
+  var last = null;
+
+  function readState() {
+    return {
+      aov: MT.numFrom(el.aov, DEFAULTS.aov),
+      cogs: MT.numFrom(el.cogs, DEFAULTS.cogs),
+      ship: MT.numFrom(el.ship, DEFAULTS.ship),
+      other: MT.numFrom(el.other, DEFAULTS.other),
+      feePct: MT.numFrom(el.feePct, DEFAULTS.feePct),
+      feeFixed: MT.numFrom(el.feeFixed, DEFAULTS.feeFixed),
+      spend: MT.numFrom(el.spend, DEFAULTS.spend),
+      orders: MT.numFrom(el.orders, DEFAULTS.orders),
+      target: MT.numFrom(el.target, DEFAULTS.target)
+    };
+  }
+
+  function multiple(x) {
+    return isFinite(x) && x > 0 ? MT.num(x, 2) + "x" : "—";
+  }
+
+  function money(x, d) { return MT.money(x, "USD", typeof d === "number" ? d : 2); }
+
+  function render() {
+    var s = readState();
+    var r = computeAds(s);
+    last = { input: s, result: r };
+
+    resultSub.textContent = money(r.aov) + " average order · " + money(r.spend, 0) + " spend · " +
+      MT.num(r.orders, 0) + " orders · " + money(r.contribution) + " contribution per order";
+
+    if (isFinite(r.breakEvenRoas)) {
+      out.ber.textContent = MT.num(r.breakEvenRoas, 2) + "x";
+      out.berSub.textContent = "Ad spend may take at most " + MT.pct(r.cmRate * 100, 1) +
+        " of revenue — that is " + money(r.breakEvenCpa) + " per order.";
+    } else {
+      out.ber.textContent = "∞";
+      out.berSub.textContent = "Variable costs are as large as the price: no ROAS can make this profitable.";
+    }
+
+    out.cm.textContent = money(r.contribution);
+    out.cmr.textContent = MT.pct(r.cmRate * 100, 1);
+    out.becpa.textContent = isFinite(r.breakEvenCpa) ? money(r.breakEvenCpa) : "—";
+    out.roas.textContent = r.spend > 0 ? multiple(r.actualRoas) : "—";
+    out.cpa.textContent = r.orders > 0 ? money(r.cpa) : "—";
+    out.profit.textContent = (r.spend > 0 ? money(r.profit) : "—");
+    out.profit.className = "v" + (r.spend > 0 ? (r.profit >= 0 ? " pos" : " neg") : "");
+    out.ppo.textContent = r.orders > 0 ? money(r.profitPerOrder) : "—";
+    out.maxspend.textContent = money(r.maxSpend);
+    targetEcho.textContent = MT.num(s.target, s.target % 1 === 0 ? 0 : 1) + "%";
+    out.targetroas.textContent = isFinite(r.targetRoas) ? MT.num(r.targetRoas, 2) + "x" : "not reachable";
+
+    /* verdict */
+    if (r.spend > 0 && r.orders > 0 && isFinite(r.breakEvenRoas)) {
+      var gap = r.actualRoas - r.breakEvenRoas;
+      verdictEl.hidden = false;
+      if (gap >= 0) {
+        verdictEl.innerHTML = "<strong>Above break-even.</strong> This campaign returns " + multiple(r.actualRoas) +
+          " against a " + multiple(r.breakEvenRoas) + " floor, leaving " + money(r.profit) + " of profit — a " +
+          MT.pct(r.profitMargin * 100, 1) + " margin on revenue.";
+      } else {
+        verdictEl.innerHTML = "<strong>Below break-even.</strong> " + multiple(r.actualRoas) + " against a " +
+          multiple(r.breakEvenRoas) + " floor means the campaign lost " + money(Math.abs(r.profit)) +
+          ". It needed " + MT.num(r.breakEvenRoas, 2) + "x, or a cost per order under " + money(r.breakEvenCpa) +
+          " rather than " + money(r.cpa) + ".";
+      }
+    } else if (!isFinite(r.breakEvenRoas)) {
+      verdictEl.hidden = false;
+      verdictEl.innerHTML = "<strong>No profitable ROAS exists.</strong> Contribution per order is " +
+        money(r.contribution) + ": cut costs or raise the price before spending on ads.";
+    } else {
+      verdictEl.hidden = true;
+    }
+
+    /* sensitivity table over ROAS */
+    var rows = [1, 1.5, 2, 2.5, 3, 4, 5];
+    if (r.spend > 0 && r.actualRoas > 0) {
+      var rounded = Math.round(r.actualRoas * 100) / 100;
+      if (rows.indexOf(rounded) === -1) rows.push(rounded);
+      rows.sort(function (a, b) { return a - b; });
+    }
+    var html = "";
+    var chartPoints = [];
+    rows.forEach(function (roas) {
+      var profit = profitAtRoas(r.revenue, r.cmRate, roas);
+      var spendAt = roas > 0 ? r.revenue / roas : 0;
+      var margin = r.revenue > 0 ? profit / r.revenue : 0;
+      var isActual = r.spend > 0 && Math.abs(roas - r.actualRoas) < 0.005;
+      var isBe = isFinite(r.breakEvenRoas) && Math.abs(roas - r.breakEvenRoas) < 0.005;
+      var tag = isActual ? " (yours)" : (isBe ? " (break-even)" : "");
+      html += "<tr" + (isActual ? ' style="font-weight:700"' : "") + ">" +
+        "<td>" + MT.num(roas, roas % 1 === 0 ? 0 : 2) + "x" + tag + "</td>" +
+        "<td>" + money(spendAt, 0) + "</td>" +
+        "<td class=\"" + (profit >= 0 ? "pos" : "neg") + "\">" + money(profit) + "</td>" +
+        "<td>" + MT.pct(margin * 100, 1) + "</td>" +
+        "<td>" + (profit >= 0 ? "Profitable" : "Loss") + "</td>" +
+        "</tr>";
+      chartPoints.push({ roas: roas, profit: profit });
+    });
+    sensBody.innerHTML = html;
+    sensSub.textContent = "Revenue held at " + money(r.revenue, 0) + " (" + MT.num(r.orders, 0) + " orders × " +
+      money(r.aov) + "), contribution margin " + MT.pct(r.cmRate * 100, 1) + ".";
+
+    drawChart(chartPoints);
+  }
+
+  function drawChart(points) {
+    if (!points.length) { chartEl.innerHTML = ""; return; }
+    var W = 640, rowH = 26, padTop = 6, plotL = 84, plotR = 470, valX = 480;
+    var H = padTop * 2 + points.length * rowH;
+    var maxAbs = 0;
+    points.forEach(function (p) { maxAbs = Math.max(maxAbs, Math.abs(p.profit)); });
+    if (maxAbs === 0) { chartEl.innerHTML = ""; return; }
+    var hasNeg = points.some(function (p) { return p.profit < 0; });
+    var hasPos = points.some(function (p) { return p.profit > 0; });
+
+    var min = hasNeg ? Math.min.apply(null, points.map(function (p) { return p.profit; })) : 0;
+    var max = hasPos ? Math.max.apply(null, points.map(function (p) { return p.profit; })) : 0;
+    if (min === max) { min = min - 1; max = max + 1; }
+    else if (min === 0) { min = -max * 0.15; }
+    else if (max === 0) { max = -min * 0.15; }
+
+    var span = max - min;
+    function x(v) { return plotL + (v - min) / span * (plotR - plotL); }
+    var zero = x(0);
+
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" preserveAspectRatio="xMidYMid meet">';
+    var i, p, y0, y1, barX, barW;
+    for (i = 0; i < points.length; i++) {
+      p = points[i];
+      y0 = padTop + i * rowH + 4;
+      barX = p.profit >= 0 ? zero : x(p.profit);
+      barW = Math.abs(x(p.profit) - zero);
+      if (barW < 0.6) barW = 0.6;
+      svg += '<text class="lbl" x="' + (plotL - 8) + '" y="' + (y0 + 12) + '" text-anchor="end">' +
+        MT.num(p.roas, p.roas % 1 === 0 ? 0 : 2) + "x</text>";
+      svg += '<rect class="bar" x="' + barX.toFixed(1) + '" y="' + y0 + '" width="' + barW.toFixed(1) +
+        '" height="14" rx="3" fill="' + (p.profit >= 0 ? "#2b54e0" : "#e0574a") + '" opacity="0.85"></rect>';
+      svg += '<text class="lbl" x="' + valX + '" y="' + (y0 + 12) + '" text-anchor="start">' +
+        money(p.profit, 0) + "</text>";
+    }
+    svg += '<line class="axis" x1="' + zero.toFixed(1) + '" y1="' + padTop + '" x2="' + zero.toFixed(1) +
+      '" y2="' + (H - padTop) + '" stroke="currentColor" opacity="0.35"></line>';
+    svg += "</svg>";
+    chartEl.innerHTML = svg;
+  }
+
+  function summary() {
+    var st = last.input, r = last.result;
+    var lines = [];
+    lines.push("Break-even ROAS analysis");
+    lines.push("Price " + money(r.aov) + " · variable cost " + money(r.variable) + " · contribution " + money(r.contribution) + " (" + MT.pct(r.cmRate * 100, 1) + ")");
+    lines.push("Break-even ROAS: " + (isFinite(r.breakEvenRoas) ? MT.num(r.breakEvenRoas, 2) + "x" : "none") + " · break-even CPA: " + money(r.breakEvenCpa));
+    lines.push("Your campaign: " + money(r.spend, 0) + " spend, " + MT.num(r.orders, 0) + " orders, revenue " + money(r.revenue, 0) + ", ROAS " + (r.spend > 0 ? MT.num(r.actualRoas, 2) + "x" : "—"));
+    lines.push("Profit after ads: " + money(r.profit));
+    lines.push("ROAS for " + MT.num(st.target, 0) + "% profit margin: " + (isFinite(r.targetRoas) ? MT.num(r.targetRoas, 2) + "x" : "not reachable"));
+    lines.push("Calculated at jjhh7777.github.io/micro-tools/roas-calculator.html");
+    return lines.join("\n");
+  }
+
+  presetEl.addEventListener("change", function () {
+    if (!presetEl.value) return;
+    var v = presetEl.value.split(",");
+    el.aov.value = v[0]; el.cogs.value = v[1]; el.ship.value = v[2];
+    el.feePct.value = v[3]; el.feeFixed.value = v[4]; el.other.value = v[5];
+    render();
+  });
+
+  ids.forEach(function (id) {
+    el[id].addEventListener("input", render);
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    MT.copy(summary(), statusEl, "Summary copied");
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    ids.forEach(function (id) { el[id].value = DEFAULTS[id]; });
+    presetEl.value = "";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
