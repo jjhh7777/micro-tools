@@ -1,6 +1,6 @@
 # Micro Tools
 
-Seven small, free, privacy-first calculators for freelancers, creators and small operators.
+Eight small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -15,6 +15,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `kwh-cost.html` | Watts × hours × $/kWh → kWh and cost per day, month and year |
 | `roas-calculator.html` | Price, product cost, shipping and payment fees → break-even ROAS and break-even CPA, plus profit or loss on real ad spend, target ROAS and a profit-by-ROAS table |
 | `etsy-fee-calculator.html` | One Etsy order → listing, 6.5% transaction, payment processing by country, Offsite Ads and currency conversion itemised, net payout, profit, and the item price for a target profit or margin |
+| `upwork-fee-calculator.html` | One month of Upwork billings → 0–15% service fee, Freelancer Plus, Connects and withdrawal fees, take-home after a tax set-aside, effective hourly rate, break-even and the gross needed for a target take-home |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
 Supporting pages: `index.html`, `about.html`, `privacy.html`, `contact.html`, `404.html`,
@@ -34,5 +35,6 @@ python3 -m http.server 8080
   edited in the `presets` object near the bottom of the file.
 - The site has no analytics and no cookies. The only third-party script is Google AdSense, included in
   each page's `<head>` (client `ca-pub-8487057623104656`).
-- `tests/` holds the Etsy calculator's calculation-core tests: `python3 tests/run_etsy_tests.py`
-  (QuickJS) extracts the core from the page and runs 44 assertions on it.
+- `tests/` holds the calculation-core tests for the Etsy and Upwork calculators:
+  `python3 tests/run_etsy_tests.py` (44 assertions) and `python3 tests/run_upwork_tests.py`
+  (64 assertions). Both use QuickJS, extract the core from the page they test, and run the shipped code.
