@@ -33,8 +33,11 @@ python3 -m http.server 8080
 - Every calculation runs client-side; nothing a visitor types is transmitted or stored.
 - Fee presets in `fee-calculator.html` are typical published rates at the time of writing and are
   edited in the `presets` object near the bottom of the file.
-- The site has no analytics and no cookies. The only third-party script is Google AdSense, included in
-  each page's `<head>` (client `ca-pub-8487057623104656`).
+- Pages carry two third-party scripts in `<head>`: Google AdSense (client `ca-pub-8487057623104656`) and
+  Google Analytics 4 (gtag.js, measurement ID `G-1TD6CMNS83`). The calculators themselves set no cookies and
+  upload nothing; `privacy.html` describes what Analytics records.
+- **Every new page must include the GA4 snippet** (`<!-- Google tag (gtag.js) -->` … `gtag('config', 'G-1TD6CMNS83')`)
+  right after the AdSense script line, or that page's visits will be missing from Analytics.
 - `tests/` holds the calculation-core tests for the Etsy and Upwork calculators:
   `python3 tests/run_etsy_tests.py` (44 assertions) and `python3 tests/run_upwork_tests.py`
   (64 assertions). Both use QuickJS, extract the core from the page they test, and run the shipped code.
