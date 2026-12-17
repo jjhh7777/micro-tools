@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8487057623104656" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1TD6CMNS83"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-1TD6CMNS83');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCHD Dividend Calculator (2026) — DRIP, Yield on Cost &amp; Income Projection</title>
+<meta name="description" content="Project SCHD dividend income: enter the share price, shares owned, the $1.06 annual payout, dividend growth, monthly buys and DRIP. See annual income, yield on cost, portfolio value, cumulative dividends and when income reaches a monthly target.">
+<link rel="canonical" href="https://jjhh7777.github.io/micro-tools/schd-dividend-calculator.html">
+<meta property="og:title" content="SCHD Dividend Calculator — DRIP, yield on cost &amp; income projection">
+<meta property="og:description" content="What 100 shares of SCHD plus a monthly buy can pay in 10, 20 or 30 years: reinvested vs cash dividends, yield on cost, and the years to a monthly income target. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjhh7777.github.io/micro-tools/schd-dividend-calculator.html">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b54e0'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3E%CE%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SCHD Dividend Calculator","url":"https://jjhh7777.github.io/micro-tools/schd-dividend-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Projects SCHD (Schwab U.S. Dividend Equity ETF) dividend income from share price, shares owned, the annual distribution per share, dividend growth, price growth, monthly contributions and DRIP. Shows annual income, yield on cost, portfolio value, cumulative dividends, and the years needed to reach a monthly dividend income target."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does SCHD pay per share?","acceptedAnswer":{"@type":"Answer","text":"SCHD paid four quarterly distributions in 2026: $0.2569 in March, $0.2525 in June, $0.2665 in September and $0.2798 in December — $1.0557 for the year, or about $1.06. At a $33.19 share price that is a trailing yield of about 3.2%. The amount is not fixed: the fund sets each quarterly distribution, and the annual total has risen in most years but not every year."}},
+{"@type":"Question","name":"How often does SCHD pay dividends, and when?","acceptedAnswer":{"@type":"Answer","text":"Quarterly, in March, June, September and December. SCHD's five-day ex-dividend and record date falls in the third week or so of the last month of each quarter, with the payment about a week later — for example, the December 2026 distribution had an ex-dividend date of December 9 and a payable date of December 14. You must own the shares before the ex-dividend date to receive that quarter's payment."}},
+{"@type":"Question","name":"What is yield on cost, and why is it higher than the current yield?","acceptedAnswer":{"@type":"Answer","text":"Current yield is the annual dividend divided by today's share price. Yield on cost is the annual dividend you are receiving now divided by what you originally paid. It rises over time because the dividend per share grows and because reinvested dividends buy more shares. In the default scenario here, a 3.19% current yield becomes a 10.63% yield on cost after 20 years — that is a record of your own entry price, not a higher yield available to a new buyer."}},
+{"@type":"Question","name":"Does DRIP make a big difference to SCHD income?","acceptedAnswer":{"@type":"Answer","text":"Yes, over long periods. In the default projection — 100 shares, $500 a month for 20 years, 5% dividend growth and 3% price growth — reinvesting dividends ends with 4,661.9 shares, a $279,457 portfolio and $13,112 of forward annual income. Taking the same dividends as cash leaves 2,870.2 shares, a $172,053 portfolio plus $65,011 of cash collected, and only $8,072 of forward annual income. The reinvested case has lower cash in hand along the way and a much larger income stream at the end."}},
+{"@type":"Question","name":"How is SCHD income taxed?","acceptedAnswer":{"@type":"Answer","text":"In a US taxable account, SCHD's distributions are reported on Form 1099-DIV and are usually qualified dividends taxed at long-term capital gains rates (0%, 15% or 20% depending on income, plus state tax). Reinvested dividends are still taxable in the year received. In a tax-advantaged account such as an IRA or 401(k), nothing is due at distribution time. Non-US residents generally face US withholding on dividends, reduced by a tax treaty. This is general information, not tax advice."}},
+{"@type":"Question","name":"Does SCHD pay capital gains distributions?","acceptedAnswer":{"@type":"Answer","text":"Rarely, and none of the 2026 distributions included a capital gain: all four were ordinary income. Because SCHD tracks an index and rebalances within it, most capital gains stay unrealized inside the fund, which is a large part of why it is popular in taxable accounts. When you sell shares, any gain above your cost basis is a capital gain you report yourself."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">μ</span> Micro Tools</a>
+    <nav class="site-nav" aria-label="Tools">
+      <a href="freelance-rate.html">Freelance rate</a>
+      <a href="fee-calculator.html">Payout fees</a>
+      <a href="mrr-simulator.html">MRR simulator</a>
+      <a href="kwh-cost.html">Electricity cost</a>
+      <a href="roas-calculator.html">Break-even ROAS</a>
+      <a href="etsy-fee-calculator.html">Etsy fees</a>
+      <a href="upwork-fee-calculator.html">Upwork fees</a>
+      <a href="schd-dividend-calculator.html" aria-current="page">SCHD dividends</a>
+      <a href="text-cleaner.html">Text cleaner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Micro Tools</a> / SCHD dividends</p>
+
+    <div class="tool-head">
+      <h1>SCHD Dividend &amp; DRIP Calculator</h1>
+      <p class="lede">
+        100 shares of SCHD at $33.19 cost $3,319 and pay $1.06 a year — $26.50 a quarter, a 3.2% yield
+        before any growth. The number that decides whether it becomes real income is what happens over the
+        next 20 years: dividends per share grow, reinvested payouts buy more shares, and monthly buys do the
+        rest. Put your numbers in below to see the annual income, the yield on cost, the portfolio value,
+        and the year your dividend income crosses a monthly target.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="inputs-h">
+        <h2 id="inputs-h">Your position and plan</h2>
+        <p class="panel-sub">Defaults reflect SCHD at its Dec 16, 2026 NAV of $33.19 and the 2026 payout of $1.06. Replace them with your own.</p>
+
+        <form id="schd-form" onsubmit="return false;">
+          <div class="field">
+            <label for="preset">Starting point</label>
+            <select id="preset">
+              <option value="">— choose a scenario —</option>
+              <option value="25,300,1">New position — 25 shares, $300 a month</option>
+              <option value="100,500,1" selected>Core holding — 100 shares, $500 a month</option>
+              <option value="500,1000,1">Income builder — 500 shares, $1,000 a month</option>
+              <option value="1000,0,0">Drawing cash — 1,000 shares, DRIP off</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="price">Share price</label>
+              <div class="input-affix">
+                <input type="number" id="price" value="33.19" min="0" step="0.01" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+              <span class="hint">SCHD NAV was $33.19 on Dec 16, 2026. Use the price you would pay.</span>
+            </div>
+            <div class="field">
+              <label for="shares">Shares you own now</label>
+              <input type="number" id="shares" value="100" min="0" step="1" inputmode="decimal">
+              <span class="hint">Zero is fine if you are starting from scratch.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dps">Annual dividend per share</label>
+            <div class="input-affix">
+              <input type="number" id="dps" value="1.06" min="0" step="0.001" inputmode="decimal">
+              <span class="affix">$</span>
+            </div>
+            <span class="hint">2026 total: $0.2569 + $0.2525 + $0.2665 + $0.2798 = $1.0557 ≈ $1.06. Paid quarterly.</span>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="divGrowth">Annual dividend growth</label>
+              <div class="input-affix">
+                <input type="number" id="divGrowth" value="5" min="0" max="100" step="0.1" inputmode="decimal">
+                <span class="affix">%</span>
+              </div>
+              <span class="hint">Pace of dividend-per-share increases.</span>
+            </div>
+            <div class="field">
+              <label for="priceGrowth">Annual share price growth</label>
+              <div class="input-affix">
+                <input type="number" id="priceGrowth" value="3" min="0" max="100" step="0.1" inputmode="decimal">
+                <span class="affix">%</span>
+              </div>
+              <span class="hint">Price return only, separate from dividends.</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="monthly">Monthly contribution</label>
+              <div class="input-affix">
+                <input type="number" id="monthly" value="500" min="0" step="10" inputmode="decimal">
+                <span class="affix">$</span>
+              </div>
+              <span class="hint">Invested quarterly in the model.</span>
+            </div>
+            <div class="field">
+              <label for="years">Years to project</label>
+              <input type="number" id="years" value="20" min="1" max="60" step="1" inputmode="numeric">
+              <span class="hint">Up to 60 years.</span>
+            </div>
+          </div>
+
+          <div class="check">
+            <input type="checkbox" id="drip" checked>
+            <label for="drip">Reinvest dividends (DRIP) — buy more SCHD shares with every quarterly payout</label>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <label for="targetMonthly">Target monthly dividend income</label>
+            <div class="input-affix">
+              <input type="number" id="targetMonthly" value="1000" min="0" step="50" inputmode="decimal">
+              <span class="affix">$</span>
+            </div>
+            <span class="hint">Used to find the portfolio needed and the year your income run-rate crosses it.</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="copy-btn">Copy summary</button>
+            <button type="button" class="btn-ghost" id="reset-btn">Reset</button>
+            <span class="copy-status" id="copy-status" hidden></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="result-h" aria-live="polite">
+        <h2 id="result-h">Projected dividend income</h2>
+        <p class="panel-sub" id="result-sub">—</p>
+
+        <div class="result-hero">
+          <div class="label" id="hero-label">Forward annual dividend income</div>
+          <div class="value" id="out-forward">—</div>
+          <p class="sub" id="out-forward-sub">—</p>
+        </div>
+
+        <ul class="result-list">
+          <li><span class="k">Current yield (dividend ÷ price)</span><span class="v" id="out-curyield">—</span></li>
+          <li><span class="k">Income from shares held today</span><span class="v" id="out-income0">—</span></li>
+          <li><span class="k">Quarterly payment on those shares</span><span class="v" id="out-quarterly0">—</span></li>
+          <li><span class="k">Total contributed (shares + monthly buys)</span><span class="v" id="out-contributed">—</span></li>
+          <li class="is-key"><span class="k">Shares after <span id="yrs-echo1">20</span> years</span><span class="v" id="out-shares">—</span></li>
+          <li><span class="k">— bought with your contributions</span><span class="v" id="out-shares-contrib">—</span></li>
+          <li><span class="k">— added by reinvested dividends</span><span class="v" id="out-shares-drip">—</span></li>
+          <li><span class="k">Share price after <span id="yrs-echo2">20</span> years</span><span class="v" id="out-priceend">—</span></li>
+          <li class="is-key"><span class="k">Portfolio value after <span id="yrs-echo3">20</span> years</span><span class="v" id="out-portfolio">—</span></li>
+          <li><span class="k">Cumulative dividends received</span><span class="v" id="out-cumdiv">—</span></li>
+          <li><span class="k">Dividends received in year <span id="yrs-echo4">20</span></span><span class="v" id="out-yeardiv">—</span></li>
+          <li><span class="k">Monthly income (forward ÷ 12)</span><span class="v" id="out-monthly">—</span></li>
+          <li><span class="k">Yield on cost (forward income ÷ contributed)</span><span class="v" id="out-yoc">—</span></li>
+          <li><span class="k">Total return (portfolio + cash − contributed)</span><span class="v" id="out-totalreturn">—</span></li>
+          <li><span class="k">Total return on contributed capital</span><span class="v" id="out-returnpct">—</span></li>
+          <li><span class="k">Portfolio needed for <span id="tg-echo">$1,000</span>/mo at today's yield</span><span class="v" id="out-needed">—</span></li>
+          <li class="is-key"><span class="k">Years to <span id="tg-echo2">$1,000</span>/mo in this model</span><span class="v" id="out-yearstarget">—</span></li>
+        </ul>
+
+        <div class="note" id="verdict" style="margin:16px 0 0" hidden></div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="table-h" style="margin-top:20px">
+      <h2 id="table-h">Year-by-year dividend schedule</h2>
+      <p class="panel-sub" id="table-sub">Each year: share price, shares held, the dividends paid during the year, and what the position is worth at year end.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Price</th>
+              <th scope="col">Shares</th>
+              <th scope="col">Dividends in year</th>
+              <th scope="col">Cumulative dividends</th>
+              <th scope="col">Portfolio value</th>
+              <th scope="col">Yield on cost</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+      <div class="chart" id="chart" aria-hidden="true"></div>
+    </section>
+
+    <div class="prose">
+      <h2>What SCHD pays, and what this page projects</h2>
+      <p>
+        SCHD is the ticker for the Schwab U.S. Dividend Equity ETF, a large, low-cost exchange-traded fund
+        that tracks the Dow Jones U.S. Dividend 100 Index. It launched on October 20, 2011, charges a
+        0.06% expense ratio and held 102 stocks at the end of the most recent disclosure, with roughly
+        $118.6 billion in net assets and a NAV of $33.19 on December 16, 2026. Morningstar files it in the
+        large-value category. It pays dividends quarterly — March, June, September and December — and its
+        2026 payments were $0.2569, $0.2525, $0.2665 and $0.2798 per share: $1.0557, rounded to $1.06,
+        which is about a 3.2% trailing yield at the current price. The fund's 30-day SEC yield was 3.36% in
+        mid-December 2026.
+      </p>
+      <p>
+        A one-year yield is easy to multiply: shares × $1.06. The reason this calculator exists is that
+        nobody holds a dividend ETF for one year. SCHD has raised its quarterly payout in most years since
+        inception, and each payment can buy more shares. Those two effects — dividend growth and
+        reinvestment — compound on each other, and by the end of a couple of decades the annual income can be
+        several times the starting yield even if the share price barely moves. This page runs that
+        compounding quarter by quarter with the numbers you enter and shows the yearly path, not just an
+        end figure.
+      </p>
+
+      <h3>The arithmetic behind the projection</h3>
+      <p>
+        The model treats the year as four quarters. At the start of each quarter it invests a quarter of your
+        monthly contribution (three months' worth) at that year's price. Then it pays one quarter of that
+        year's dividend per share on the shares you now hold. If DRIP is on, that payment immediately buys
+        more shares at the same price; if DRIP is off, it is added to the cash-dividend total. Both the
+        dividend per share and the share price step up once a year at the growth rates you choose.
+      </p>
+
+      <div class="formula">current_yield   = annual_dividend_per_share ÷ share_price
+quarterly_div   = shares × annual_dividend_per_share ÷ 4
+price_level_y   = price × (1 + price_growth)^(y − 1)
+dps_y           = dividend_per_share × (1 + dividend_growth)^(y − 1)
+shares_new      = shares + (3 × monthly_contribution ÷ price_level_y)   (each quarter)
+shares_new      = shares + (quarterly_div ÷ price_level_y)             (DRIP only)
+portfolio_y     = shares_end × price × (1 + price_growth)^years
+forward_income  = shares_end × dividend_per_share × (1 + dividend_growth)^years
+yield_on_cost   = forward_income ÷ total_contributed
+portfolio_needed = target_monthly × 12 ÷ current_yield</div>
+
+      <p>
+        “Forward annual income” is the run-rate at the end of the projection: the shares you hold then
+        multiplied by the next year's dividend per share. It is slightly higher than the “dividends received
+        in year 20” figure, because that figure is the four payments actually made during the year, on the
+        shares held at each quarter's start. “Total return” adds the portfolio value and any cash dividends
+        collected, then subtracts everything you contributed — the initial shares at the starting price plus
+        every monthly contribution. With DRIP on, the dividends are already inside the portfolio, so they are
+        not counted a second time.
+      </p>
+
+      <h3>Worked example: the default scenario</h3>
+      <p>
+        The page opens on 100 shares at $33.19 (a $3,319 starting position), $1.06 of annual dividends per
+        share, 5% annual dividend growth, 3% share-price growth, $500 a month added, 20 years, and DRIP on.
+        Today those 100 shares pay $106 a year — $26.50 a quarter — a 3.19% yield on the $33.19 price.
+        Over 20 years you contribute $3,319 + $120,000 = <strong>$123,319</strong>.
+      </p>
+      <p>
+        In year 1 the position holds 287.7 shares, collects $228 of dividends and is worth $9,833 at year
+        end. By year 10 it holds 2,075 shares paying $3,249 in that year, worth $92,568, and the yield on
+        the money you have put in is 5.66%. By year 20 it holds <strong>4,661.9 shares</strong> —
+        2,770.2 bought with contributions and 1,791.7 bought with reinvested dividends. The price is $59.94,
+        the portfolio is worth <strong>$279,457</strong>, and cumulative dividends over the two decades
+        come to $88,938. Dividends received during year 20 alone are $12,035; the forward run-rate is
+        <strong>$13,112 a year, or $1,093 a month</strong>. Against $123,319 of contributions that is a
+        <strong>10.63% yield on cost</strong> and a total return of $156,138, or +126.6%.
+      </p>
+      <p>
+        The target field asks a more concrete question: when does the income run-rate cross $1,000 a month
+        ($12,000 a year)? In this projection, in <strong>year 20</strong> — year 19 ends at $11,657. If you
+        wanted $1,000 a month from day one without any growth or reinvestment, you would need
+        <strong>$375,736</strong> invested at today's 3.19% yield. And if DRIP is switched off while the
+        $500 monthly buys continue, the same 20 years ends with 2,870.2 shares, a $172,053 portfolio,
+        $65,011 of cash dividends collected, and a forward income of $8,072 a year (6.55% on cost) — total
+        return $237,065 on $123,319, or +92.2%, with the $1,000 monthly target not reached inside 20 years.
+        Reinvesting gives up cash along the way in exchange for a much bigger income stream at the end.
+      </p>
+
+      <h3>Yield vs yield on cost: the number people misread</h3>
+      <p>
+        Yield on cost is measured against your own cost basis, not against today's price. In the example,
+        10.63% yield on cost does not mean a new investor can buy SCHD at 10.63% — a buyer at today's price
+        still gets about 3.2%. It means the dividend stream you built has grown relative to what you paid,
+        through dividend increases and through DRIP adding shares. It is a useful scoreboard for your own
+        plan and a poor comparison between investments, because two people holding the same fund have
+        completely different yields on cost depending on when they bought.
+      </p>
+      <p>
+        The same warning applies to “current yield” when the price moves. If SCHD's price fell to $28 while
+        the dividend stayed at $1.06, the trailing yield would rise to 3.8% — not because the income got
+        better, but because the price got cheaper. If the price rose to $40, the yield would fall to 2.65%.
+        The dividend per share, not the yield, is what the fund actually pays you; the calculator keeps the
+        dividend per share as its input and derives the yield from the price you enter.
+      </p>
+
+      <h3>How the index chooses its 100 holdings</h3>
+      <p>
+        The Dow Jones U.S. Dividend 100 Index starts from US companies with a long record of consecutive
+        dividend payments — at least ten years — and scores the eligible names on fundamental measures
+        including cash flow to total debt, return on equity, dividend yield and five-year dividend growth
+        rate. It keeps the top 100, weights them and applies sector constraints and an annual rebalance so
+        that one sector cannot dominate the fund. That methodology is why SCHD tends to look quite different
+        from a broad S&amp;P 500 fund: it tilts toward mature, cash-generative businesses in sectors such as
+        energy, consumer staples, health care and industrials and holds little of the high-multiple growth
+        stocks that pay no dividend. The 0.06% expense ratio is deducted from the fund's assets and is
+        reflected in its NAV, so it is not subtracted again in this calculator.
+      </p>
+      <p>
+        Diversification is the point of holding the fund rather than a handful of dividend stocks: 102
+        holdings across sectors means no single company's dividend cut decides your income. It is still not
+        risk-free. A value-oriented, dividend-screen index can lag a growth-led market for years, and the
+        dividend itself is not guaranteed — companies cut payouts in recessions, and the fund's distribution
+        per share can stay flat or dip from one year to the next, as it did between some recent quarters. The
+        model assumes a smooth growth rate; reality arrives in uneven steps.
+      </p>
+
+      <h3>What the projection assumes — and what it ignores</h3>
+      <p>
+        Every model is a set of promises about the future. This one assumes the dividend per share grows at
+        your chosen rate every year, the share price grows at its own constant rate, contributions arrive in
+        equal quarterly instalments, and dividends are reinvested at the year's price with no commission or
+        slippage. It ignores taxes on dividends and on sales, inflation, the fund's own expense ratio (it is
+        already inside NAV), dividend cuts, special distributions, changes to the index or the fund's fee,
+        and the returns of any alternative investment you could buy instead. It rounds fractional shares
+        rather than modelling whole-share purchases, which most brokers allow as fractional-share DRIP
+        anyway.
+      </p>
+      <p>
+        That makes the output an illustration, not a forecast. Changing any one assumption moves the answer a
+        lot, so try a pessimistic version too: drop dividend growth to 0–2% and price growth to 0%, or turn
+        DRIP off, and see whether the plan still does what you need. The most honest use of the calculator is
+        to find the range — what the income looks like if things go well and if they do not — rather than to
+        treat the default path as the likely one.
+      </p>
+
+      <div class="note">
+        <strong>What this page assumes.</strong> Quarterly compounding, contributions at the start of each
+        quarter, dividends reinvested at the same year's price when DRIP is on, constant dividend and price
+        growth. Figures are in US dollars and the fund data is as published around December 16–17, 2026
+        (NAV $33.19, 2026 distributions totaling $1.0557, expense ratio 0.06%). No tax, inflation, dividend
+        cuts, special distributions or trading fees are modelled. This is an educational calculator, not
+        investment, tax or legal advice, and it is not affiliated with, endorsed by or connected to Charles
+        Schwab or any fund company. Past distributions do not guarantee future ones.
+      </div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>How much does SCHD pay per share?</summary>
+          <div class="answer">
+            <p>SCHD paid four quarterly distributions in 2026: $0.2569 in March, $0.2525 in June, $0.2665 in
+            September and $0.2798 in December — $1.0557 for the year, or about $1.06. At a $33.19 share price
+            that is a trailing yield of about 3.2%, and the 30-day SEC yield was 3.36% in mid-December 2026.
+            The amount is not fixed: the fund declares each quarterly payment, and while the annual total has
+            risen in most years, it has not risen every year.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How often does SCHD pay dividends, and when?</summary>
+          <div class="answer">
+            <p>Quarterly — in March, June, September and December. The ex-dividend/record date usually falls
+            in the third week of the last month of each quarter, with payment a few days later: the December
+            2026 distribution had an ex-dividend date of December 9 and a payable date of December 14. You
+            receive the payment only if you owned the shares before the ex-dividend date. A broker's DRIP
+            then reinvests it a few days after the payable date, usually at no commission.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is yield on cost, and why is it higher than the current yield?</summary>
+          <div class="answer">
+            <p>Current yield is the annual dividend divided by today's share price. Yield on cost is the
+            annual dividend you receive now divided by what you originally paid. It rises over time because
+            the dividend per share grows and because reinvested dividends buy more shares. In the default
+            scenario here, a 3.19% current yield becomes a 10.63% yield on cost after 20 years. That describes
+            your own entry price and history — a new buyer at today's price gets the current yield, not
+            yours — so yield on cost is a scoreboard rather than a reason to buy.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does DRIP make a big difference to SCHD income?</summary>
+          <div class="answer">
+            <p>Yes, over long periods. In the default projection — 100 shares, $500 a month for 20 years, 5%
+            dividend growth and 3% price growth — reinvesting dividends ends with 4,661.9 shares, a $279,457
+            portfolio and $13,112 of forward annual income. Taking the same dividends as cash leaves 2,870.2
+            shares, a $172,053 portfolio plus $65,011 of cash collected, and $8,072 of forward annual income.
+            Reinvesting means less cash in hand along the way and a much larger income stream at the end, and
+            it does not remove the tax due on the dividends in a taxable account.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How is SCHD income taxed?</summary>
+          <div class="answer">
+            <p>In a US taxable account, SCHD's distributions are reported on Form 1099-DIV and are usually
+            qualified dividends, taxed at long-term capital gains rates (0%, 15% or 20% depending on income,
+            plus any state tax). Reinvested dividends are still taxable in the year they are paid. Inside a
+            tax-advantaged account such as an IRA or 401(k) nothing is due at distribution time. Non-US
+            residents generally face US withholding on dividends, which a tax treaty may reduce. Tax rules
+            vary by person and country — this is general information, not tax advice.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does SCHD pay capital gains distributions?</summary>
+          <div class="answer">
+            <p>Rarely, and none of the 2026 distributions included a capital gain: all four were ordinary
+            income. Because SCHD tracks an index and rebalances within it, most capital gains stay unrealised
+            inside the fund, which is part of why it is popular in taxable accounts. When you sell shares,
+            any gain above your cost basis is a capital gain you report yourself. Special or year-end
+            capital gains distributions can still happen in any fund, so check the year's 1099-DIV rather
+            than assuming.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="mrr-simulator.html">SaaS MRR &amp; churn simulator</a></li>
+          <li><a href="freelance-rate.html">Freelance rate calculator</a></li>
+          <li><a href="fee-calculator.html">Creator &amp; seller net payout</a></li>
+          <li><a href="roas-calculator.html">Break-even ROAS &amp; ad profit</a></li>
+          <li><a href="etsy-fee-calculator.html">Etsy fee &amp; profit calculator</a></li>
+          <li><a href="kwh-cost.html">Appliance electricity cost</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Micro Tools</strong> — free calculators for freelancers, creators and small operators.<br>
+      Static site, no accounts, no sign-up. Aggregate visit statistics only.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:18px">
+    <p style="font-size:.8rem;max-width:none">© <span data-year>2026</span> Micro Tools. Estimates only — not financial, tax or legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---- pure calculation core (unit-testable, no DOM) ---- */
+  function clampNonNeg(v) { return isFinite(v) ? Math.max(v, 0) : 0; }
+  function clampPct(v) { return isFinite(v) ? Math.min(Math.max(v, 0), 100) : 0; }
+
+  function computeSchd(p) {
+    var price = clampNonNeg(p.price);
+    var shares0 = clampNonNeg(p.shares);
+    var dps = clampNonNeg(p.dps);
+    var g = clampPct(p.divGrowth) / 100;
+    var a = clampPct(p.priceGrowth) / 100;
+    var monthly = clampNonNeg(p.monthly);
+    var years = Math.floor(clampNonNeg(p.years));
+    if (years > 60) years = 60;
+    var drip = !!p.drip;
+    var targetMonthly = clampNonNeg(p.targetMonthly);
+
+    var shares = shares0;
+    var cumDiv = 0;
+    var cashDiv = 0;
+    var sharesFromContrib = 0;
+    var rows = [];
+    var invested0 = shares0 * price;
+
+    if (price <= 0) {
+      return {
+        price: price, shares0: shares0, dps: dps, years: years, drip: drip,
+        currentYield: 0, initialIncome: shares0 * dps, initialQuarterly: shares0 * dps / 4,
+        totalContributed: invested0, sharesEnd: shares0, sharesFromContrib: 0, sharesFromDrip: 0,
+        finalPrice: price, portfolioValue: 0, totalDividends: 0, cashDividends: 0,
+        yearOneDividends: 0, finalYearDividends: 0, forwardAnnualIncome: shares0 * dps,
+        forwardMonthlyIncome: shares0 * dps / 12, yieldOnCost: 0,
+        totalReturn: -invested0, returnPct: 0, portfolioMultiple: 0,
+        portfolioNeeded: null, targetMonthly: targetMonthly,
+        targetAnnual: targetMonthly * 12, yearsToTarget: null, rows: []
+      };
+    }
+
+    for (var y = 1; y <= years; y++) {
+      var priceLevel = price * Math.pow(1 + a, y - 1);
+      var dpsY = dps * Math.pow(1 + g, y - 1);
+      var yearDiv = 0;
+      for (var q = 0; q < 4; q++) {
+        var bought = (monthly * 3) / priceLevel;
+        shares += bought;
+        sharesFromContrib += bought;
+        var div = shares * dpsY / 4;
+        yearDiv += div;
+        cumDiv += div;
+        if (drip) shares += div / priceLevel; else cashDiv += div;
+      }
+      var priceEnd = price * Math.pow(1 + a, y);
+      var contributed = invested0 + monthly * 12 * y;
+      var incomeRunRate = shares * dps * Math.pow(1 + g, y);
+      rows.push({
+        year: y,
+        price: priceEnd,
+        shares: shares,
+        annualDividend: yearDiv,
+        cumDividend: cumDiv,
+        contributed: contributed,
+        portfolioValue: shares * priceEnd,
+        incomeRunRate: incomeRunRate,
+        yieldOnCost: contributed > 0 ? incomeRunRate / contributed : 0
+      });
+    }
+
+    var finalPrice = price * Math.pow(1 + a, years);
+    var portfolioValue = shares * finalPrice;
+    var totalContributed = invested0 + monthly * 12 * years;
+    var forwardAnnualIncome = shares * dps * Math.pow(1 + g, years);
+    var currentYield = dps / price;
+    var totalReturn = portfolioValue + cashDiv - totalContributed;
+
+    var targetAnnual = targetMonthly * 12;
+    var yearsToTarget = null;
+    if (targetAnnual > 0) {
+      if (shares0 * dps >= targetAnnual) yearsToTarget = 0;
+      else {
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i].incomeRunRate >= targetAnnual) { yearsToTarget = rows[i].year; break; }
+        }
+      }
+    }
+
+    return {
+      price: price, shares0: shares0, dps: dps, years: years, drip: drip,
+      currentYield: currentYield,
+      initialIncome: shares0 * dps,
+      initialQuarterly: shares0 * dps / 4,
+      totalContributed: totalContributed,
+      sharesEnd: shares,
+      sharesFromContrib: sharesFromContrib,
+      sharesFromDrip: shares - shares0 - sharesFromContrib,
+      finalPrice: finalPrice,
+      portfolioValue: portfolioValue,
+      totalDividends: cumDiv,
+      cashDividends: cashDiv,
+      yearOneDividends: rows.length ? rows[0].annualDividend : 0,
+      finalYearDividends: rows.length ? rows[rows.length - 1].annualDividend : 0,
+      forwardAnnualIncome: forwardAnnualIncome,
+      forwardMonthlyIncome: forwardAnnualIncome / 12,
+      yieldOnCost: totalContributed > 0 ? forwardAnnualIncome / totalContributed : 0,
+      totalReturn: totalReturn,
+      returnPct: totalContributed > 0 ? totalReturn / totalContributed : 0,
+      portfolioMultiple: totalContributed > 0 ? portfolioValue / totalContributed : 0,
+      portfolioNeeded: currentYield > 0 ? targetAnnual / currentYield : null,
+      targetMonthly: targetMonthly,
+      targetAnnual: targetAnnual,
+      yearsToTarget: yearsToTarget,
+      rows: rows
+    };
+  }
+
+  window.MTSchd = { compute: computeSchd };
+  /* ---- end core ---- */
+
+  /* ---- DOM wiring ---- */
+  var ids = ["price", "shares", "dps", "divGrowth", "priceGrowth", "monthly", "years", "targetMonthly"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+  var dripEl = document.getElementById("drip");
+  var presetEl = document.getElementById("preset");
+  var statusEl = document.getElementById("copy-status");
+  var resultSub = document.getElementById("result-sub");
+  var scheduleBody = document.getElementById("schedule-body");
+  var tableSub = document.getElementById("table-sub");
+  var chartEl = document.getElementById("chart");
+  var verdictEl = document.getElementById("verdict");
+  var yrsEcho = ["yrs-echo1", "yrs-echo2", "yrs-echo3", "yrs-echo4"].map(function (id) { return document.getElementById(id); });
+  var tgEcho = document.getElementById("tg-echo");
+  var tgEcho2 = document.getElementById("tg-echo2");
+
+  var out = {
+    curyield: document.getElementById("out-curyield"),
+    income0: document.getElementById("out-income0"),
+    quarterly0: document.getElementById("out-quarterly0"),
+    contributed: document.getElementById("out-contributed"),
+    shares: document.getElementById("out-shares"),
+    sharesContrib: document.getElementById("out-shares-contrib"),
+    sharesDrip: document.getElementById("out-shares-drip"),
+    priceend: document.getElementById("out-priceend"),
+    portfolio: document.getElementById("out-portfolio"),
+    cumdiv: document.getElementById("out-cumdiv"),
+    yeardiv: document.getElementById("out-yeardiv"),
+    monthly: document.getElementById("out-monthly"),
+    yoc: document.getElementById("out-yoc"),
+    totalreturn: document.getElementById("out-totalreturn"),
+    returnpct: document.getElementById("out-returnpct"),
+    needed: document.getElementById("out-needed"),
+    yearstarget: document.getElementById("out-yearstarget"),
+    forward: document.getElementById("out-forward"),
+    forwardSub: document.getElementById("out-forward-sub"),
+    heroLabel: document.getElementById("hero-label")
+  };
+
+  var DEFAULTS = { price: 33.19, shares: 100, dps: 1.06, divGrowth: 5, priceGrowth: 3,
+                   monthly: 500, years: 20, targetMonthly: 1000 };
+  var last = null;
+
+  function money(x, d) {
+    if (x === null || x === undefined || !isFinite(x)) return "—";
+    var digits = typeof d === "number" ? d : (Math.abs(x) >= 1000 ? 0 : 2);
+    return MT.money(x, "USD", digits);
+  }
+  function sharesFmt(x) { return MT.num(x, 1); }
+  function priceFmt(x) { return MT.money(x, "USD", 2); }
+
+  function readState() {
+    return {
+      price: MT.numFrom(el.price, DEFAULTS.price),
+      shares: MT.numFrom(el.shares, DEFAULTS.shares),
+      dps: MT.numFrom(el.dps, DEFAULTS.dps),
+      divGrowth: MT.numFrom(el.divGrowth, DEFAULTS.divGrowth),
+      priceGrowth: MT.numFrom(el.priceGrowth, DEFAULTS.priceGrowth),
+      monthly: MT.numFrom(el.monthly, DEFAULTS.monthly),
+      years: Math.min(Math.max(Math.floor(MT.numFrom(el.years, DEFAULTS.years)), 0), 60),
+      drip: !!(dripEl && dripEl.checked),
+      targetMonthly: MT.numFrom(el.targetMonthly, DEFAULTS.targetMonthly)
+    };
+  }
+
+  function render() {
+    var s = readState();
+    var r = computeSchd(s);
+    last = { input: s, result: r };
+
+    var yrs = String(r.years);
+    yrsEcho.forEach(function (n) { if (n) n.textContent = yrs; });
+    var tgLabel = money(s.targetMonthly, s.targetMonthly % 1 === 0 ? 0 : 2);
+    tgEcho.textContent = tgLabel;
+    tgEcho2.textContent = tgLabel;
+
+    resultSub.textContent = sharesFmt(r.shares0) + " shares at " + priceFmt(r.price) + " · " +
+      priceFmt(r.dps) + "/share a year · " + (r.drip ? "DRIP on" : "DRIP off") + " · " +
+      money(s.monthly, 0) + "/month for " + yrs + " years";
+
+    out.heroLabel.textContent = "Forward annual dividend income — year " + yrs;
+    out.forward.textContent = money(r.forwardAnnualIncome);
+    out.forward.className = "value";
+    out.forwardSub.textContent = money(r.forwardMonthlyIncome, 0) + " a month · " +
+      sharesFmt(r.sharesEnd) + " shares at " + priceFmt(r.finalPrice) + " each · " +
+      (r.drip ? "dividends reinvested" : "dividends taken as cash");
+
+    out.curyield.textContent = MT.pct(r.currentYield * 100, 2);
+    out.income0.textContent = money(r.initialIncome) + "/yr";
+    out.quarterly0.textContent = money(r.initialQuarterly) + "/qtr";
+    out.contributed.textContent = money(r.totalContributed);
+    out.shares.textContent = sharesFmt(r.sharesEnd);
+    out.sharesContrib.textContent = sharesFmt(r.sharesFromContrib);
+    out.sharesDrip.textContent = r.drip ? sharesFmt(r.sharesFromDrip) : "— (DRIP off)";
+    out.priceend.textContent = priceFmt(r.finalPrice);
+    out.portfolio.textContent = money(r.portfolioValue);
+    out.cumdiv.textContent = money(r.totalDividends) + (r.drip ? "" : " (cash)");
+    out.yeardiv.textContent = money(r.finalYearDividends);
+    out.monthly.textContent = money(r.forwardMonthlyIncome);
+    out.yoc.textContent = MT.pct(r.yieldOnCost * 100, 2);
+    out.totalreturn.textContent = (r.totalReturn >= 0 ? "+" : "−") + money(Math.abs(r.totalReturn));
+    out.totalreturn.className = "v" + (r.totalReturn >= 0 ? " pos" : " neg");
+    out.returnpct.textContent = (r.returnPct >= 0 ? "+" : "−") + MT.pct(Math.abs(r.returnPct) * 100, 1);
+    out.returnpct.className = "v" + (r.returnPct >= 0 ? " pos" : " neg");
+    out.needed.textContent = r.portfolioNeeded === null ? "no yield to divide by" : money(r.portfolioNeeded);
+    if (r.yearsToTarget === null) {
+      out.yearstarget.textContent = "not within " + yrs + " years";
+    } else if (r.yearsToTarget === 0) {
+      out.yearstarget.textContent = "already reached";
+    } else {
+      out.yearstarget.textContent = "year " + r.yearsToTarget;
+    }
+
+    /* verdict */
+    var bits = [];
+    if (r.yearsToTarget === 0) {
+      bits.push("<strong>Already there.</strong> The shares you hold today pay " + money(r.initialIncome) +
+        " a year against a " + tgLabel + "-a-month target.");
+    } else if (r.yearsToTarget !== null) {
+      bits.push("<strong>Target crossed in year " + r.yearsToTarget + ".</strong> At these assumptions the income run-rate reaches " +
+        tgLabel + " a month in year " + r.yearsToTarget + " — year " + r.yearsToTarget + "'s forward income is " +
+        money(r.rows[r.yearsToTarget - 1].incomeRunRate) + " a year.");
+    } else if (r.targetAnnual > 0) {
+      bits.push("<strong>Target not reached within " + yrs + " years.</strong> The run-rate ends at " +
+        money(r.forwardAnnualIncome) + " a year (" + money(r.forwardMonthlyIncome) + " a month). At today's " +
+        MT.pct(r.currentYield * 100, 2) + " yield, " + tgLabel + " a month would need " +
+        (r.portfolioNeeded === null ? "an amount this yield cannot produce" : money(r.portfolioNeeded)) +
+        " invested — the model reaches it later than " + yrs + " years, or needs a larger contribution.");
+    }
+    if (!r.drip && r.cashDividends > 0) {
+      bits.push("DRIP is off: " + money(r.cashDividends) + " of dividends is taken as cash instead of buying shares, so the portfolio and forward income end lower than the reinvested case.");
+    }
+    if (bits.length) {
+      verdictEl.hidden = false;
+      verdictEl.innerHTML = bits.join(" ");
+    } else {
+      verdictEl.hidden = true;
+    }
+
+    /* schedule table */
+    var html = "";
+    for (var i = 0; i < r.rows.length; i++) {
+      var row = r.rows[i];
+      var isLast = i === r.rows.length - 1;
+      html += "<tr" + (isLast ? ' style="font-weight:700"' : "") + ">" +
+        "<td>" + row.year + "</td>" +
+        "<td>" + priceFmt(row.price) + "</td>" +
+        "<td>" + sharesFmt(row.shares) + "</td>" +
+        "<td>" + money(row.annualDividend) + "</td>" +
+        "<td>" + money(row.cumDividend) + "</td>" +
+        "<td>" + money(row.portfolioValue) + "</td>" +
+        "<td>" + MT.pct(row.yieldOnCost * 100, 1) + "</td>" +
+        "</tr>";
+    }
+    scheduleBody.innerHTML = html;
+    tableSub.textContent = r.rows.length
+      ? "Dividend per share starts at " + priceFmt(r.dps) + " and grows " + MT.num(s.divGrowth, 1) +
+        "% a year; share price starts at " + priceFmt(r.price) + " and grows " + MT.num(s.priceGrowth, 1) +
+        "% a year. " + (r.drip ? "Dividends are reinvested." : "Dividends are taken as cash (not added to portfolio value).")
+      : "Enter at least one year and a positive share price.";
+
+    drawChart(r.rows);
+  }
+
+  function drawChart(rows) {
+    if (!rows.length) { chartEl.innerHTML = ""; return; }
+    var max = 0;
+    rows.forEach(function (row) { if (row.annualDividend > max) max = row.annualDividend; });
+    if (!(max > 0)) { chartEl.innerHTML = ""; return; }
+
+    var W = 640, H = 240, padL = 56, padR = 14, padT = 16, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var step = plotW / rows.length;
+    var bw = Math.max(1.5, Math.min(22, step * 0.7));
+
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" preserveAspectRatio="xMidYMid meet">';
+    // horizontal gridlines at 0, half, max
+    [0, 0.5, 1].forEach(function (f) {
+      var gy = padT + plotH - f * plotH;
+      svg += '<line class="axis" x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (padL + plotW) +
+        '" y2="' + gy.toFixed(1) + '" stroke="currentColor" stroke-width="1" opacity="' + (f === 0 ? 0.4 : 0.15) + '"></line>';
+      svg += '<text class="lbl" x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end">' +
+        money(max * f, 0) + "</text>";
+    });
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var h = row.annualDividend / max * plotH;
+      var x = padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - h;
+      var fill = i === rows.length - 1 ? "#0d7c56" : "#2b54e0";
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) +
+        '" height="' + Math.max(h, 0.5).toFixed(1) + '" rx="2" style="fill:' + fill + '" opacity="0.85"></rect>';
+      if (row.year === 1 || row.year % 5 === 0 || i === rows.length - 1) {
+        svg += '<text class="lbl" x="' + (padL + (i + 0.5) * step).toFixed(1) + '" y="' + (H - 10) +
+          '" text-anchor="middle">Y' + row.year + "</text>";
+      }
+    }
+    svg += '<text class="lbl" x="' + padL + '" y="' + (padT - 4) + '" text-anchor="start">Annual dividends received (USD)</text>';
+    svg += "</svg>";
+    chartEl.innerHTML = svg;
+  }
+
+  function summary() {
+    var s = last.input, r = last.result;
+    var lines = [];
+    lines.push("SCHD dividend projection (USD)");
+    lines.push(sharesFmt(r.shares0) + " shares at " + priceFmt(r.price) + ", " + priceFmt(r.dps) + "/share -> " +
+      MT.pct(r.currentYield * 100, 2) + " current yield, " + money(r.initialIncome) + "/yr today");
+    lines.push("Contributions " + money(s.monthly, 0) + "/mo for " + r.years + " years = " + money(r.totalContributed) +
+      "; dividend growth " + MT.num(s.divGrowth, 1) + "%, price growth " + MT.num(s.priceGrowth, 1) + "%, DRIP " + (r.drip ? "on" : "off"));
+    lines.push("After " + r.years + " years: " + sharesFmt(r.sharesEnd) + " shares worth " + money(r.portfolioValue) +
+      " at " + priceFmt(r.finalPrice) + " each");
+    lines.push("Cumulative dividends " + money(r.totalDividends) +
+      (r.drip ? " (reinvested)" : " (taken as cash)") + "; year-" + r.years + " dividends " + money(r.finalYearDividends));
+    lines.push("Forward annual income " + money(r.forwardAnnualIncome) + " (" + money(r.forwardMonthlyIncome) +
+      "/mo), yield on cost " + MT.pct(r.yieldOnCost * 100, 2));
+    lines.push("Total return " + (r.totalReturn >= 0 ? "+" : "-") + money(Math.abs(r.totalReturn)) +
+      " (" + (r.returnPct >= 0 ? "+" : "-") + MT.pct(Math.abs(r.returnPct) * 100, 1) + ")");
+    lines.push("Target " + money(r.targetMonthly, 0) + "/mo: portfolio needed at today's yield " +
+      out.needed.textContent + "; in this model: " + out.yearstarget.textContent);
+    lines.push("Calculated at jjhh7777.github.io/micro-tools/schd-dividend-calculator.html");
+    return lines.join("\n");
+  }
+
+  presetEl.addEventListener("change", function () {
+    if (!presetEl.value) return;
+    var v = presetEl.value.split(",");
+    el.shares.value = v[0];
+    el.monthly.value = v[1];
+    dripEl.checked = v[2] === "1";
+    render();
+  });
+
+  ids.forEach(function (id) { el[id].addEventListener("input", render); });
+  dripEl.addEventListener("change", render);
+
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    MT.copy(summary(), statusEl, "Summary copied");
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    ids.forEach(function (id) { el[id].value = DEFAULTS[id]; });
+    dripEl.checked = true;
+    presetEl.value = "100,500,1";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
