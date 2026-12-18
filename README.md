@@ -1,6 +1,6 @@
 # Micro Tools
 
-Nine small, free, privacy-first calculators for freelancers, creators and small operators.
+Ten small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -16,6 +16,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `roas-calculator.html` | Price, product cost, shipping and payment fees → break-even ROAS and break-even CPA, plus profit or loss on real ad spend, target ROAS and a profit-by-ROAS table |
 | `etsy-fee-calculator.html` | One Etsy order → listing, 6.5% transaction, payment processing by country, Offsite Ads and currency conversion itemised, net payout, profit, and the item price for a target profit or margin |
 | `upwork-fee-calculator.html` | One month of Upwork billings → 0–15% service fee, Freelancer Plus, Connects and withdrawal fees, take-home after a tax set-aside, effective hourly rate, break-even and the gross needed for a target take-home |
+| `fiverr-fee-calculator.html` | One Fiverr order and a month of orders → 20% seller fee (80% credited, extras and tips included), buyer 5.5% service fee plus $3.50 under $200, withdrawal fees and minimums, Early Payout, currency conversion, profit after tax, price tiers and the price/orders needed for a target |
 | `schd-dividend-calculator.html` | SCHD shares, price, annual dividend per share, dividend and price growth, monthly contributions and DRIP → quarterly-step projection of shares, portfolio value, cumulative dividends, yield on cost, forward income and the year a monthly income target is crossed |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
@@ -39,7 +40,8 @@ python3 -m http.server 8080
   upload nothing; `privacy.html` describes what Analytics records.
 - **Every new page must include the GA4 snippet** (`<!-- Google tag (gtag.js) -->` … `gtag('config', 'G-1TD6CMNS83')`)
   right after the AdSense script line, or that page's visits will be missing from Analytics.
-- `tests/` holds the calculation-core tests for the Etsy, Upwork and SCHD calculators:
+- `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr and SCHD calculators:
   `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
-  (64 assertions) and `python3 tests/run_schd_tests.py` (83 assertions). All use QuickJS, extract the core
+  (64 assertions), `python3 tests/run_fiverr_tests.py` (137 assertions) and
+  `python3 tests/run_schd_tests.py` (83 assertions). All use QuickJS, extract the core
   from the page they test, and run the shipped code.
