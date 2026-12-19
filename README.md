@@ -1,6 +1,6 @@
 # Micro Tools
 
-Ten small, free, privacy-first calculators for freelancers, creators and small operators.
+Eleven small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -17,6 +17,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `etsy-fee-calculator.html` | One Etsy order → listing, 6.5% transaction, payment processing by country, Offsite Ads and currency conversion itemised, net payout, profit, and the item price for a target profit or margin |
 | `upwork-fee-calculator.html` | One month of Upwork billings → 0–15% service fee, Freelancer Plus, Connects and withdrawal fees, take-home after a tax set-aside, effective hourly rate, break-even and the gross needed for a target take-home |
 | `fiverr-fee-calculator.html` | One Fiverr order and a month of orders → 20% seller fee (80% credited, extras and tips included), buyer 5.5% service fee plus $3.50 under $200, withdrawal fees and minimums, Early Payout, currency conversion, profit after tax, price tiers and the price/orders needed for a target |
+| `poshmark-fee-calculator.html` | One Poshmark sale and a month of sales → $2.95 flat under $15 and 20% from $15 up, seller-funded shipping discounts ($1.50 / $6.49), label upgrades over 5 lb ($5 / $10 / $15), optional fee tax and promo budget, payout, profit per sale after item cost, the $15 boundary, break-even and the price/orders for a target |
 | `schd-dividend-calculator.html` | SCHD shares, price, annual dividend per share, dividend and price growth, monthly contributions and DRIP → quarterly-step projection of shares, portfolio value, cumulative dividends, yield on cost, forward income and the year a monthly income target is crossed |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
@@ -40,8 +41,9 @@ python3 -m http.server 8080
   upload nothing; `privacy.html` describes what Analytics records.
 - **Every new page must include the GA4 snippet** (`<!-- Google tag (gtag.js) -->` … `gtag('config', 'G-1TD6CMNS83')`)
   right after the AdSense script line, or that page's visits will be missing from Analytics.
-- `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr and SCHD calculators:
+- `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr, Poshmark and SCHD calculators:
   `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
-  (64 assertions), `python3 tests/run_fiverr_tests.py` (137 assertions) and
+  (64 assertions), `python3 tests/run_fiverr_tests.py` (137 assertions),
+  `python3 tests/run_poshmark_tests.py` (QuickJS) and
   `python3 tests/run_schd_tests.py` (83 assertions). All use QuickJS, extract the core
   from the page they test, and run the shipped code.
