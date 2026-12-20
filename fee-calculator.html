@@ -28,11 +28,14 @@ gtag('config', 'G-1TD6CMNS83');
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why do percentage and fixed fees both matter?","acceptedAnswer":{"@type":"Answer","text":"A percentage fee scales with price, but a fixed fee does not. At a $5 price a $0.30 fixed fee is 6% of the sale, so small prices lose a much bigger share to fees than large ones. That is why the same processor can take 3% of a $500 sale and nearly 9% of a $5 sale."}},
-{"@type":"Question","name":"How is the reverse calculation done?","acceptedAnswer":{"@type":"Answer","text":"If the fee is price × p + f and the payout is price − fee, then payout = price × (1 − p) − f. Solving for price gives price = (payout + f) ÷ (1 − p). Round the result up, since charging slightly more is harmless while charging slightly less misses your target."}},
-{"@type":"Question","name":"Do these fee percentages match what I will actually be charged?","acceptedAnswer":{"@type":"Answer","text":"They are typical published rates at the time of writing, not a quote. Processors charge more for international cards, currency conversion, subscriptions, invoicing, chargebacks and some payout methods, and they change their rates. Always confirm on the provider's own pricing page."}},
-{"@type":"Question","name":"Should sales tax or VAT be included in the price I enter?","acceptedAnswer":{"@type":"Answer","text":"Enter only the money that is yours to keep before fees. If the price includes tax you must remit, subtract that tax first, then run the remainder through this calculator — otherwise the payout will look better than it really is."}},
-{"@type":"Question","name":"Is it fair to pass the fee on to the buyer?","acceptedAnswer":{"@type":"Answer","text":"Many sellers quietly raise the price by the fee and keep the listed price for themselves. It is common and legal in most places, but some marketplaces forbid surcharging card fees, so check the platform's terms before you add a line item for it."}}
+{"@type": "Question", "name": "Why does the same fee percentage take a bigger share of cheap products?", "acceptedAnswer": {"@type": "Answer", "text": "Because of the fixed part. A percentage scales with price; a flat fee does not. On a $5 sale a $0.30 fixed fee alone is 6% of the price, so “3%” becomes 9% in practice. That is why per-unit economics improve sharply as price rises, and why sellers of cheap items often move to a platform with no fixed fee, raise the minimum price, or bundle."}},
+{"@type": "Question", "name": "Is the reverse calculation just the payout divided by (1 − fee)?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite — that only works for a pure percentage fee. With a fixed fee you must add it back first: price = (net + fixed) ÷ (1 − percent) . Dividing the payout by (1 − percent) understates the price by roughly the fixed fee divided by (1 − percent), which is small per sale but adds up over hundreds of sales."}},
+{"@type": "Question", "name": "Should I pass the fee on to the buyer?", "acceptedAnswer": {"@type": "Answer", "text": "Many independent sellers simply raise the listed price so that the net equals what they wanted to charge. That is normal pricing. Adding a visible “card fee” line is different: some marketplaces prohibit surcharging, and some buyers react badly to it. Check the platform’s terms before making it explicit."}},
+{"@type": "Question", "name": "My platform charges a monthly fee as well. How do I include it?", "acceptedAnswer": {"@type": "Answer", "text": "Convert it to a per-sale amount: divide the monthly fee by the number of sales you expect that month, and add it to the fixed fee. It is an approximation, but it answers the question you are actually asking — whether this product is worth listing at this price."}},
+{"@type": "Question", "name": "Do subscription payments cost more?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes. Several processors charge a higher percentage for recurring billing, and some add a separate fee for the billing portal or for invoicing. If you sell subscriptions, look up the recurring rate specifically rather than reusing the one-time card rate."}},
+{"@type": "Question", "name": "Why is the payout different from what my dashboard shows?", "acceptedAnswer": {"@type": "Answer", "text": "Dashboards usually include tax collected, refunds, currency conversion and platform-specific adjustments in the same figure. This calculator models one clean sale at one price. Compare a single sale of a known amount against your statement before drawing conclusions from a monthly total."}},
+{"@type": "Question", "name": "Can I enter my own currency instead of dollars?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The formula only needs the percentage and the fixed fee to be in the same currency as the price — the result then comes out in that currency too, even though the display label says USD. For a 2% + ₩500 schedule, enter the price in won and the fixed fee as 500."}},
+{"@type": "Question", "name": "Where do international cards or currency conversion fit?", "acceptedAnswer": {"@type": "Answer", "text": "Processors usually add a surcharge for cards issued abroad or for converting to another currency — commonly around 1–3%, and it varies by provider and country. Add that percentage to the percentage field for a rough combined rate, or calculate the conversion separately and treat the result as a second fee on the payout. Confirm the exact figure on the provider's pricing page."}}
 ]}
 </script>
 </head>
@@ -237,6 +240,57 @@ effective_rate = fee ÷ price × 100</div>
         sales and add it to the fixed fee — an approximate but useful adjustment.
       </p>
 
+      <h2>Worked examples</h2>
+      <p>
+        The same $49 digital product through four different checkouts shows how much the fee schedule
+        matters before you pick a platform.
+      </p>
+
+      <h3>Example 1: a $49 product on four checkouts</h3>
+      <div class="table-wrap" style="margin-bottom:18px">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Checkout</th>
+              <th scope="col">Rate</th>
+              <th scope="col">Fee on $49</th>
+              <th scope="col">Net payout</th>
+              <th scope="col">Effective rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Stripe</td><td>2.9% + $0.30</td><td>$1.72</td><td><strong>$47.28</strong></td><td>3.51%</td></tr>
+            <tr><td>PayPal</td><td>3.49% + $0.49</td><td>$2.20</td><td><strong>$46.80</strong></td><td>4.49%</td></tr>
+            <tr><td>Lemon Squeezy</td><td>5% + $0.50</td><td>$2.95</td><td><strong>$46.05</strong></td><td>6.02%</td></tr>
+            <tr><td>Gumroad</td><td>10% + $0</td><td>$4.90</td><td><strong>$44.10</strong></td><td>10.00%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Stripe takes $49 × 2.9% + $0.30 = $1.72 and leaves $47.28; Gumroad's flat 10% takes $4.90 and
+        leaves $44.10. The gap of $3.18 on a single sale is the price of the simpler fee structure — over
+        100 sales a month that is $318.
+      </p>
+
+      <h3>Example 2: the $5 guide and the $45 bundle</h3>
+      <p>
+        On Stripe, a $5 guide pays $5 × 2.9% + $0.30 = $0.44 and nets <strong>$4.56</strong> — an effective
+        rate of <strong>8.90%</strong>. A $45 bundle pays $45 × 2.9% + $0.30 = $1.61 and nets
+        <strong>$43.40</strong>, an effective rate of <strong>3.57%</strong>. Both sales carry the same
+        $0.30 fixed fee. On Gumroad's flat 10% with no fixed part, the $5 guide nets $4.50 and the bundle
+        nets $40.50: the cheap item loses less than on Stripe, but the bundle loses more. Which checkout
+        is cheaper depends on your average order value, not on the headline percentage.
+      </p>
+
+      <h3>Example 3: working backwards to a target payout</h3>
+      <p>
+        To receive <strong>$40</strong> from a Stripe sale, add the fixed fee back before dividing:
+        ($40 + $0.30) ÷ 0.971 = <strong>$41.50</strong>. The fee is $1.50 and the payout is exactly $40.
+        The shortcut $40 ÷ 0.971 = $41.19 leaves only $39.69. For a <strong>$2,000</strong> month on
+        Gumroad's 10%, the price needed is $2,000 ÷ 0.90 = <strong>$2,222.22</strong> — $222.22 goes to
+        Gumroad.
+      </p>
+
       <h2 id="faq">Frequently asked questions</h2>
       <div class="faq">
         <details open>
@@ -289,6 +343,24 @@ effective_rate = fee ÷ price × 100</div>
             adjustments in the same figure. This calculator models one clean sale at one price. Compare a
             single sale of a known amount against your statement before drawing conclusions from a monthly
             total.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I enter my own currency instead of dollars?</summary>
+          <div class="answer">
+            <p>Yes. The formula only needs the percentage and the fixed fee to be in the same currency as
+            the price — the result then comes out in that currency too, even though the display label says
+            USD. For a 2% + ₩500 schedule, enter the price in won and the fixed fee as 500.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Where do international cards or currency conversion fit?</summary>
+          <div class="answer">
+            <p>Processors usually add a surcharge for cards issued abroad or for converting to another
+            currency — commonly around 1–3%, and it varies by provider and country. Add that percentage to
+            the percentage field for a rough combined rate, or calculate the conversion separately and
+            treat the result as a second fee on the payout. Confirm the exact figure on the provider's
+            pricing page.</p>
           </div>
         </details>
       </div>

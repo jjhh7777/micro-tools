@@ -28,11 +28,14 @@ gtag('config', 'G-1TD6CMNS83');
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is steady-state MRR?","acceptedAnswer":{"@type":"Answer","text":"If you add the same amount of new MRR every month and lose a fixed percentage to churn, revenue climbs toward a ceiling of new MRR divided by the churn rate. At $2,000 of new MRR a month and 4% churn, the ceiling is $50,000 MRR, no matter how many months you keep going. Only a change in new MRR or churn moves that ceiling."}},
-{"@type":"Question","name":"Is churn applied before or after new revenue?","acceptedAnswer":{"@type":"Answer","text":"This simulator churns the starting MRR of the month, then adds the new MRR. The order changes the result only slightly; the compounding logic is the same. New customers are assumed not to churn in their first month."}},
-{"@type":"Question","name":"Should I use revenue churn or customer churn?","acceptedAnswer":{"@type":"Answer","text":"Revenue churn (also called gross MRR churn) is the right input here because MRR is measured in money. Customer or logo churn counts accounts and can be much higher or lower, especially when customers pay different prices. If you only track logo churn, convert it using your average revenue per account."}},
-{"@type":"Question","name":"Why does my projected MRR look too optimistic?","acceptedAnswer":{"@type":"Answer","text":"The model assumes new MRR arrives at a constant rate and that churn never rises. In reality acquisition gets harder as you scale, and churn often rises as the customer base grows. Treat the projection as a ceiling under current conditions, not a forecast."}},
-{"@type":"Question","name":"How do I model expansion revenue?","acceptedAnswer":{"@type":"Answer","text":"Add your expected monthly expansion MRR to the new MRR figure, or reduce the churn rate to reflect net revenue retention above 100%. Keeping the two separate is clearer, but for a quick projection a single net figure answers the same question."}}
+{"@type": "Question", "name": "What is steady-state MRR?", "acceptedAnswer": {"@type": "Answer", "text": "The revenue level where churn exactly cancels new MRR, so the balance stops moving. It equals new MRR divided by the churn rate. At $2,000 of new MRR a month and 4% churn the ceiling is $50,000 MRR. Every month after you pass that point, adding $2,000 gains you less than $2,000 of net growth."}},
+{"@type": "Question", "name": "Why does the growth look so slow after year one?", "acceptedAnswer": {"@type": "Answer", "text": "Because the churned amount keeps rising with the base while the new amount stays fixed. In the first months, churn is a small percentage of a small number. Once MRR is $40,000, 4% churn removes $1,600 — most of the $2,000 you added. The table makes the shrinking net gain visible month by month, which is the whole point of projecting rather than extrapolating."}},
+{"@type": "Question", "name": "Should I enter revenue churn or customer churn?", "acceptedAnswer": {"@type": "Answer", "text": "Revenue churn, because MRR is denominated in money. Customer (logo) churn counts accounts and will give a different answer whenever customers pay different prices. If you only know logo churn, multiply it by average revenue per account to approximate lost MRR, or set ARPA to 1 and treat the “accounts” column as a customer count."}},
+{"@type": "Question", "name": "How do I include expansion or contraction revenue?", "acceptedAnswer": {"@type": "Answer", "text": "Add expected expansion to the new MRR figure, and subtract expected contraction from it. For a cleaner view, subtract contraction from new MRR and treat the result as “net new MRR”. The model stays simple; the interpretation just becomes net rather than gross."}},
+{"@type": "Question", "name": "What churn rate is normal?", "acceptedAnswer": {"@type": "Answer", "text": "It varies enormously. Consumer subscriptions commonly lose 5–10% of customers a month; business software sold to teams often sits between 1% and 3%; annual contracts measured monthly look lower still. Rather than benchmarking against a generic number, compare your churn with your own previous months and with the ceiling it implies."}},
+{"@type": "Question", "name": "Is 12 months enough to see the pattern?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve months shows the shape. The plateau usually becomes obvious over 24–36 months, which is why the selector goes that far. The ceiling figure on the results panel is calculated directly, so you can see where it ends up even if you only project a year."}},
+{"@type": "Question", "name": "Does the model include customers who cancel in their first month?", "acceptedAnswer": {"@type": "Answer", "text": "Not separately. Churn is applied to the starting MRR of each month, so revenue added this month is not churned until next month. Real first-month churn is often higher than steady-state churn; if that matters, either use a higher overall churn figure or add your expected onboarding loss to the churn rate."}},
+{"@type": "Question", "name": "What if new MRR changes from month to month?", "acceptedAnswer": {"@type": "Answer", "text": "The simulator holds new MRR constant so the ceiling can be calculated directly. For lumpy sales, run it twice — once with a high month and once with a low month — to bracket the outcome, or enter your twelve-month average. The formula is the same either way."}}
 ]}
 </script>
 </head>
@@ -233,6 +236,35 @@ months_to_fraction(f) = ln( (ceil × (1 − f)) ÷ (ceil − mrr[0]) ) ÷ ln(1 �
         recurring revenue. If that number is larger than the cost of the fix, the fix is the priority.
       </p>
 
+      <h2>Worked examples</h2>
+
+      <h3>Example 1: the default — $5,000 start, $2,000 new MRR, 4% churn</h3>
+      <p>
+        In month 1, 4% of $5,000 is $200 churned, so MRR ends at $5,000 − $200 + $2,000 =
+        <strong>$6,800</strong>. Month 2 churns $272 and ends at $8,528; by month 12 MRR is
+        <strong>$22,428</strong>, with 774 accounts at $29 ARPA. The ceiling is $2,000 ÷ 0.04 =
+        <strong>$50,000</strong>. Continue to month 36 and MRR reaches $39,649 — still $10,351 short of the
+        ceiling after three years. The model puts 90% of the ceiling ($45,000) around month 54.
+      </p>
+
+      <h3>Example 2: halving churn from 4% to 2%</h3>
+      <p>
+        Same $5,000 start and $2,000 of new MRR, but 2% churn. The ceiling doubles to
+        <strong>$100,000</strong> and month 12 lands at $25,452 instead of $22,428. By month 36 MRR is
+        <strong>$54,095</strong> — already above the old model's entire $50,000 ceiling. No extra sales
+        effort was assumed: the difference comes from keeping half of the revenue that would have churned.
+      </p>
+
+      <h3>Example 3: starting close to the ceiling</h3>
+      <p>
+        A $20,000 start with $2,000 of new MRR and 8% churn also has a ceiling of $2,000 ÷ 0.08 =
+        <strong>$25,000</strong>. Because the starting base is already four-fifths of the ceiling, growth
+        flattens fast: month 1 ends at $20,400, month 12 at $23,162 and month 24 at $24,324. The model
+        reaches 90% of the ceiling by about month 9. The same $2,000 of new MRR looked like steady growth
+        at the default 4% churn but barely moves the number here, which is the point of looking at the
+        ceiling before celebrating the monthly additions.
+      </p>
+
       <h2 id="faq">Frequently asked questions</h2>
       <div class="faq">
         <details open>
@@ -285,6 +317,23 @@ months_to_fraction(f) = ln( (ceil × (1 − f)) ÷ (ceil − mrr[0]) ) ÷ ln(1 �
             <p>Twelve months shows the shape. The plateau usually becomes obvious over 24–36 months, which is
             why the selector goes that far. The ceiling figure on the results panel is calculated directly, so
             you can see where it ends up even if you only project a year.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does the model include customers who cancel in their first month?</summary>
+          <div class="answer">
+            <p>Not separately. Churn is applied to the starting MRR of each month, so revenue added this
+            month is not churned until next month. Real first-month churn is often higher than steady-state
+            churn; if that matters, either use a higher overall churn figure or add your expected
+            onboarding loss to the churn rate.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What if new MRR changes from month to month?</summary>
+          <div class="answer">
+            <p>The simulator holds new MRR constant so the ceiling can be calculated directly. For lumpy
+            sales, run it twice — once with a high month and once with a low month — to bracket the outcome,
+            or enter your twelve-month average. The formula is the same either way.</p>
           </div>
         </details>
       </div>

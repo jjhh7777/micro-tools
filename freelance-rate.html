@@ -28,11 +28,14 @@ gtag('config', 'G-1TD6CMNS83');
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why is the calculated rate so much higher than a salaried hourly wage?","acceptedAnswer":{"@type":"Answer","text":"A salaried wage is only part of what an employer spends. They also pay employer social contributions, give you paid holiday and sick leave, and provide equipment and software. On top of that, a freelancer's billable hours are usually 50–70% of hours worked. Both effects push the required rate well above an equivalent salary divided by 2,080 hours."}},
-{"@type":"Question","name":"What counts as a billable hour?","acceptedAnswer":{"@type":"Answer","text":"Only time you can invoice to a client: producing the work, client calls, revisions you include in the price. Admin, invoicing, marketing, learning, quoting and bookkeeping are not billable and should be entered separately as admin hours."}},
-{"@type":"Question","name":"Does the tax rate include health insurance and pension?","acceptedAnswer":{"@type":"Answer","text":"It should. For self-employed people the effective rate usually combines income tax, self-employment or social security contributions and any local levies. A single blended percentage is a rough but practical estimate; check your own jurisdiction for the real figure."}},
-{"@type":"Question","name":"How many weeks off should I enter?","acceptedAnswer":{"@type":"Answer","text":"Count every week you will not invoice: holiday, public holidays, sick days, and slow periods. Most independent workers land between 4 and 8 weeks once public holidays and illness are included."}},
-{"@type":"Question","name":"What if I quote per project instead of per hour?","acceptedAnswer":{"@type":"Answer","text":"Use the day rate as the base unit: estimated days × day rate, then add a buffer of 15–25% for scope you cannot see yet. The hourly rate still matters because it is what stops a fixed price from quietly becoming a discount."}}
+{"@type": "Question", "name": "Why is the calculated rate so much higher than a salaried hourly wage?", "acceptedAnswer": {"@type": "Answer", "text": "A salary is only part of what an employer spends on you. They also pay employer social contributions, fund your paid holiday and sick leave, and supply equipment, software and a desk. Meanwhile a freelancer bills perhaps 60% of the hours they work. Add the tax buffer on top and a required rate of two to three times a nominal salary hourly is normal, not greedy."}},
+{"@type": "Question", "name": "What exactly counts as a billable hour?", "acceptedAnswer": {"@type": "Answer", "text": "Only time you can put on an invoice: producing the work, client calls, and revisions already included in the price. Anything a client would not pay a line item for — admin, invoicing, quoting, marketing, bookkeeping, learning — belongs in the admin field. Be strict here. Being generous with billable hours is the single fastest way to underprice yourself."}},
+{"@type": "Question", "name": "Should the tax rate include health insurance and pension?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For self-employed people the effective burden is usually income tax plus self-employment or social-security contributions, sometimes with local surcharges. Combining them into one percentage is crude but practical. If you are unsure, use a slightly higher figure — underpricing the tax buffer is the error that hurts later."}},
+{"@type": "Question", "name": "How many weeks off should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Every week you will not invoice. That means holiday, public holidays, sick days and the dead weeks between projects. Four to eight is the usual range; if you are new to freelancing, start lower out of caution, then raise it once you have a year of real data. Note that the calculator uses 52 weeks as the base, so this is the only place holidays are accounted for."}},
+{"@type": "Question", "name": "I quote per project, not per hour. Is this still useful?", "acceptedAnswer": {"@type": "Answer", "text": "More useful, if anything. Use the day rate as your base unit — estimated days × day rate — then add a scope buffer. The hourly rate is what keeps a fixed price honest: once you know a project took four extra days, you can see exactly how much discount you just gave away."}},
+{"@type": "Question", "name": "What is the “effective rate” line for?", "acceptedAnswer": {"@type": "Answer", "text": "It divides the revenue you need by every hour you work, including unpaid admin. If your quoted rate is $82 but your effective rate is $62, the gap is the cost of running the business side of your work. When that gap gets wide, the fix is usually to raise prices, cut admin, or pay someone else to do the admin — in that order of effort."}},
+{"@type": "Question", "name": "Can I use my own currency instead of dollars?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The arithmetic is currency-agnostic — only the display says USD. Enter your income target, expenses and rates in one currency (KRW, EUR, GBP, anything) and read every result as that currency. Just keep all the fields in the same currency; mixing dollars and won is the one way to make the result meaningless."}},
+{"@type": "Question", "name": "Does the tax rate include VAT or GST?", "acceptedAnswer": {"@type": "Answer", "text": "No, and it should not. VAT or GST is usually charged on top of your price and passed on to the tax authority, so it is not part of your income or your income-tax buffer. Enter a blended income tax plus social contribution rate here, then add any sales tax or VAT on the invoice after the hourly rate the calculator gives you."}}
 ]}
 </script>
 </head>
@@ -241,6 +244,43 @@ effective_hourly    = gross_revenue ÷ ((billable + admin) × (52 − weeks_off)
         is lower than what they entered here, which is exactly why the sensitivity table above exists.
       </p>
 
+      <h2>Worked examples</h2>
+      <p>
+        Three scenarios show how the same formula answers different pricing questions. Every figure below
+        comes from the inputs named; type them into the form to check.
+      </p>
+
+      <h3>Example 1: a part-time designer aiming for $36,000 a year</h3>
+      <p>
+        $36,000 take-home, 20 billable hours a week, 8 weeks off, 25% tax, $3,000 of expenses and 6 admin
+        hours a week. The working year is 44 weeks, so there are 880 billable hours. Revenue needed is
+        ($36,000 + $3,000) ÷ 0.75 = <strong>$52,000</strong>, which gives a minimum hourly rate of
+        <strong>$59.09</strong> and a day rate of <strong>$473</strong>. Add the 6 admin hours and every
+        hour actually worked has to earn $52,000 ÷ (26 × 44) = <strong>$45.45</strong>. If a fourth week
+        of holiday crept in, billable hours would fall to 860 and the floor rate would rise to $60.47 —
+        the same income on less time costs more per hour.
+      </p>
+
+      <h3>Example 2: a consultant who can deduct expenses</h3>
+      <p>
+        $80,000 take-home, 30 billable hours a week, 5 weeks off, 35% tax, $12,000 of expenses and 10 admin
+        hours a week. The working year is 47 weeks and there are 1,410 billable hours. With the
+        deductible-expenses box unticked, revenue needed is ($80,000 + $12,000) ÷ 0.65 =
+        <strong>$141,538</strong>, or <strong>$100.38</strong> an hour. Tick the box and the same inputs give
+        $80,000 ÷ 0.65 + $12,000 = <strong>$135,077</strong>, or <strong>$95.80</strong> an hour — about
+        $4.58 less per hour, because the expense money is no longer grossed up for tax. The day rate moves
+        from $803 to $766.
+      </p>
+
+      <h3>Example 3: what one more billable hour a week is worth</h3>
+      <p>
+        Keep the default income target of $60,000, 6 weeks off, 30% tax and $6,000 expenses, but raise
+        billable hours from 25 to 35 a week. There are now 1,680 billable hours instead of 1,150, so the
+        required rate falls from $81.99 to <strong>$56.12</strong> an hour ($449 a day). Nothing about the
+        income target or costs changed — only the share of the week that can be invoiced. That is the
+        number to look at before taking on a client who eats a day a week of unbillable time.
+      </p>
+
       <h2 id="faq">Frequently asked questions</h2>
       <div class="faq">
         <details open>
@@ -294,6 +334,24 @@ effective_hourly    = gross_revenue ÷ ((billable + admin) × (52 − weeks_off)
             quoted rate is $82 but your effective rate is $62, the gap is the cost of running the business
             side of your work. When that gap gets wide, the fix is usually to raise prices, cut admin, or pay
             someone else to do the admin — in that order of effort.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I use my own currency instead of dollars?</summary>
+          <div class="answer">
+            <p>Yes. The arithmetic is currency-agnostic — only the display says USD. Enter your income
+            target, expenses and rates in one currency (KRW, EUR, GBP, anything) and read every result as
+            that currency. Just keep all the fields in the same currency; mixing dollars and won is the one
+            way to make the result meaningless.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does the tax rate include VAT or GST?</summary>
+          <div class="answer">
+            <p>No, and it should not. VAT or GST is usually charged on top of your price and passed on to
+            the tax authority, so it is not part of your income or your income-tax buffer. Enter a blended
+            income tax plus social contribution rate here, then add any sales tax or VAT on the invoice
+            after the hourly rate the calculator gives you.</p>
           </div>
         </details>
       </div>
