@@ -1218,6 +1218,11 @@ orders_for_goal       = ceil( (goal ÷ (1 − tax%) + monthly_spend) ÷ profit_p
     return MT.num(r, d);
   }
   function pctText(x) { return rateNum(x); }
+  function pctArticle(x) {
+    var n = Math.round(Math.abs(x));
+    var head = String(n).slice(0, 2);
+    return (String(n).charAt(0) === "8" || (n >= 11 && n <= 18) || head === "11" || head === "18") ? "an " : "a ";
+  }
 
   function scheduleText(s) {
     if (s.mode === "sneakers") {
@@ -1309,7 +1314,7 @@ orders_for_goal       = ceil( (goal ÷ (1 − tax%) + monthly_spend) ÷ profit_p
     out.takehome.textContent = money(r.takeHome);
     out.takehome.className = "value" + (r.takeHome < 0 ? " neg" : "");
     out.takehomeSub.textContent = money2(r.profitPerSale) + " profit a sale × " + MT.num(s.orders, 0) +
-      " sales" + (s.monthlySpend > 0 ? " − " + money(r.monthlySpend) + " monthly spend" : "") +
+      (s.orders === 1 ? " sale" : " sales") + (s.monthlySpend > 0 ? " − " + money(r.monthlySpend) + " monthly spend" : "") +
       " · " + money(r.netBeforeTax) + " before tax · " + money2(r.netPerSale) + " a sale net";
 
     out.price.textContent = money2(r.price);
@@ -1371,7 +1376,7 @@ orders_for_goal       = ceil( (goal ÷ (1 − tax%) + monthly_spend) ÷ profit_p
         (r.buyerShipping > 0 ? " and " + money2(r.buyerShipping) + " shipping the buyer paid" : "") + "). " +
         money2(r.payout) + " lands in your bank and your profit is <strong>" + money2(r.profitPerSale) +
         "</strong> after " + money2(r.perSaleCosts) + " of item, shipping, supplies and listing costs" +
-        (r.roi !== null ? " — a " + MT.pct(r.roi * 100, 0) + " return on those costs" : "") + ".");
+        (r.roi !== null ? " — " + pctArticle(r.roi * 100) + MT.pct(r.roi * 100, 0) + " return on those costs" : "") + ".");
     }
     if (r.sneakerZone) {
       bits.push("<strong>Sneakers rule:</strong> at a total of $150 or more the fee is 8% of the whole sale with no per-order fee. At $149.99 the fee would be 13.6% plus $0.40 — $8.81 more, so keep the total at $150 or above.");
