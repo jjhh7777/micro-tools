@@ -1171,9 +1171,10 @@ bookings_for_goal     = ceil( (goal ÷ (1 − income_tax%) + monthly_fixed) ÷ p
         "</strong> after " + money2(r.perBookingCosts) + " of turnover and supplies" +
         (r.roi !== null ? " — a " + MT.pct(r.roi * 100, 0) + " return on those costs" : "") + ".");
       bits.push("The guest pays <strong>" + money2(r.guestTotal) + "</strong> in total" +
-        (r.guestServiceFee > 0 ? " (subtotal + " + money2(r.guestServiceFee) + " guest service fee" : " (the subtotal alone, with no separate guest service fee") +
-        (r.vatChargedToGuest > 0 ? " + " + money2(r.vatChargedToGuest) + " VAT on the fee" : "") +
-        (r.occupancyTax > 0 ? " + " + money2(r.occupancyTax) + " occupancy tax remitted by Airbnb" : "") + ").");
+        (r.guestServiceFee > 0 ? " — the " + money2(r.subtotal) + " subtotal plus a " + money2(r.guestServiceFee) + " guest service fee"
+          : " — the " + money2(r.subtotal) + " subtotal with no separate guest service fee") +
+        (r.vatChargedToGuest > 0 ? ", plus " + money2(r.vatChargedToGuest) + " VAT/GST on the fee" : "") +
+        (r.occupancyTax > 0 ? ", plus " + money2(r.occupancyTax) + " occupancy tax remitted by Airbnb" : "") + ".");
     }
     if (r.mode === "single") {
       bits.push("<strong>Single fee vs old split:</strong> on the same " + money2(r.subtotal) + " subtotal the old split fee (" +
@@ -1207,7 +1208,7 @@ bookings_for_goal     = ceil( (goal ÷ (1 − income_tax%) + monthly_fixed) ÷ p
     if (r.requiredNightly !== null) {
       bits.push("<strong>Target:</strong> for a " + money(r.targetPayout, s.targetPayout % 1 === 0 ? 0 : 2) + " payout per booking, charge <strong>" +
         money2(r.requiredNightly) + "</strong> a night (booking subtotal " + money2(r.requiredNightly * s.nights + r.cleaningFee + r.otherHostFees) +
-        ", Airbnb fee " + money2(r.requiredServiceFee) + ", guest pays " + money2(r.requiredGuestTotal) + "). Break-even at your " +
+        ", Airbnb keeps " + money2(r.requiredHostFees) + ", guest pays " + money2(r.requiredGuestTotal) + "). Break-even at your " +
         money2(r.perBookingCosts) + " of per-booking costs is " + money2(r.breakEvenNightly) + " a night.");
     } else if (s.nights > 0) {
       bits.push("<strong>Target:</strong> no nightly rate reaches that payout — the fee takes 100% of every extra dollar.");
@@ -1311,7 +1312,7 @@ bookings_for_goal     = ceil( (goal ÷ (1 − income_tax%) + monthly_fixed) ÷ p
     lines.push("Monthly profit before tax " + money(r.profitBeforeTax) + " · tax set-aside " + MT.num(s.incomeTaxPct, 0) + "% = " + money(r.taxSetAside) +
       " · take-home " + money(r.takeHome) + " (" + money2(r.takeHomePerBooking) + " a booking)");
     lines.push("Nightly rate for a " + money(r.targetPayout, s.targetPayout % 1 === 0 ? 0 : 2) + " payout: " +
-      (r.requiredNightly === null ? "not possible" : money2(r.requiredNightly) + " (Airbnb fee " + money2(r.requiredServiceFee) + ", guest pays " + money2(r.requiredGuestTotal) + ")"));
+      (r.requiredNightly === null ? "not possible" : money2(r.requiredNightly) + " (Airbnb keeps " + money2(r.requiredHostFees) + ", guest pays " + money2(r.requiredGuestTotal) + ")"));
     lines.push("Break-even nightly: " + (r.breakEvenNightly === null ? "—" : money2(r.breakEvenNightly)));
     lines.push("Bookings a month for " + money(s.monthlyGoal, 0) + " monthly profit: " +
       (r.requiredBookings === null ? "not reachable at this profit per booking" : r.requiredBookings));
