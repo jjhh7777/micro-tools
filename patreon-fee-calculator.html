@@ -1198,6 +1198,9 @@ break_even_members  : smallest member count with profit_before_tax ≥ 0</div>
   function deltaText(delta) {
     return delta === 0 ? "(same)" : "(" + signedMoney(delta) + ")";
   }
+  function deltaWord(delta) {
+    return delta === 0 ? "same" : signedMoney(delta);
+  }
 
   function readState() {
     return {
@@ -1379,9 +1382,9 @@ break_even_members  : smallest member count with profit_before_tax ≥ 0</div>
     }
     if (r.compare.pro.takeHome !== r.takeHome || r.compare.founders.takeHome !== r.takeHome) {
       bits.push("<strong>Legacy plan comparison (platform fee only):</strong> Legacy Pro 8% would pay you " +
-        money(r.compare.pro.takeHome) + " (" + signedMoney(r.compare.pro.delta) + "), Legacy Founders 5% " +
-        money(r.compare.founders.takeHome) + " (" + signedMoney(r.compare.founders.delta) + "), and Legacy Pro + Merch 11% " +
-        money(r.compare.proMerch.takeHome) + " (" + signedMoney(r.compare.proMerch.delta) + ") against your " +
+        money(r.compare.pro.takeHome) + " (" + deltaWord(r.compare.pro.delta) + "), Legacy Founders 5% " +
+        money(r.compare.founders.takeHome) + " (" + deltaWord(r.compare.founders.delta) + "), and Legacy Pro + Merch 11% " +
+        money(r.compare.proMerch.takeHome) + " (" + deltaWord(r.compare.proMerch.delta) + ") against your " +
         money(r.takeHome) + ". Processing stays at the rate above in these rows; Founders accounts also pay 1.6% + $0.30 card processing.");
     }
     if (s.iosSharePct > 0) {
