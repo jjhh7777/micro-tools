@@ -1,6 +1,6 @@
 # Micro Tools
 
-Fourteen small, free, privacy-first calculators for freelancers, creators and small operators.
+Fifteen small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -21,6 +21,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `ebay-fee-calculator.html` | One eBay sale and a month of sales → category final value fee bands and cliffs (13.6% to $7,500 then 2.35% in most categories, sneakers $150, jewelry $5,000, bags $2,000, watches three bands), $0.30 / $0.40 per-order fee, Promoted Listings rate, 1.65% international fee, sales tax in the fee base, performance surcharge, payout, profit per sale after item/shipping/supplies/listing costs, break-even and the price/orders for a target |
 | `airbnb-host-fee-calculator.html` | One Airbnb stay and a month of bookings → 2026 single service fee (15.5% most hosts, 16% Brazil/Mexico) or legacy split fee (3% host / 4% Brazil-Mexico, 14.1–16.5% guest), booking subtotal including cleaning and other host fees, optional VAT/GST on the fee (added to guest price or absorbed), occupancy tax, payout, guest total, profit per booking after turnover and supplies, old split-fee comparison, price-adjustment multiplier to keep an old payout, break-even and the nightly rate/bookings for a target |
 | `patreon-fee-calculator.html` | One Patreon tier and a month of members → standard 10% platform fee or legacy 5% / 8% / 11%, 2.9% + $0.30 processing (3.9% + $0.30 non-US PayPal, legacy 5% + $0.10 micro rate at ≤$3, Founders 1.6% + $0.30 card rate), annual billing with the creator's discount, optional sales tax inside the price and VAT on the platform fee, 2.5% currency conversion, Apple's 30% / 15% iOS in-app fee (raised or absorbed prices), payout fees (US direct, PayPal 1% min/max, Payoneer, bank transfers), net per member, monthly take-home, legacy plan comparison, and the tier price or members needed for a target |
+| `substack-fee-calculator.html` | One Substack paid plan and a month of subscribers → 10% platform fee, Stripe card processing 2.9% + $0.30, 0.7% Stripe Billing on recurring payments, 1.5% international card surcharge, 1–2% currency conversion, annual billing and founding members, Apple's 30% / 15% iOS in-app fee (adjusted or unchanged in-app prices), net per subscriber, monthly take-home, a Stripe-direct comparison, and the price or subscriber count for a target |
 | `schd-dividend-calculator.html` | SCHD shares, price, annual dividend per share, dividend and price growth, monthly contributions and DRIP → quarterly-step projection of shares, portfolio value, cumulative dividends, yield on cost, forward income and the year a monthly income target is crossed |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
@@ -44,10 +45,11 @@ python3 -m http.server 8080
   upload nothing; `privacy.html` describes what Analytics records.
 - **Every new page must include the GA4 snippet** (`<!-- Google tag (gtag.js) -->` … `gtag('config', 'G-1TD6CMNS83')`)
   right after the AdSense script line, or that page's visits will be missing from Analytics.
-- `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr, Poshmark, eBay, Airbnb, Patreon
-  and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
+- `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr, Poshmark, eBay, Airbnb, Patreon,
+  Substack and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
   (64 assertions), `python3 tests/run_fiverr_tests.py` (137 assertions),
   `python3 tests/run_poshmark_tests.py` (180 assertions), `python3 tests/run_ebay_tests.py`
   (317 assertions), `python3 tests/run_airbnb_tests.py` (214 assertions),
   `python3 tests/run_patreon_tests.py` (338 assertions) and `python3 tests/run_schd_tests.py`
-  (83 assertions). All use QuickJS, extract the core from the page they test, and run the shipped code.
+  (83 assertions) and `python3 tests/run_substack_tests.py` (300 assertions). All use QuickJS, extract the
+  core from the page they test, and run the shipped code.
