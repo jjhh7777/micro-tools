@@ -1056,7 +1056,6 @@ copies for monthly goal   : ceil( (goal ÷ (1 − tax% ÷ 100)) ÷ blended_royal
     if (Math.abs(r3 * 100 - Math.round(r3 * 100)) < 1e-9) return MT.money(x, "USD", 2);
     return MT.money(x, "USD", 3);
   }
-  function signedMoney(x) { return (x < 0 ? "−" : "+") + money(Math.abs(x)); }
   function minusMoney(x) { return x > 0 ? "−" + money2(x) : money2(0); }
   function rateNum(x) {
     var r = Math.round(x * 1000) / 1000;
@@ -1125,17 +1124,18 @@ copies for monthly goal   : ceil( (goal ÷ (1 − tax% ÷ 100)) ÷ blended_royal
     return code;
   }
 
+  function showRow(node, show) { node.hidden = !show; node.style.display = show ? "" : "none"; }
+
   function render() {
     syncControls();
     var s = readState();
     var r = computeKdp(s);
-    var parts = r;
     last = { input: s, result: r };
 
     echo.tax.textContent = MT.num(s.incomeTaxPct, 0);
     echo.target.textContent = money2(s.targetRoyalty);
     echo.goal.textContent = money(s.monthlyGoal, 0);
-    tableUnits.textContent = MT.num(s.units, 0);
+    tableUnits.textContent = MT.num(s.monthlySales, 0);
 
     var settingsText;
     if (r.format === "ebook") {
@@ -1183,7 +1183,7 @@ copies for monthly goal   : ceil( (goal ÷ (1 − tax% ÷ 100)) ÷ blended_royal
 
     /* ebook rows */
     if (r.format === "ebook") {
-      rows.eb70.hidden = false; rows.eb35.hidden = false; rows.ebchoice.hidden = false; rows.ebband.hidden = false;
+      showRow(rows.eb70, true); showRow(rows.eb35, true); showRow(rows.ebchoice, true); showRow(rows.ebband, true);
       out.eb70.textContent = r.ebook.royalty70 === null ? "not available outside $2.99–$12.99" : royalText(r.ebook.royalty70);
       out.eb70.className = "v" + (r.ebook.royalty70 !== null && r.ebook.royalty70 >= 0 ? " pos" : " neg");
       out.eb35.textContent = r.ebook.royalty35 === null ? "below the " + money2(r.ebook.min35) + " minimum for this file" : royalText(r.ebook.royalty35);
@@ -1191,19 +1191,19 @@ copies for monthly goal   : ceil( (goal ÷ (1 − tax% ÷ 100)) ÷ blended_royal
       out.ebchoice.textContent = r.ebook.option === "70" ? "70% option" : (r.ebook.option === "35" ? "35% option" : "no valid option");
       out.ebband.textContent = royalText(r.bandTop.royalty) + " (" + r.bandTop.option + "%) vs " + royalText(r.aboveBand.royalty) + " (" + r.aboveBand.option + "%)";
     } else {
-      rows.eb70.hidden = true; rows.eb35.hidden = true; rows.ebchoice.hidden = true; rows.ebband.hidden = true;
+      showRow(rows.eb70, false); showRow(rows.eb35, false); showRow(rows.ebchoice, false); showRow(rows.ebband, false);
     }
 
     /* expanded distribution rows */
     if (r.format === "paperback") {
-      rows.edshare.hidden = false; rows.edroyalty.hidden = false; rows.blended.hidden = false; rows.edmin.hidden = false;
+      showRow(rows.edshare, true); showRow(rows.edroyalty, true); showRow(rows.blended, true); showRow(rows.edmin, true);
       out.edshare.textContent = MT.pct(s.expandedSharePct, 0);
       out.edroyalty.textContent = royalText(r.edRoyalty);
       out.edroyalty.className = "v" + (r.edRoyalty >= 0 ? " pos" : " neg");
       out.blended.textContent = royalText(r.blendedPerCopy);
       out.edmin.textContent = money2(r.edMinListPrice);
     } else {
-      rows.edshare.hidden = true; rows.edroyalty.hidden = true; rows.blended.hidden = true; rows.edmin.hidden = true;
+      showRow(rows.edshare, false); showRow(rows.edroyalty, false); showRow(rows.blended, false); showRow(rows.edmin, false);
     }
 
     out.minprice.textContent = money2(r.minListPrice);
@@ -1257,12 +1257,12 @@ copies for monthly goal   : ceil( (goal ÷ (1 − tax% ÷ 100)) ÷ blended_royal
       bits.push("<strong>File-size minimums:</strong> the 35% option starts at " + money2(r.ebook.min35) + " for a " + rateNum(r.fileSizeMB) + " MB file (" + (r.fileSizeMB >= 10 ? "10 MB or more" : (r.fileSizeMB >= 3 ? "3 to under 10 MB" : "under 3 MB")) + "), and the 70% option runs $2.99–$12.99. 35% beats 70% once delivery passes half the list price — about " + MT.num(Math.round(s.listPrice / 0.30), 0) + " MB at your price.");
     } else {
       if (r.royaltyPerCopy >= 0 && s.listPrice >= r.minListPrice - 1e-9 && s.listPrice <= r.maxListPrice + 1e-9) {
-        bits.push("<strong>This book:</strong> " + settingsText.toLowerCase() + " at " + priceText(s.listPrice) + " costs <strong>" + royalText(r.print.cost) + "</strong> to print and pays the " + r.rateLabel + " rate, so each Amazon sale earns <strong>" + royalText(r.royaltyPerCopy) + "</strong> (" + MT.pct(r.effectiveRate * 100, 1) + " of the list price). " + MT.num(s.monthlySales, 0) + " copies a month is " + money(r.monthlyRoyalty) + " before tax" + (s.incomeTaxPct > 0 ? " and " + money(r.takeHome) + " after the " + MT.num(s.incomeTaxPct, 0) + "% set-aside" : "") + ".");
+        bits.push("<strong>This book:</strong> a " + fmtName(r.format).toLowerCase() + " at " + priceText(s.listPrice) + " (" + MT.num(r.pages, 0) + " pages, " + inkName(r.ink) + ", " + (r.trim === "large" ? "large" : "regular") + " trim) costs <strong>" + royalText(r.print.cost) + "</strong> to print and pays the " + r.rateLabel + " rate, so each Amazon sale earns <strong>" + royalText(r.royaltyPerCopy) + "</strong> (" + MT.pct(r.effectiveRate * 100, 1) + " of the list price). " + MT.num(s.monthlySales, 0) + " copies a month is " + money(r.monthlyRoyalty) + " before tax" + (s.incomeTaxPct > 0 ? " and " + money(r.takeHome) + " after the " + MT.num(s.incomeTaxPct, 0) + "% set-aside" : "") + ".");
       } else {
         bits.push("<strong>This price will not work:</strong> at " + priceText(s.listPrice) + " the royalty is " + royalText(r.royaltyPerCopy) + " a copy; KDP accepts list prices from " + money2(r.minListPrice) + " to " + money2(r.maxListPrice) + " for this book. At the " + money2(r.minListPrice) + " minimum the royalty is " + royalText(printAt(r.minListPrice, r.print.cost).royalty) + ".");
       }
       var thr = r.printThreshold;
-      bits.push("<strong>The $9.98 / $9.99 boundary:</strong> at $9.98 the 50% rate pays " + royalText(thr.lowRoyalty) + " a copy; at $9.99 the 60% rate pays " + royalText(thr.highRoyalty) + " — one cent more list price is " + signedMoney(thr.highRoyalty - thr.lowRoyalty) + " more royalty" +
+      bits.push("<strong>The $9.98 / $9.99 boundary:</strong> at $9.98 the 50% rate pays " + royalText(thr.lowRoyalty) + " a copy; at $9.99 the 60% rate pays " + royalText(thr.highRoyalty) + " — one cent more list price is +" + royalText(thr.highRoyalty - thr.lowRoyalty) + " more royalty" +
         (r.minListPrice > 9.98 + 1e-9 ? " (and this book's minimum list price is " + money2(r.minListPrice) + ", so the 50% band is not reachable anyway)." : "."));
       if (r.format === "paperback") {
         if (s.expandedSharePct > 0) {
