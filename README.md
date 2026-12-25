@@ -1,6 +1,6 @@
 # Micro Tools
 
-Sixteen small, free, privacy-first calculators for freelancers, creators and small operators.
+Seventeen small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -23,6 +23,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `patreon-fee-calculator.html` | One Patreon tier and a month of members → standard 10% platform fee or legacy 5% / 8% / 11%, 2.9% + $0.30 processing (3.9% + $0.30 non-US PayPal, legacy 5% + $0.10 micro rate at ≤$3, Founders 1.6% + $0.30 card rate), annual billing with the creator's discount, optional sales tax inside the price and VAT on the platform fee, 2.5% currency conversion, Apple's 30% / 15% iOS in-app fee (raised or absorbed prices), payout fees (US direct, PayPal 1% min/max, Payoneer, bank transfers), net per member, monthly take-home, legacy plan comparison, and the tier price or members needed for a target |
 | `substack-fee-calculator.html` | One Substack paid plan and a month of subscribers → 10% platform fee, Stripe card processing 2.9% + $0.30, 0.7% Stripe Billing on recurring payments, 1.5% international card surcharge, 1–2% currency conversion, annual billing and founding members, Apple's 30% / 15% iOS in-app fee (adjusted or unchanged in-app prices), net per subscriber, monthly take-home, a Stripe-direct comparison, and the price or subscriber count for a target |
 | `kdp-royalty-calculator.html` | Amazon.com KDP 2026 → Kindle eBook 70% on $2.99–$12.99 less $0.15/MB delivery (min $0.01) or 35% with $0.99 / $1.99 / $2.99 file-size minimums and $200 max; paperback and hardcover 60% at $9.99+ / 50% at $9.98 and below minus printing cost by page count, ink and trim; 40% Expanded Distribution on paperbacks; minimum list price (printing ÷ rate, and printing ÷ 40% with ED); royalty per copy, monthly and annual royalties, the $12.99 eBook cliff and $9.98 / $9.99 boundary, the price for a royalty target and the copies for a monthly goal |
+| `reverb-fee-calculator.html` | One Reverb (US, USD) sale and a month of sales → 5% selling fee on item price plus buyer-paid shipping ($0.50 minimum, $500 maximum above $10,000), 3.19% + $0.49 Reverb Payments processing (2.99% + $0.49 Preferred Sellers) on the tax-inclusive order, Bump 1%–30%, 1% cross-border fee, 2.5% currency conversion, VAT on fees, net payout, fee breakdown, profit per sale after item/label/supplies cost, monthly profit after tax, the $500 cap and $0.50 minimum cases, the item price for a profit target, break-even price and the sales a month for a monthly goal |
 | `schd-dividend-calculator.html` | SCHD shares, price, annual dividend per share, dividend and price growth, monthly contributions and DRIP → quarterly-step projection of shares, portfolio value, cumulative dividends, yield on cost, forward income and the year a monthly income target is crossed |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
@@ -47,11 +48,12 @@ python3 -m http.server 8080
 - **Every new page must include the GA4 snippet** (`<!-- Google tag (gtag.js) -->` … `gtag('config', 'G-1TD6CMNS83')`)
   right after the AdSense script line, or that page's visits will be missing from Analytics.
 - `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr, Poshmark, eBay, Airbnb, Patreon,
-  Substack, KDP and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
+  Substack, KDP, Reverb and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
   (64 assertions), `python3 tests/run_fiverr_tests.py` (137 assertions),
   `python3 tests/run_poshmark_tests.py` (180 assertions), `python3 tests/run_ebay_tests.py`
   (317 assertions), `python3 tests/run_airbnb_tests.py` (214 assertions),
   `python3 tests/run_patreon_tests.py` (338 assertions) and `python3 tests/run_schd_tests.py`
   (83 assertions) and `python3 tests/run_substack_tests.py` (300 assertions) and
-  `python3 tests/run_kdp_tests.py` (365 assertions). All use QuickJS, extract the
+  `python3 tests/run_kdp_tests.py` (365 assertions) and
+  `python3 tests/run_reverb_tests.py` (234 assertions). All use QuickJS, extract the
   core from the page they test, and run the shipped code.
