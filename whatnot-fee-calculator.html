@@ -1231,7 +1231,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
       if (r.capApplied) {
         out.cap.textContent = "0% on the " + money(r.price - r.capBase) + " above $1,500 — saves " + amt(r.capSaving) + " against " + rateText(r.rate) + " on the full " + money(r.price) + " (" + amt(r.commissionFull) + ")";
       } else {
-        out.cap.textContent = "Order price " + money(r.price) + " is below the $1,500 line — commission applies to the whole price. At " + money(r.price) + " the 0% rate covers $0.00; it starts above $1,500.";
+        out.cap.textContent = "Order price " + money(r.price) + " is below the $1,500 line — commission applies to the whole item price, and the 0% rate starts only above $1,500.";
       }
     } else if (r.active) {
       out.cap.textContent = "Not applied — the box is unticked. Tick it only if the category is on Whatnot's list and the show format qualifies.";
@@ -1462,7 +1462,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
       var h = row.rate / max * plotH;
       svg += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (padT + plotH - h).toFixed(1) + '" width="' + bw.toFixed(1) +
         '" height="' + Math.max(h, 0.5).toFixed(1) + '" rx="2" style="fill:' + (row.isCurrent ? "var(--good)" : "var(--accent)") + '" opacity="' + (row.isCurrent ? "0.9" : "0.35") + '"></rect>';
-      svg += '<text class="lbl" x="' + cx.toFixed(1) + '" y="' + (padT + plotH - h - 5).toFixed(1) + '" text-anchor="middle">' + (row.rate * 100).toFixed(2) + "%</text>';
+      svg += '<text class="lbl" x="' + cx.toFixed(1) + '" y="' + (padT + plotH - h - 5).toFixed(1) + '" text-anchor="middle">' + (row.rate * 100).toFixed(2) + "%</text>";
       svg += '<text class="lbl" x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + (names[i] || row.name) + "</text>";
     }
     svg += '<rect x="' + padL + '" y="' + (padT - 22) + '" width="9" height="9" rx="2" style="fill:var(--good)" opacity="0.9"></rect>';
