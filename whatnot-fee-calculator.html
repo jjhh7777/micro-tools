@@ -1163,6 +1163,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
   function rateText(rate) { return MT.num(rate * 100, 2) + "%"; }
   function orderWord(n) { return MT.num(n, 0) + " order" + (n === 1 ? "" : "s"); }
   function signed(x) { return (x >= 0 ? "+" : "−") + money(Math.abs(x)); }
+  function tierWord(r) { return r.tierIndex === 0 ? "Standard tier" : r.tierName; }
 
   function readState() {
     var s = {
@@ -1203,7 +1204,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
 
     var gName = r.groupName;
     out.labelRate.textContent = gName + " commission rate (" + r.tierName + ")";
-    resultSub.textContent = gName + " rate row · " + r.tierName + " tier (" + rateText(r.rate) + ") · " +
+    resultSub.textContent = gName + " rate row · " + tierWord(r) + " (" + rateText(r.rate) + ") · " +
       money(r.price) + " item + " + money(r.buyerShipping) + " buyer shipping + " + money(r.tax) + " tax = " +
       money(r.buyerTotal) + " buyer total · " + orderWord(r.orders) + " a month · " +
       (r.taxPct > 0 ? MT.num(r.taxPct, 0) + "% tax set-aside" : "no tax set-aside");
@@ -1216,7 +1217,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
       " · " + orderWord(r.orders) + " a month = " + money(r.monthlyEarnings) + " earnings, " + money(r.monthlyProfit) + " profit before tax";
 
     out.sale.textContent = money(r.price) + " item + " + money(r.buyerShipping) + " buyer shipping + " + money(r.tax) + " sales tax = " + money(r.buyerTotal) + " buyer total";
-    out.rate.textContent = rateText(r.rate) + " of the item price — " + gName + ", " + r.tierName + " tier";
+    out.rate.textContent = rateText(r.rate) + " of the item price — " + gName + ", " + tierWord(r);
     out.tier.textContent = money(r.fourWeekSales) + " → " + r.tierName + " (" + r.tierLabel + ")";
 
     if (!r.active) {
@@ -1302,7 +1303,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
     var bits = [];
     if (r.active) {
       bits.push("<strong>This sale:</strong> " + money(r.price) + " item + " + money(r.buyerShipping) + " buyer shipping + " + money(r.tax) +
-        " tax = " + money(r.buyerTotal) + " the buyer pays. " + gName + " at " + r.tierName + " pays " + rateText(r.rate) +
+        " tax = " + money(r.buyerTotal) + " the buyer pays. " + gName + " at " + tierWord(r) + " pays " + rateText(r.rate) +
         " commission on the item price only" + (r.capApplied ? " up to $1,500" : "") + " = " + amt(r.commission) +
         (r.capApplied ? " (saving " + amt(r.capSaving) + " against the full price)" : "") +
         "; processing 2.9% × " + money(r.buyerTotal) + " + $0.30 = " + amt(r.processing) +
@@ -1364,11 +1365,11 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
     }
     compBody.innerHTML = compHtml;
     compSub.textContent = money(r.price) + " item + " + money(r.buyerShipping) + " buyer shipping + " + money(r.tax) + " tax (" + MT.num(r.taxRatePct, 0) + "%) = " + money(r.buyerTotal) +
-      " buyer total · " + r.tierName + " tier from " + money(r.fourWeekSales) + " of four-week sales · commission on the full item price (the 0%-over-$1,500 promotion depends on category and is not applied here) · " +
+      " buyer total · " + tierWord(r) + " from " + money(r.fourWeekSales) + " of four-week sales · commission on the full item price (the 0%-over-$1,500 promotion depends on category and is not applied here) · " +
       money(r.sellerShipping) + " seller-paid shipping · " + money(r.itemCost) + " item + " + money(r.supplies) + " supplies. The bold row (◀) is your rate row.";
 
     var cBits = [];
-    cBits.push("<strong>At " + r.tierName + ":</strong> commission on this sale runs from " + amt(lo.commission) + " on Coins &amp; Money (" + rateText(lo.rate) + ") to " + amt(hi.commission) + " on the " + rateText(hi.rate) + " rows — Sports, TCG, Fashion, Other Collectibles and Other." +
+    cBits.push("<strong>At " + tierWord(r) + ":</strong> commission on this sale runs from " + amt(lo.commission) + " on Coins &amp; Money (" + rateText(lo.rate) + ") to " + amt(hi.commission) + " on the " + rateText(hi.rate) + " rows — Sports, TCG, Fashion, Other Collectibles and Other." +
       " Your row, " + gName + ", pays " + amt(r.commissionFull) + " here" + (r.capApplied ? " before the 0%-over-$1,500 promotion, which brings it to " + amt(r.commission) + " in the main result" : "") + ".");
     cBits.push("<strong>At Tier 6 ($500,000+):</strong> Sports and TCG 6.50%, Fashion 4.50%, Other Collectibles 5.00%, Coins 3.50%, Other 4.00% — Fashion falls fastest (3.50 points from Standard), Other 4.00 points, TCG 1.50 points.");
     cBits.push("<strong>Rate row:</strong> Whatnot publishes six rows and Seller Hub shows your exact category's rate; listing in the wrong category to get a lower row is fee avoidance under Whatnot's policies. Live sales pay the show's category's row, marketplace sales the product's.");
@@ -1428,7 +1429,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
         "</tr>";
     }
     priceBody.innerHTML = html;
-    tableSub.textContent = "One item at each price with the " + gName + " row at " + r.tierName + " (" + rateText(r.rate) + "), " + money(r.buyerShipping) + " buyer-paid shipping, " +
+    tableSub.textContent = "One item at each price with the " + gName + " row at " + tierWord(r) + " (" + rateText(r.rate) + "), " + money(r.buyerShipping) + " buyer-paid shipping, " +
       MT.num(r.taxRatePct, 1) + "% buyer sales tax, " + money(r.sellerShipping) + " seller-paid shipping" +
       (r.highValueCap ? ". † = 0% commission on the part above $1,500 (promotion box ticked; only listed categories qualify)" : " and the 0%-over-$1,500 box unticked") +
       ". “Effective commission rate” is commission ÷ item price. The bold row (◀) is your price.";
@@ -1475,7 +1476,7 @@ orders_for_goal(G)    = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_order )</
     var s = last.input, r = last.result;
     var lines = [];
     lines.push("Whatnot seller fee summary (US, USD)");
-    lines.push(r.groupName + " · " + r.tierName + " tier (" + rateText(r.rate) + ") · " + money(r.price) + " item + " + money(r.buyerShipping) + " buyer shipping + " + money(r.tax) + " tax = " + money(r.buyerTotal) + " buyer total · " + orderWord(r.orders) + " a month");
+    lines.push(r.groupName + " · " + tierWord(r) + " (" + rateText(r.rate) + ") · " + money(r.price) + " item + " + money(r.buyerShipping) + " buyer shipping + " + money(r.tax) + " tax = " + money(r.buyerTotal) + " buyer total · " + orderWord(r.orders) + " a month");
     lines.push("Commission " + amt(r.commission) + (r.capApplied ? " (0% above $1,500; saves " + amt(r.capSaving) + ")" : "") + " · processing " + amt(r.processing) + " · total fees " + amt(r.totalFees) +
       " (" + pctText(r.effectiveFeeRate * 100, 2) + " of item price) → order earnings " + amt(r.earnings) + " · profit per order " + amt(r.profit) + " (" + pctText(r.margin * 100, 1) + ")");
     lines.push("Monthly: GMV " + money(r.monthlyGMV) + " · fees " + money(r.monthlyFees) + " · earnings " + money(r.monthlyEarnings) + " · profit " + money(r.monthlyProfit) +
