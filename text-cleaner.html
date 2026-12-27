@@ -196,7 +196,8 @@ One item per line works best for lists."></textarea>
         <li><strong>Collapse and trim separators</strong> so you never get <code>a--b-</code> or a trailing
         hyphen.</li>
         <li><strong>Drop filler words</strong> if you like — <em>how to clean a list of lines</em> becomes
-        <em>clean-list-lines</em>. Keep them when the phrase is a known search term.</li>
+        <em>how-clean-list-lines</em>: the first and last words always stay, and the small words in between
+        (to, a, of) are dropped. Keep them when the phrase is a known search term.</li>
         <li><strong>Stay under about 60 characters.</strong> Shorter slugs are easier to share, read aloud and
         remember, and they survive being pasted into chat apps that wrap long links.</li>
       </ul>
@@ -244,6 +245,46 @@ One item per line works best for lists."></textarea>
         the counter here is on characters with spaces — the same measure the platforms use. Reading time is
         words divided by 200 per minute, a standard rough figure for adult silent reading of ordinary prose;
         technical text runs slower.
+      </p>
+
+      <h2>Worked examples</h2>
+      <p>
+        Three short jobs using the input from the “Load sample” button and the settings on the form above.
+        Paste each one and the result should match what is described.
+      </p>
+
+      <h3>Example 1: tidying a messy list</h3>
+      <p>
+        “Load sample” fills ten lines: a heading, two blank lines, lines with leading and trailing spaces,
+        double spaces inside “email   templates”, and “bookkeeping” and “Invoicing” each repeated with a
+        different capitalisation. With the default boxes (trim, collapse spaces, remove empty lines) plus
+        “Remove duplicate lines” and “Sort A→Z”, the output is six lines and 16 words. The two blank lines
+        go, the repeated “bookkeeping” and “Invoicing” lines are dropped while keeping the first spelling,
+        and the inside spaces are collapsed to one. Nothing else is deleted — sorting only reorders the
+        six lines.
+      </p>
+
+      <h3>Example 2: turning a headline into a URL slug</h3>
+      <p>
+        Paste “How to Clean a Messy List of Lines”. With filler words dropped (the default) the slug is
+        <code>how-clean-messy-list-lines</code>: the first word always stays, so “how” is kept and “to”,
+        “a” and “of” go. Untick filler words and the same headline gives
+        <code>how-to-clean-a-messy-list-of-lines</code> (34 characters). Set Max length to 20 and the tool
+        stops at the last whole word that fits: <code>how-clean-messy-list</code>. Switch Separator to
+        underscore and the same text becomes <code>how_clean_messy_list_lines</code>.
+      </p>
+
+      <h3>Example 3: accents, apostrophes and ampersands</h3>
+      <p>
+        “Café Owners’ Guide to “Don’t Panic” Pricing &amp; Fees” becomes
+        <code>cafe-owners-guide-dont-panic-pricing-fees</code> with filler words dropped, or
+        <code>cafe-owners-guide-to-dont-panic-pricing-and-fees</code> with them kept. Accents are stripped
+        to the plain letter (Café → cafe), curly quotes and apostrophes are removed rather than turned
+        into hyphens (Don’t → dont), and “&amp;” is written out as “and”. A 53-character meta title —
+        “10 Best Email Templates for Freelancers (2026 Update)” — becomes a 51-character slug,
+        <code>10-best-email-templates-for-freelancers-2026-update</code>, with filler words kept; the
+        default drop rule shortens it further to
+        <code>10-best-email-templates-freelancers-2026-update</code> (47 characters).
       </p>
 
       <h2 id="faq">Frequently asked questions</h2>

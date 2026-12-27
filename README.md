@@ -29,7 +29,8 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
 Supporting pages: `index.html`, `about.html`, `privacy.html`, `contact.html`, `404.html`,
-`sitemap.xml`, `robots.txt`.
+`sitemap.xml`, `robots.txt`, `ads.txt` (copy kept next to the site; the file AdSense reads is
+served from the domain root, `https://jjhh7777.github.io/ads.txt`).
 
 ## Local preview
 
