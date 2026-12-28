@@ -1,6 +1,6 @@
 # Micro Tools
 
-Nineteen small, free, privacy-first calculators for freelancers, creators and small operators.
+Twenty small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -26,6 +26,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `reverb-fee-calculator.html` | One Reverb (US, USD) sale and a month of sales → 5% selling fee on item price plus buyer-paid shipping ($0.50 minimum, $500 maximum above $10,000), 3.19% + $0.49 Reverb Payments processing (2.99% + $0.49 Preferred Sellers) on the tax-inclusive order, Bump 1%–30%, 1% cross-border fee, 2.5% currency conversion, VAT on fees, net payout, fee breakdown, profit per sale after item/label/supplies cost, monthly profit after tax, the $500 cap and $0.50 minimum cases, the item price for a profit target, break-even price and the sales a month for a monthly goal |
 | `tpt-fee-calculator.html` | One Teachers Pay Teachers (TPT) resource order and a month of orders → Basic Seller 55% payout + $0.30 per resource on every order ($29 one-time) or Exclusive Seller 77.5% payout from January 1, 2027 (80% introductory rate through December 31, 2026) + $0.15 per resource only on orders totaling less than $3.00 ($59.95 a year); payout per order and per resource, the $3.00 boundary and bundles, monthly and yearly take-home after the membership fee and tax, the resource price for a payout target, break-even price, orders for a monthly goal, and the Basic vs Exclusive vs 80% intro comparison with break-even order counts |
 | `whatnot-fee-calculator.html` | One Whatnot (US, USD) sale and a month of orders → commission on the item price only (GMV) at the rate for your four-week sales tier and rate row since 21 September 2026 (Standard 8.00%, Coins & Money 4.00%; tiers at $15,000 / $35,000 / $50,000 / $100,000 / $250,000 / $500,000 down to 6.50% Sports/TCG, 4.50% Fashion, 5.00% Other Collectibles, 3.50% Coins, 4.00% Other), 0% commission on the part of an order above $1,500 in eligible categories, and 2.9% + $0.30 payment processing on the buyer's total (item + buyer-paid shipping + sales tax); order earnings, profit, monthly take-home, the tier ladder, a six-row rate comparison, the price for a payout target, break-even price and the orders for a monthly goal |
+| `stockx-fee-calculator.html` | One StockX (US, USD) sale and a month of sales → Verified and Flex transaction fee by Seller Level on the final sale price (9% Level 1, 8.5% Level 2, 8% Level 3, 7.5% Level 4, 7% Level 5; quarterly 12 sales or $1,500 / 40 or $5,000 / 200 or $25,000 / 800 or $100,000), $5.00 US minimum seller fee, 3% payment processing, $5.00 US standard shipping label, Flex with no shipping or fulfillment fee, StockX Live 2 points below Verified (7%–5%) from 1 December 2026 with the 50% launch discount, Listings 0% seller fees, and payout-method fees (bank about $2; Visa/Mastercard debit 2%, min $1.95, max $9.95); net payout, profit, monthly take-home, the level ladder, a five-method comparison, the price for a payout target, break-even price and the sales for a monthly goal |
 | `schd-dividend-calculator.html` | SCHD shares, price, annual dividend per share, dividend and price growth, monthly contributions and DRIP → quarterly-step projection of shares, portfolio value, cumulative dividends, yield on cost, forward income and the year a monthly income target is crossed |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
@@ -51,7 +52,7 @@ python3 -m http.server 8080
 - **Every new page must include the GA4 snippet** (`<!-- Google tag (gtag.js) -->` … `gtag('config', 'G-1TD6CMNS83')`)
   right after the AdSense script line, or that page's visits will be missing from Analytics.
 - `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr, Poshmark, eBay, Airbnb, Patreon,
-  Substack, KDP, Reverb, TPT, Whatnot and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
+  Substack, KDP, Reverb, TPT, Whatnot, StockX and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
   (64 assertions), `python3 tests/run_fiverr_tests.py` (137 assertions),
   `python3 tests/run_poshmark_tests.py` (180 assertions), `python3 tests/run_ebay_tests.py`
   (317 assertions), `python3 tests/run_airbnb_tests.py` (214 assertions),
@@ -59,5 +60,5 @@ python3 -m http.server 8080
   (83 assertions) and `python3 tests/run_substack_tests.py` (300 assertions) and
   `python3 tests/run_kdp_tests.py` (365 assertions) and
   `python3 tests/run_reverb_tests.py` (234 assertions) and
-  `python3 tests/run_tpt_tests.py` (344 assertions) and `python3 tests/run_whatnot_tests.py` (468 assertions). All use QuickJS, extract the
+  `python3 tests/run_tpt_tests.py` (344 assertions) and `python3 tests/run_whatnot_tests.py` (468 assertions) and `python3 tests/run_stockx_tests.py` (597 assertions). All use QuickJS, extract the
   core from the page they test, and run the shipped code.
