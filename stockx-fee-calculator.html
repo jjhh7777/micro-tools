@@ -1485,7 +1485,7 @@ sales_for_goal(G)     = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_sale )</d
           : r.levelName + " set by hand, matching the quarter's " + MT.num(r.quarterCount, 0) + " sales / " + money(r.quarterSales) + ". ")
       : MT.num(r.quarterCount, 0) + " sales / " + money(r.quarterSales) + " in the calendar quarter → " + r.levelName + ". ";
     bits.push("<strong>Level:</strong> " + levelLead +
-      (r.next ? "The next level, " + r.next.name + ", needs " + MT.num(r.next.minSales, 0) + " sales or " + money(r.next.minValue, 0) + " in a quarter — " + (gapBits.length ? gapBits.join(" or ") + " away" : "already met") +
+      (r.next ? "The next level, " + r.next.name + ", needs " + MT.num(r.next.minSales, 0) + " sales or " + money(r.next.minValue, 0) + " in a quarter — " + (gapBits.length ? gapBits.join(" or ") : "already met") +
         (r.next.extraSalesNeeded !== null ? " (about " + MT.num(r.next.extraSalesNeeded, 0) + " more " + money(r.price) + " sale" + (r.next.extraSalesNeeded === 1 ? "" : "s") + ")" : "") +
         ", where the rate drops to " + rateText(r.next.rate) + " (" + amt(r.next.savingPerSale) + " less per sale, " + money(r.next.savingPerMonth) + " more profit a month at " + saleWord(r.orders) + "). A level is kept for the quarter it is earned and the next." :
         "This is the top level.") +
@@ -1569,7 +1569,7 @@ sales_for_goal(G)     = ceil( (G ÷ (1 − tax% ÷ 100)) ÷ profit_per_sale )</d
     var top = ladder[ladder.length - 1];
     lBits.push("<strong>Your level — " + cur.name + ":</strong> " + cur.reqLabel + " → " + rateText(cur.rate) + " on this " + money(r.price) + " sale — " + amt(cur.transaction) + " transaction fee, " + amt(cur.payout) + " net payout and " + amt(cur.profit) + " profit per sale (" + money(cur.monthlyProfit) + " a month at " + saleWord(r.orders) + ").");
     if (r.next) {
-      lBits.push("<strong>To climb:</strong> " + r.next.name + " needs " + MT.num(r.next.minSales, 0) + " sales or " + money(r.next.minValue, 0) + " in a calendar quarter — " + (gapBits.length ? gapBits.join(" or ") + " more" : "already met by the quarter entered") +
+      lBits.push("<strong>To climb:</strong> " + r.next.name + " needs " + MT.num(r.next.minSales, 0) + " sales or " + money(r.next.minValue, 0) + " in a calendar quarter — " + (gapBits.length ? gapBits.join(" or ") : "already met by the quarter entered") +
         (r.next.extraSalesNeeded !== null ? " (about " + MT.num(r.next.extraSalesNeeded, 0) + " more " + money(r.price) + " sale" + (r.next.extraSalesNeeded === 1 ? "" : "s") + ")" : "") +
         ", cutting the fee to " + rateText(r.next.rate) + " (" + amt(r.next.savingPerSale) + " less per sale, " + money(r.next.savingPerMonth) + " more profit a month at your order count). Levels count completed sales from every marketplace in the calendar quarter, and are kept for that quarter and the next.");
     }
