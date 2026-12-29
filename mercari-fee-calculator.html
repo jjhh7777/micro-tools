@@ -1100,7 +1100,7 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
 
   function warningText(code, r) {
     if (code === "loss-per-sale") return "At this price and shipping setup the sale loses " + money(Math.abs(r.profit)) + " per sale after the item cost, supplies and add-ons — raise the item price, charge the buyer for shipping, or pay less for the item.";
-    if (code === "negative-payout") return "The selling fee and label (" + amt(r.sellingFee + r.labelCost) + ") are more than the " + money(r.price) + " item price allows, so the payout is negative.";
+    if (code === "negative-payout") return "The selling fee and label (" + money(r.sellingFee + r.labelCost) + ") are more than the " + money(r.price) + " item price allows, so the payout is negative.";
     if (code === "target-unreachable") return "A net payout of " + money(r.targetPayout) + " cannot be reached within the $100,000 item-price range.";
     if (code === "goal-unreachable") return "The " + money(r.monthlyGoal, 0) + " monthly take-home goal cannot be reached — this sale does not make a positive profit per sale.";
     if (code === "tax-100") return "A 100% income-tax set-aside leaves nothing of the profit.";
@@ -1126,11 +1126,11 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
     /* hero: net payout */
     out.hero.textContent = money(r.netPayout);
     out.hero.className = "value" + (r.netPayout < 0 ? " neg" : "");
-    out.heroSub.textContent = amt(r.sellingFee) + " selling fee (" + pctText(r.effectiveFeeRate * 100, 2) + " of the " + money(r.price) + " item price) + " +
-      amt(r.labelCost) + " label/postage (" + (r.shippingMode === "buyer" ? "covered by the buyer's shipping" : r.shippingMode === "free" ? "deducted from your earnings" : "postage you pay the carrier") + ")" +
-      (r.cashoutShare > 0 ? " + " + amt(r.cashoutShare) + " Instant Pay share" : "") +
+    out.heroSub.textContent = money(r.sellingFee) + " selling fee (" + pctText(r.effectiveFeeRate * 100, 2) + " of the " + money(r.price) + " item price) + " +
+      money(r.labelCost) + " label/postage (" + (r.shippingMode === "buyer" ? "covered by the buyer's shipping" : r.shippingMode === "free" ? "deducted from your earnings" : "postage you pay the carrier") + ")" +
+      (r.cashoutShare > 0 ? " + " + money(r.cashoutShare) + " Instant Pay share" : "") +
       " → " + money(r.netPayout) + " per sale. After " + money(r.itemCost) + " item cost + " + money(r.supplies) + " supplies" +
-      (r.addonFee > 0 ? " + " + amt(r.addonFee) + " " + r.addonShort : "") + ": " + money(r.profit) + " profit per sale (" +
+      (r.addonFee > 0 ? " + " + money(r.addonFee) + " " + r.addonShort : "") + ": " + money(r.profit) + " profit per sale (" +
       pctText(r.margin * 100, 1) + " margin) · " + saleWord(r.orders) + " a month = " + money(r.monthlyPayouts) + " payouts, " + money(r.monthlyProfit) + " profit before tax";
 
     out.sale.textContent = money(r.price) + " item price — the buyer's sales tax is not part of the fee base";
@@ -1145,55 +1145,55 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
     }
 
     out.feebase.textContent = r.active
-      ? amt(r.feeBase) + " = " + money(r.price) + " item" + (r.shippingMode === "buyer" ? " + " + amt(r.labelCost) + " buyer-paid shipping" : " (no buyer-paid shipping)")
+      ? money(r.feeBase) + " = " + money(r.price) + " item" + (r.shippingMode === "buyer" ? " + " + money(r.labelCost) + " buyer-paid shipping" : " (no buyer-paid shipping)")
       : "$0.00 (no sale)";
 
     out.fee.textContent = r.active
-      ? amt(r.sellingFee) + " (10% × " + amt(r.feeBase) + ")" + (r.shippingMode === "buyer" ? " — " + pctText(r.effectiveFeeRate * 100, 2) + " of the item price" : "")
+      ? money(r.sellingFee) + " (10% × " + money(r.feeBase) + ")" + (r.shippingMode === "buyer" ? " — " + pctText(r.effectiveFeeRate * 100, 2) + " of the item price" : "")
       : "$0.00 (no sale)";
 
     out.processing.textContent = "$0.00 — no payment processing fee since 6 January 2025";
 
     if (r.shippingMode === "buyer") {
-      out.label.textContent = "−" + amt(r.labelCost) + " — paid out of the buyer's " + money(r.labelCost) + " shipping, not from your item price";
+      out.label.textContent = "−" + money(r.labelCost) + " — paid out of the buyer's " + money(r.labelCost) + " shipping, not from your item price";
     } else if (r.shippingMode === "free") {
-      out.label.textContent = "−" + amt(r.labelCost) + " — Mercari prepaid label deducted from your earnings";
+      out.label.textContent = "−" + money(r.labelCost) + " — Mercari prepaid label deducted from your earnings";
     } else {
-      out.label.textContent = "−" + amt(r.labelCost) + " — postage you pay the carrier outside Mercari (no label or Shipping Protection from Mercari)";
+      out.label.textContent = "−" + money(r.labelCost) + " — postage you pay the carrier outside Mercari (no label or Shipping Protection from Mercari)";
     }
 
     out.balance.textContent = r.active
-      ? amt(r.mercariBalance) + (r.shippingMode === "own" ? " — what Mercari releases to your balance before your " + money(r.postageOutside) + " postage" : " — what Mercari releases to your balance before any cash-out fee")
+      ? money(r.mercariBalance) + (r.shippingMode === "own" ? " — what Mercari releases to your balance before your " + money(r.postageOutside) + " postage" : " — what Mercari releases to your balance before any cash-out fee")
       : "$0.00";
 
     if (r.cashout === "deposit") {
       out.cashout.textContent = "$0.00 — Direct Deposit is free (once a day, about 5 business days; $2 only for a failed deposit)";
     } else if (r.orders > 0) {
-      out.cashout.textContent = "−" + amt(r.cashoutShare) + " = $3.00 Instant Pay × " + MT.num(r.withdrawals, 0) + " withdrawal" + (r.withdrawals === 1 ? "" : "s") + " a month ÷ " + MT.num(r.orders, 0) + " sales";
+      out.cashout.textContent = "−" + money(r.cashoutShare) + " = $3.00 Instant Pay × " + MT.num(r.withdrawals, 0) + " withdrawal" + (r.withdrawals === 1 ? "" : "s") + " a month ÷ " + MT.num(r.orders, 0) + " sales";
     } else {
       out.cashout.textContent = "−$0.00 — enter sales a month to spread the $3 Instant Pay fee";
     }
 
-    out.payout2.textContent = amt(r.netPayout) + " (" + pctText(r.keepRate * 100, 1) + " of the item price)";
+    out.payout2.textContent = money(r.netPayout) + " (" + pctText(r.keepRate * 100, 1) + " of the item price)";
     out.payout2.className = "v" + (r.netPayout >= 0 ? " pos" : " neg");
     out.keeprate.textContent = pctText(r.keepRate * 100, 1) + " of the " + money(r.price) + " item price";
     out.itemcost.textContent = "−" + money(r.itemCost);
     out.supplies.textContent = "−" + money(r.supplies);
     if (r.addonFee > 0) {
-      out.addon.textContent = "−" + amt(r.addonFee) + " (" + r.addonName + ")";
+      out.addon.textContent = "−" + money(r.addonFee) + " (" + r.addonName + ")";
     }
     showRow(rowAddon, r.addonFee > 0);
 
-    out.profit.textContent = amt(r.profit) + " (" + pctText(r.margin * 100, 1) + " margin)";
+    out.profit.textContent = money(r.profit) + " (" + pctText(r.margin * 100, 1) + " margin)";
     out.profit.className = "v" + (r.profit >= 0 ? " pos" : " neg");
     out.margin.textContent = pctText(r.margin * 100, 1) + " of the " + money(r.price) + " item price";
 
     out.buyer.textContent = r.active
-      ? money(r.buyerTotal) + " = " + money(r.feeBase) + " item" + (r.shippingCharged > 0 ? " + shipping" : "") + " + " + amt(r.buyerProtection) + " Buyer Protection (3.6%) — before sales tax"
+      ? money(r.buyerTotal) + " = " + money(r.feeBase) + " item" + (r.shippingCharged > 0 ? " + shipping" : "") + " + " + money(r.buyerProtection) + " Buyer Protection (3.6%) — before sales tax"
       : "$0.00";
 
     out.cancelfee.textContent = r.active
-      ? amt(r.cancelFee) + " = 5% × " + money(r.price) + (r.cancelFeeCapped ? " (capped at $25.00)" : "") + " — only if Mercari charges a cancellation fee; not included in the sale above"
+      ? money(r.cancelFee) + " = 5% × " + money(r.price) + (r.cancelFeeCapped ? " (capped at $25.00)" : "") + " — only if Mercari charges a cancellation fee; not included in the sale above"
       : "$0.00";
 
     out.orders.textContent = MT.num(r.orders, 0);
@@ -1218,13 +1218,13 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
       out.needpayout.textContent = "—";
     } else {
       out.needprice.textContent = money(r.requiredPrice) + " item price";
-      out.needpayout.textContent = amt(r.requiredPayout) + " net payout at " + money(r.requiredPrice);
+      out.needpayout.textContent = money(r.requiredPayout) + " net payout at " + money(r.requiredPrice);
     }
     if (r.breakEvenPrice === null) {
       out.breakeven.textContent = "not reachable";
     } else {
       out.breakeven.textContent = money(r.breakEvenPrice) + " item price — covers " + money(r.itemCost) + " item + " + money(r.supplies) + " supplies" +
-        (r.addonFee > 0 ? " + " + amt(r.addonFee) + " add-on" : "") + "; net payout " + amt(r.breakEvenPayout);
+        (r.addonFee > 0 ? " + " + money(r.addonFee) + " add-on" : "") + "; net payout " + money(r.breakEvenPayout);
     }
     if (r.ordersForGoal === null) {
       out.needorders.textContent = s.monthlyGoal === 0 ? "0 sales" : "not reachable at this profit per sale";
@@ -1238,12 +1238,12 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
     var bits = [];
     if (r.active) {
       bits.push("<strong>This sale:</strong> " + money(r.price) + " item, " + r.shippingModeShort.toLowerCase() + " with a " + money(r.labelCost) + " label — 10% selling fee = " +
-        amt(r.sellingFee) + " on " + amt(r.feeBase) + ", no payment processing fee, " + amt(r.labelCost) + " label/postage" +
-        (r.cashoutShare > 0 ? ", Instant Pay share " + amt(r.cashoutShare) : "") +
-        " → <strong>net payout " + amt(r.netPayout) + "</strong> (" + pctText(r.keepRate * 100, 1) + " of the item price) and <strong>" + amt(r.profit) + "</strong> profit per sale (" +
-        pctText(r.margin * 100, 1) + " margin) after " + money(r.itemCost) + " item, " + money(r.supplies) + " supplies" + (r.addonFee > 0 ? " and " + amt(r.addonFee) + " " + r.addonShort : "") + ".");
+        money(r.sellingFee) + " on " + money(r.feeBase) + ", no payment processing fee, " + money(r.labelCost) + " label/postage" +
+        (r.cashoutShare > 0 ? ", Instant Pay share " + money(r.cashoutShare) : "") +
+        " → <strong>net payout " + money(r.netPayout) + "</strong> (" + pctText(r.keepRate * 100, 1) + " of the item price) and <strong>" + money(r.profit) + "</strong> profit per sale (" +
+        pctText(r.margin * 100, 1) + " margin) after " + money(r.itemCost) + " item, " + money(r.supplies) + " supplies" + (r.addonFee > 0 ? " and " + money(r.addonFee) + " " + r.addonShort : "") + ".");
       bits.push("<strong>Buyer:</strong> pays " + money(r.buyerTotal) + " at checkout = " + money(r.feeBase) + " for the item" + (r.shippingCharged > 0 ? " and shipping" : "") +
-        " plus " + amt(r.buyerProtection) + " Buyer Protection (3.6%) before sales tax — none of that buyer fee comes out of your payout.");
+        " plus " + money(r.buyerProtection) + " Buyer Protection (3.6%) before sales tax — none of that buyer fee comes out of your payout.");
     } else {
       bits.push("<strong>No sale yet:</strong> enter an item price above $0 to see what the sale pays you.");
     }
@@ -1252,7 +1252,7 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
       (r.monthlyCashoutFees > 0 ? ", " + money(r.monthlyCashoutFees) + " in Instant Pay fees" : "") + ", " + money(r.monthlyPayouts) + " in payouts received, " + money(r.monthlyProfit) + " profit before tax" +
       (r.taxPct > 0 ? ", " + money(r.taxSetAside) + " set aside for tax, " + money(r.monthlyTakeHome) + " take-home" : "") + " · " + money(r.yearlyProfit) + " a year before tax.");
     if (r.requiredPrice !== null) {
-      bits.push("<strong>Targets:</strong> " + money(s.targetPayout) + " net payout per sale → item price <strong>" + money(r.requiredPrice) + "</strong> (pays " + amt(r.requiredPayout) + "); break-even price " + money(r.breakEvenPrice) + " (payout " + amt(r.breakEvenPayout) + ").");
+      bits.push("<strong>Targets:</strong> " + money(s.targetPayout) + " net payout per sale → item price <strong>" + money(r.requiredPrice) + "</strong> (pays " + money(r.requiredPayout) + "); break-even price " + money(r.breakEvenPrice) + " (payout " + money(r.breakEvenPayout) + ").");
     }
     if (s.monthlyGoal > 0) {
       if (r.ordersForGoal !== null) {
@@ -1275,26 +1275,26 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
       var payer = c.key === "buyer" ? "buyer" : c.key === "own" ? "you (carrier)" : "you";
       compHtml += "<tr" + (c.isSelected ? ' style="font-weight:700"' : "") + ">" +
         "<td>" + c.name + (c.isSelected ? " ◀" : "") + "</td>" +
-        "<td>" + amt(c.feeBase) + "</td>" +
-        "<td>" + amt(c.sellingFee) + "</td>" +
-        "<td>" + amt(c.labelCost) + " · " + payer + "</td>" +
-        "<td>" + amt(c.buyerTotal) + "</td>" +
-        "<td>" + amt(c.mercariBalance) + "</td>" +
-        "<td>" + amt(c.netPayout) + "</td>" +
-        "<td" + (c.profit < 0 ? ' style="color:var(--warn)"' : "") + ">" + amt(c.profit) + "</td>" +
+        "<td>" + money(c.feeBase) + "</td>" +
+        "<td>" + money(c.sellingFee) + "</td>" +
+        "<td>" + money(c.labelCost) + " · " + payer + "</td>" +
+        "<td>" + money(c.buyerTotal) + "</td>" +
+        "<td>" + money(c.mercariBalance) + "</td>" +
+        "<td>" + money(c.netPayout) + "</td>" +
+        "<td" + (c.profit < 0 ? ' style="color:var(--warn)"' : "") + ">" + money(c.profit) + "</td>" +
         "</tr>";
     }
     compBody.innerHTML = compHtml;
     compSub.textContent = "The same " + money(r.price) + " item at a " + money(r.labelCost) + " label/postage, item cost " + money(r.itemCost) + " + supplies " + money(r.supplies) +
-      (r.addonFee > 0 ? " + " + amt(r.addonFee) + " add-on" : "") + " · " + saleWord(r.orders) + " a month · " +
+      (r.addonFee > 0 ? " + " + money(r.addonFee) + " add-on" : "") + " · " + saleWord(r.orders) + " a month · " +
       (r.cashout === "instant" ? "Instant Pay $3 × " + MT.num(r.withdrawals, 0) + " withdrawal" + (r.withdrawals === 1 ? "" : "s") : "Direct Deposit (free)") +
       " · the bold row (◀) is your selection. “Mercari balance” is what Mercari releases before postage paid outside Mercari; “Payout per sale” is after the label or postage and cash-out share.";
 
     var cb = cmp[0], cf = cmp[1], cr = cmp[2], co = cmp[3];
     var cBits = [];
-    cBits.push("<strong>Buyer pays vs free shipping:</strong> letting the buyer pay the " + money(r.labelCost) + " label keeps the fee base at " + amt(cb.feeBase) + " (" + amt(cb.sellingFee) + " fee) and pays " + amt(cb.payout) + "; free shipping drops the fee to " + amt(cf.sellingFee) + " on " + amt(cf.feeBase) + " but takes the label from your earnings, paying " + amt(cf.payout) + " — " + amt(cb.payout - cf.payout) + (cb.payout >= cf.payout ? " more" : " less") + " for buyer-paid shipping.");
-    cBits.push("<strong>Raising the price instead:</strong> free shipping at " + money(cr.price) + " (item price + the " + money(r.labelCost) + " label) pays " + amt(cr.payout) + " — " + (Math.abs(cr.payout - cb.payout) < 1e-9 ? "exactly the same as letting the buyer pay shipping" : "within " + amt(Math.abs(cr.payout - cb.payout)) + " of buyer-paid shipping") + ", which is why many sellers build the label into the price and advertise “free shipping”.");
-    cBits.push("<strong>Shipping on your own:</strong> a " + money(r.labelCost) + " carrier label and no buyer-paid shipping pays " + amt(co.payout) + " (Mercari balance " + amt(co.mercariBalance) + " less " + amt(co.postageOutside) + " postage). It costs the same as free shipping here but you buy the label yourself and lose Mercari's Shipping Protection (up to $200 on a Mercari label).");
+    cBits.push("<strong>Buyer pays vs free shipping:</strong> letting the buyer pay the " + money(r.labelCost) + " label keeps the fee base at " + money(cb.feeBase) + " (" + money(cb.sellingFee) + " fee) and pays " + money(cb.payout) + "; free shipping drops the fee to " + money(cf.sellingFee) + " on " + money(cf.feeBase) + " but takes the label from your earnings, paying " + money(cf.payout) + " — " + money(cb.payout - cf.payout) + (cb.payout >= cf.payout ? " more" : " less") + " for buyer-paid shipping.");
+    cBits.push("<strong>Raising the price instead:</strong> free shipping at " + money(cr.price) + " (item price + the " + money(r.labelCost) + " label) pays " + money(cr.payout) + " — " + (Math.abs(cr.payout - cb.payout) < 1e-9 ? "exactly the same as letting the buyer pay shipping" : "within " + money(Math.abs(cr.payout - cb.payout)) + " of buyer-paid shipping") + ", which is why many sellers build the label into the price and advertise “free shipping”.");
+    cBits.push("<strong>Shipping on your own:</strong> a " + money(r.labelCost) + " carrier label and no buyer-paid shipping pays " + money(co.payout) + " (Mercari balance " + money(co.mercariBalance) + " less " + money(co.postageOutside) + " postage). It costs the same as free shipping here but you buy the label yourself and lose Mercari's Shipping Protection (up to $200 on a Mercari label).");
     compVerdict.hidden = false;
     compVerdict.innerHTML = cBits.join(" ");
 
@@ -1305,13 +1305,13 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
       var row = cco[oi];
       coHtml += "<tr" + (row.isSelected ? ' style="font-weight:700"' : "") + ">" +
         "<td>" + row.name + (row.isSelected ? " ◀" : "") + "</td>" +
-        "<td>" + amt(row.feePerWithdrawal) + "</td>" +
+        "<td>" + money(row.feePerWithdrawal) + "</td>" +
         "<td>" + MT.num(row.withdrawals, 0) + "</td>" +
-        "<td>" + amt(row.monthlyFees) + "</td>" +
-        "<td>" + amt(row.sharePerSale) + "</td>" +
-        "<td>" + amt(row.netPayout) + "</td>" +
-        "<td" + (row.profit < 0 ? ' style="color:var(--warn)"' : "") + ">" + amt(row.profit) + "</td>" +
-        "<td>" + amt(row.monthlyPayouts) + "</td>" +
+        "<td>" + money(row.monthlyFees) + "</td>" +
+        "<td>" + money(row.sharePerSale) + "</td>" +
+        "<td>" + money(row.netPayout) + "</td>" +
+        "<td" + (row.profit < 0 ? ' style="color:var(--warn)"' : "") + ">" + money(row.profit) + "</td>" +
+        "<td>" + money(row.monthlyPayouts) + "</td>" +
         "</tr>";
     }
     coBody.innerHTML = coHtml;
@@ -1319,12 +1319,12 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
 
     var coBits = [];
     var dep = cco[0], ins = cco[1];
-    coBits.push("<strong>Direct Deposit:</strong> $0 per completed withdrawal (once a day, about 5 business days; $2 only for a failed deposit) → " + amt(dep.netPayout) + " net payout, " + amt(dep.profit) + " profit per sale, " + money(dep.monthlyPayouts) + " a month.");
-    coBits.push("<strong>Instant Pay:</strong> $3 per withdrawal (once a day, up to $600 a month, eligible debit card, about 30 minutes) → at " + MT.num(r.withdrawals, 0) + " withdrawal" + (r.withdrawals === 1 ? "" : "s") + " a month that is " + amt(ins.monthlyFees) + " a month, " + amt(ins.sharePerSale) + " a sale → " + amt(ins.netPayout) + " net payout and " + amt(ins.profit) + " profit per sale (" + signed(ins.profit - dep.profit) + " against Direct Deposit).");
+    coBits.push("<strong>Direct Deposit:</strong> $0 per completed withdrawal (once a day, about 5 business days; $2 only for a failed deposit) → " + money(dep.netPayout) + " net payout, " + money(dep.profit) + " profit per sale, " + money(dep.monthlyPayouts) + " a month.");
+    coBits.push("<strong>Instant Pay:</strong> $3 per withdrawal (once a day, up to $600 a month, eligible debit card, about 30 minutes) → at " + MT.num(r.withdrawals, 0) + " withdrawal" + (r.withdrawals === 1 ? "" : "s") + " a month that is " + money(ins.monthlyFees) + " a month, " + money(ins.sharePerSale) + " a sale → " + money(ins.netPayout) + " net payout and " + money(ins.profit) + " profit per sale (" + signed(ins.profit - dep.profit) + " against Direct Deposit).");
     if (ins.capExceeded) {
       coBits.push("<strong>Cap:</strong> this month's balance (" + money(r.monthlyBalance) + ") is above Instant Pay's $600 monthly limit, so the rest needs a Direct Deposit or another month.");
     }
-    coBits.push("Cashing out every sale separately with Instant Pay would cost $3.00 a sale instead of " + amt(ins.sharePerSale) + " — batching withdrawals is what makes Instant Pay cheap.");
+    coBits.push("Cashing out every sale separately with Instant Pay would cost $3.00 a sale instead of " + money(ins.sharePerSale) + " — batching withdrawals is what makes Instant Pay cheap.");
     coVerdict.hidden = false;
     coVerdict.innerHTML = coBits.join(" ");
 
@@ -1336,17 +1336,17 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
       var highlight = rowP.isCurrent ? ' style="font-weight:700"' : "";
       html += "<tr" + highlight + ">" +
         "<td>" + money(rowP.price) + (rowP.isCurrent ? " ◀" : "") + "</td>" +
-        "<td>" + amt(rowP.buyerTotal) + "</td>" +
-        "<td>" + amt(rowP.sellingFee) + "</td>" +
-        "<td>" + amt(rowP.labelCost) + "</td>" +
-        "<td" + (rowP.netPayout < 0 ? ' style="color:var(--warn)"' : "") + ">" + amt(rowP.netPayout) + "</td>" +
+        "<td>" + money(rowP.buyerTotal) + "</td>" +
+        "<td>" + money(rowP.sellingFee) + "</td>" +
+        "<td>" + money(rowP.labelCost) + "</td>" +
+        "<td" + (rowP.netPayout < 0 ? ' style="color:var(--warn)"' : "") + ">" + money(rowP.netPayout) + "</td>" +
         "<td>" + pctText(rowP.effectiveFeeRate * 100, 2) + "</td>" +
         "<td>" + pctText(rowP.keepRate * 100, 1) + "</td>" +
         "</tr>";
     }
     priceBody.innerHTML = html;
     tableSub.textContent = "One sale at each item price · " + r.shippingModeShort.toLowerCase() + " with a " + money(r.labelCost) + " " + (r.shippingMode === "own" ? "postage" : "label") +
-      " · " + (r.cashout === "instant" ? "Instant Pay $3 × " + MT.num(r.withdrawals, 0) + " ÷ " + MT.num(r.orders, 0) + " sales = " + amt(r.cashoutShare) + " a sale" : "Direct Deposit (free)") +
+      " · " + (r.cashout === "instant" ? "Instant Pay $3 × " + MT.num(r.withdrawals, 0) + " ÷ " + MT.num(r.orders, 0) + " sales = " + money(r.cashoutShare) + " a sale" : "Direct Deposit (free)") +
       " · “Buyer pays” includes the 3.6% Buyer Protection before sales tax · “Fee % of item price” is the 10% selling fee ÷ item price · “You keep %” is net payout ÷ item price. The bold row (◀) is your price.";
 
     drawChart(rows);
@@ -1388,12 +1388,12 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
     var lines = [];
     lines.push("Mercari seller fee summary (US, USD)");
     lines.push(r.shippingModeName + " · " + money(r.price) + " item price · " + money(r.labelCost) + " label/postage · " + saleWord(r.orders) + " a month · " + (r.cashout === "instant" ? "Instant Pay" : "Direct Deposit"));
-    lines.push("Fee base " + amt(r.feeBase) + " · selling fee 10% = " + amt(r.sellingFee) + " · payment processing $0 · label/postage " + amt(r.labelCost) + " · Mercari balance " + amt(r.mercariBalance) +
-      " · cash-out share " + amt(r.cashoutShare) + " → net payout " + amt(r.netPayout) + " · profit per sale " + amt(r.profit) + " (" + pctText(r.margin * 100, 1) + ")");
-    lines.push("Buyer pays " + amt(r.buyerTotal) + " incl. 3.6% Buyer Protection (" + amt(r.buyerProtection) + ") before sales tax · cancellation fee if charged " + amt(r.cancelFee));
+    lines.push("Fee base " + money(r.feeBase) + " · selling fee 10% = " + money(r.sellingFee) + " · payment processing $0 · label/postage " + money(r.labelCost) + " · Mercari balance " + money(r.mercariBalance) +
+      " · cash-out share " + money(r.cashoutShare) + " → net payout " + money(r.netPayout) + " · profit per sale " + money(r.profit) + " (" + pctText(r.margin * 100, 1) + ")");
+    lines.push("Buyer pays " + money(r.buyerTotal) + " incl. 3.6% Buyer Protection (" + money(r.buyerProtection) + ") before sales tax · cancellation fee if charged " + money(r.cancelFee));
     lines.push("Monthly: item sales " + money(r.monthlyItemSales) + " · selling fees " + money(r.monthlySellingFees) + " · label/postage " + money(r.monthlyLabels) + " · cash-out fees " + money(r.monthlyCashoutFees) +
       " · payouts " + money(r.monthlyPayouts) + " · profit " + money(r.monthlyProfit) + (r.taxPct > 0 ? " · tax set-aside " + MT.num(r.taxPct, 0) + "% = " + money(r.taxSetAside) + " · take-home " + money(r.monthlyTakeHome) : "") + " · year " + money(r.yearlyProfit));
-    lines.push("Item price for " + money(s.targetPayout) + " net payout: " + (r.requiredPrice === null ? "not reachable" : money(r.requiredPrice) + " (pays " + amt(r.requiredPayout) + ")") +
+    lines.push("Item price for " + money(s.targetPayout) + " net payout: " + (r.requiredPrice === null ? "not reachable" : money(r.requiredPrice) + " (pays " + money(r.requiredPayout) + ")") +
       " · break-even " + (r.breakEvenPrice === null ? "—" : money(r.breakEvenPrice)) +
       " · sales for " + money(s.monthlyGoal, 0) + " take-home: " + (r.ordersForGoal === null ? "not reachable" : MT.num(r.ordersForGoal, 0)));
     lines.push("Calculated at jjhh7777.github.io/micro-tools/mercari-fee-calculator.html");
