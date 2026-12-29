@@ -1324,7 +1324,11 @@ sales_for_goal(G)      = ceil( (G ÷ (1 − tax% ÷ 100) + monthly_cashout_fees)
     if (ins.capExceeded) {
       coBits.push("<strong>Cap:</strong> this month's balance (" + money(r.monthlyBalance) + ") is above Instant Pay's $600 monthly limit, so the rest needs a Direct Deposit or another month.");
     }
-    coBits.push("Cashing out every sale separately with Instant Pay would cost $3.00 a sale instead of " + money(ins.sharePerSale) + " — batching withdrawals is what makes Instant Pay cheap.");
+    if (ins.sharePerSale >= MTMERCARI.constants.instantPayFee - 1e-9 && r.orders > 0) {
+      coBits.push("You are already withdrawing once per sale, so the full $3.00 lands on each one — batching into one monthly withdrawal would spread it across " + saleWord(r.orders) + " (" + money(MTMERCARI.constants.instantPayFee / r.orders) + " a sale).");
+    } else {
+      coBits.push("Cashing out every sale separately with Instant Pay would cost $3.00 a sale instead of " + money(ins.sharePerSale) + " — batching withdrawals is what makes Instant Pay cheap.");
+    }
     coVerdict.hidden = false;
     coVerdict.innerHTML = coBits.join(" ");
 
