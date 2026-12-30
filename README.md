@@ -1,6 +1,6 @@
 # Micro Tools
 
-Twenty-one small, free, privacy-first calculators for freelancers, creators and small operators.
+Twenty-two small, free, privacy-first calculators for freelancers, creators and small operators.
 Static HTML, CSS and vanilla JavaScript — no build step, no backend, no dependencies.
 
 **Live site:** https://jjhh7777.github.io/micro-tools/
@@ -28,6 +28,7 @@ Static HTML, CSS and vanilla JavaScript — no build step, no backend, no depend
 | `whatnot-fee-calculator.html` | One Whatnot (US, USD) sale and a month of orders → commission on the item price only (GMV) at the rate for your four-week sales tier and rate row since 21 September 2026 (Standard 8.00%, Coins & Money 4.00%; tiers at $15,000 / $35,000 / $50,000 / $100,000 / $250,000 / $500,000 down to 6.50% Sports/TCG, 4.50% Fashion, 5.00% Other Collectibles, 3.50% Coins, 4.00% Other), 0% commission on the part of an order above $1,500 in eligible categories, and 2.9% + $0.30 payment processing on the buyer's total (item + buyer-paid shipping + sales tax); order earnings, profit, monthly take-home, the tier ladder, a six-row rate comparison, the price for a payout target, break-even price and the orders for a monthly goal |
 | `stockx-fee-calculator.html` | One StockX (US, USD) sale and a month of sales → Verified and Flex transaction fee by Seller Level on the final sale price (9% Level 1, 8.5% Level 2, 8% Level 3, 7.5% Level 4, 7% Level 5; quarterly 12 sales or $1,500 / 40 or $5,000 / 200 or $25,000 / 800 or $100,000), $5.00 US minimum seller fee, 3% payment processing, $5.00 US standard shipping label, Flex with no shipping or fulfillment fee, StockX Live 2 points below Verified (7%–5%) from 1 December 2026 with the 50% launch discount, Listings 0% seller fees, and payout-method fees (bank about $2; Visa/Mastercard debit 2%, min $1.95, max $9.95); net payout, profit, monthly take-home, the level ladder, a five-method comparison, the price for a payout target, break-even price and the sales for a monthly goal |
 | `mercari-fee-calculator.html` | One Mercari (US, USD) sale and a month of sales → 10% selling fee on item price plus buyer-paid shipping (listings created or updated from 6 January 2025), no payment processing fee, buyer-paid 3.6% Buyer Protection, prepaid label rates effective 19 October 2026 (USPS Ground Advantage 1 lb Best $7.99), free Direct Deposit vs $3 Instant Pay (once a day, up to $600 a month), 5% cancellation fee (max $25), Mercari Authenticate ($5) and Certificate of Authenticity ($10); net payout, profit, monthly take-home, buyer-pays vs free-shipping vs ship-on-your-own comparison, Direct Deposit vs Instant Pay, the price for a payout target, break-even price and the sales for a monthly goal |
+| `depop-fee-calculator.html` | One Depop (US, USD) sale and a month of sales → 0% selling fee for US sellers since 15 July 2024, payment processing 3.3% + $0.45 on item price plus shipping and sales tax, Boosted Listings 12% of the item price excluding tax (8% for boosts started before 23 March 2026, charged only on sales attributed to a boosted view/click/like within 28 days, never on Depop Shipping labels), Depop Shipping label prices reported in December 2026 ($1.99 up to 1 lb, $5.99 up to 10 lb; new US listings must use a Depop label from 28 October 2026), $2/$3/$4 shipping discounts and free shipping, legacy “Other” own-shipping listings, buyer Marketplace fee up to 5% + $1, withdrawal $0 and the $20,000 / 200-transaction 1099-K threshold; net payout, profit, monthly take-home, a five-row shipping-setup comparison, organic vs 12% vs legacy 8% boost comparison, the price for a payout target, break-even price and the sales for a monthly goal |
 | `schd-dividend-calculator.html` | SCHD shares, price, annual dividend per share, dividend and price growth, monthly contributions and DRIP → quarterly-step projection of shares, portfolio value, cumulative dividends, yield on cost, forward income and the year a monthly income target is crossed |
 | `text-cleaner.html` | Trim, collapse, de-duplicate, sort, case-convert and slugify pasted text, with live counts |
 
@@ -53,7 +54,7 @@ python3 -m http.server 8080
 - **Every new page must include the GA4 snippet** (`<!-- Google tag (gtag.js) -->` … `gtag('config', 'G-1TD6CMNS83')`)
   right after the AdSense script line, or that page's visits will be missing from Analytics.
 - `tests/` holds the calculation-core tests for the Etsy, Upwork, Fiverr, Poshmark, eBay, Airbnb, Patreon,
-  Substack, KDP, Reverb, TPT, Whatnot, StockX, Mercari and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
+  Substack, KDP, Reverb, TPT, Whatnot, StockX, Mercari, Depop and SCHD calculators: `python3 tests/run_etsy_tests.py` (44 assertions), `python3 tests/run_upwork_tests.py`
   (64 assertions), `python3 tests/run_fiverr_tests.py` (137 assertions),
   `python3 tests/run_poshmark_tests.py` (180 assertions), `python3 tests/run_ebay_tests.py`
   (317 assertions), `python3 tests/run_airbnb_tests.py` (214 assertions),
@@ -61,5 +62,5 @@ python3 -m http.server 8080
   (83 assertions) and `python3 tests/run_substack_tests.py` (300 assertions) and
   `python3 tests/run_kdp_tests.py` (365 assertions) and
   `python3 tests/run_reverb_tests.py` (234 assertions) and
-  `python3 tests/run_tpt_tests.py` (344 assertions) and `python3 tests/run_whatnot_tests.py` (468 assertions) and `python3 tests/run_stockx_tests.py` (597 assertions) and `python3 tests/run_mercari_tests.py` (514 assertions). All use QuickJS, extract the
+  `python3 tests/run_tpt_tests.py` (344 assertions) and `python3 tests/run_whatnot_tests.py` (468 assertions) and `python3 tests/run_stockx_tests.py` (597 assertions) and `python3 tests/run_mercari_tests.py` (514 assertions) and `python3 tests/run_depop_tests.py` (235 assertions). All use QuickJS, extract the
   core from the page they test, and run the shipped code.
